@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -34,14 +34,14 @@ const IMAGE_CODECS = ["png", "mjpeg", "webp"];
 const env = (k: string) => process.env[k] || undefined;
 const dataRoot = () => resolveDataRoot();
 // D5 (ledger d-010): one media root.
-export const renderRoot = () => env("MYTODO_PHOTOCRAFT_DIR") ?? join(dataRoot(), "renders", "photocraft");
+export const renderRoot = () => rwEnv("PHOTOCRAFT_DIR") ?? join(dataRoot(), "renders", "photocraft");
 export const inputRoots = () =>
-  env("MYTODO_PHOTOCRAFT_INPUT_ROOTS")?.split(":").filter(Boolean)
+  rwEnv("PHOTOCRAFT_INPUT_ROOTS")?.split(":").filter(Boolean)
     ?? [dataRoot(), join(homedir(), "Screenshots"), join(homedir(), "Pictures"), join(homedir(), "Downloads"), join(homedir(), "ai-images")];
 
-/** The CLI to run: MYTODO_PHOTOCRAFT_BIN, else the spike's clone (#358). Never looked up on PATH. */
+/** The CLI to run: REELWRIGHT_PHOTOCRAFT_BIN (legacy MYTODO_PHOTOCRAFT_BIN), else the spike's clone (#358). Never looked up on PATH. */
 export function findPhotocraft(): string | null {
-  const bin = env("MYTODO_PHOTOCRAFT_BIN") ?? join(homedir(), "cod/ship/photocraft/target/release/photocraft-cli");
+  const bin = rwEnv("PHOTOCRAFT_BIN") ?? join(homedir(), "cod/ship/photocraft/target/release/photocraft-cli");
   return existsSync(bin) ? bin : null;
 }
 
@@ -113,7 +113,7 @@ export async function polishImage(raw: PolishParams, opts: { force?: boolean; tr
   }
 
   const bin = findPhotocraft();
-  if (!bin) return failure(TEMPLATE, "setup", "PhotoCraft CLI not found: set MYTODO_PHOTOCRAFT_BIN or build ~/cod/ship/photocraft (cargo build --release -p photocraft-cli)");
+  if (!bin) return failure(TEMPLATE, "setup", "PhotoCraft CLI not found: set REELWRIGHT_PHOTOCRAFT_BIN or build ~/cod/ship/photocraft (cargo build --release -p photocraft-cli)");
   let runtime: string;
   try { runtime = await runtimeOf(bin); } catch (e) { return failure(TEMPLATE, "setup", (e as Error).message); }
 

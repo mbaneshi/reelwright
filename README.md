@@ -86,9 +86,19 @@ just dev                             # dashboard (web) and agent (eve) together
 | `REELWRIGHT_BRAND_DIR` | A directory with your own `tokens.json` and `SKILL.md` (see `brand/default/`) | the bundled neutral default theme |
 | `REELWRIGHT_SKILLS_DIR` | Colon-separated directories of extra skills (`<name>/SKILL.md`), searched before the bundled ones; how you add your own creative-realm skill | none |
 
-Per-tool settings (binary paths, input roots, render directories) are read from `MYTODO_*`
-environment variables today, a leftover from the project's previous name. They will be renamed to
-`REELWRIGHT_*`, with the old names kept as fallbacks.
+Per-tool settings use the same prefix. Each also accepts the legacy `MYTODO_<NAME>` spelling
+(a leftover from the project's previous name) as a deprecated alias; the `REELWRIGHT_` name wins
+when both are set.
+
+| Variable | Meaning |
+|---|---|
+| `REELWRIGHT_<TOOL>_DIR` | Render directory for `BLENDER`, `CAROUSEL`, `FILMCRAFT`, `PHOTOCRAFT`, `GENERATE` (`REELWRIGHT_RENDER_DIR` for Blender) |
+| `REELWRIGHT_<TOOL>_INPUT_ROOTS` | Colon-separated directories a tool may read inputs from |
+| `REELWRIGHT_FILMCRAFT_BIN`, `REELWRIGHT_PHOTOCRAFT_BIN`, `REELWRIGHT_WHISPER_BIN` | Paths to external tool binaries |
+| `REELWRIGHT_WHISPER_MODEL`, `REELWRIGHT_CHROME` | Whisper model file, Chrome binary |
+| `REELWRIGHT_SPEND_DIR` | Where the model-spend log is written |
+| `REELWRIGHT_MODEL_<JOB>` | Override a job's model chain, e.g. `REELWRIGHT_MODEL_ORCHESTRATOR="provider:model,..."` |
+| `REELWRIGHT_ORG_ID` | The organisation the agent and workers act in |
 
 ## Safety defaults
 

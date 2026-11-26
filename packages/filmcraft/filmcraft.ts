@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -31,13 +31,13 @@ const MAX_CLIPS = 24;
 const env = (k: string) => process.env[k] || undefined;
 const dataRoot = () => resolveDataRoot();
 // D5 (ledger d-010): one media root.
-export const renderRoot = () => env("MYTODO_FILMCRAFT_DIR") ?? join(dataRoot(), "renders", "filmcraft");
+export const renderRoot = () => rwEnv("FILMCRAFT_DIR") ?? join(dataRoot(), "renders", "filmcraft");
 export const inputRoots = () =>
-  env("MYTODO_FILMCRAFT_INPUT_ROOTS")?.split(":").filter(Boolean) ?? [dataRoot(), join(homedir(), "Movies")];
+  rwEnv("FILMCRAFT_INPUT_ROOTS")?.split(":").filter(Boolean) ?? [dataRoot(), join(homedir(), "Movies")];
 
-/** The CLI to run: MYTODO_FILMCRAFT_BIN, else the spike's clone (#358). Never looked up on PATH. */
+/** The CLI to run: REELWRIGHT_FILMCRAFT_BIN (legacy MYTODO_FILMCRAFT_BIN), else the spike's clone (#358). Never looked up on PATH. */
 export function findFilmcraft(): string | null {
-  const bin = env("MYTODO_FILMCRAFT_BIN") ?? join(homedir(), "cod/ship/filmcraft/target/release/filmcraft-cli");
+  const bin = rwEnv("FILMCRAFT_BIN") ?? join(homedir(), "cod/ship/filmcraft/target/release/filmcraft-cli");
   return existsSync(bin) ? bin : null;
 }
 
@@ -188,7 +188,7 @@ export async function finishEdit(raw: FinishParams, opts: { force?: boolean; tru
   const frames = left.reduce((a, b) => a + b, 0);
 
   const bin = findFilmcraft();
-  if (!bin) return failure(TEMPLATE, "setup", "FilmCraft CLI not found: set MYTODO_FILMCRAFT_BIN or build ~/cod/ship/filmcraft (cargo build --release -p filmcraft-cli)");
+  if (!bin) return failure(TEMPLATE, "setup", "FilmCraft CLI not found: set REELWRIGHT_FILMCRAFT_BIN or build ~/cod/ship/filmcraft (cargo build --release -p filmcraft-cli)");
   let runtime: string;
   try { runtime = await runtimeOf(bin); } catch (e) { return failure(TEMPLATE, "setup", (e as Error).message); }
 

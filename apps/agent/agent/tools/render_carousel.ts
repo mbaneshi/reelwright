@@ -1,5 +1,5 @@
 import { defineTool } from "eve/tools";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { z } from "zod";
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
@@ -28,7 +28,7 @@ const dataRoot = () => resolveDataRoot();
 function carouselRoot(): string | null {
   const here = (() => { try { return dirname(fileURLToPath(import.meta.url)); } catch { return ""; } })();
   const candidates = [
-    process.env.MYTODO_CAROUSEL_PKG,
+    rwEnv("CAROUSEL_PKG"),
     join(process.cwd(), "../../packages/carousel"),
     join(process.cwd(), "packages/carousel"),
     here && join(here, "../../../../packages/carousel"),
@@ -43,7 +43,7 @@ const bunBin = () => process.env.BUN_BIN || [join(home(), ".bun/bin/bun"), "/opt
 function produce(spec: unknown, force?: boolean): Promise<CarouselOutcome> {
   const root = carouselRoot();
   const setup = (error: string): CarouselOutcome => ({ ok: false, template: "carousel", stage: "setup", retryable: false, error });
-  if (!root) return Promise.resolve(setup("Can't find packages/carousel — set MYTODO_CAROUSEL_PKG."));
+  if (!root) return Promise.resolve(setup("Can't find packages/carousel — set REELWRIGHT_CAROUSEL_PKG."));
   return new Promise((done) => {
     const child = spawn(bunBin(), [join(root, "cli.ts"), "--json", "-", ...(force ? ["--force"] : [])],
       { cwd: root, env: process.env, stdio: ["pipe", "pipe", "pipe"] });

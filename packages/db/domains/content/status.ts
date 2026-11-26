@@ -5,13 +5,13 @@ import { contentAssets } from "./schema";
 // lifecycle lives in payload.status — no schema change; rows written before #138 have no status
 // and count as "ok".
 //   ok          produced for real use
-//   test        produced by a test suite or eval run (MYTODO_ASSET_STATUS=test)
+//   test        produced by a test suite or eval run (REELWRIGHT_ASSET_STATUS=test; legacy MYTODO_ASSET_STATUS)
 //   superseded  replaced by a later version of the same thing
 //   defective   produced, but wrong (kept as evidence)
 export const ASSET_STATUSES = ["ok", "test", "superseded", "defective"] as const;
 export type AssetStatus = (typeof ASSET_STATUSES)[number];
 
-const testMode = () => process.env.MYTODO_ASSET_STATUS === "test";
+const testMode = () => (process.env.REELWRIGHT_ASSET_STATUS || process.env.MYTODO_ASSET_STATUS) === "test";
 
 /** The status a producer writes on a new row. */
 export function writeStatus(): AssetStatus {

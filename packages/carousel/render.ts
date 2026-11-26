@@ -2,13 +2,13 @@
 // never a real Chrome profile (see memory: attach, never launch, real profiles).
 import { pathToFileURL } from "node:url";
 import { chromium, type Browser } from "playwright-core";
-import { run } from "@reelwright/media";
+import { run, rwEnv } from "@reelwright/media";
 
 // Counts real Chrome launches; tests use it to prove a cache hit doesn't start Chrome.
 export const stats = { chromeLaunches: 0 };
 
 export const chromePath = () =>
-  process.env.MYTODO_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  rwEnv("CHROME") || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 /** "Google Chrome 1xx.0.….." without opening a browser — part of the identity, so a Chrome
  *  update (new text shaping, new rendering) is a new identity rather than a silent change. */

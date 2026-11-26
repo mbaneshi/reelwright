@@ -1,7 +1,7 @@
 // The carousel producer (#199): a spec in, per language — slide PNGs, a LinkedIn document PDF, a
 // contact sheet and captions.md — out, through the shared media contract (d-006):
 // content-addressed job, validated on disk, MediaSuccess | MediaFailure, never throws.
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -31,10 +31,10 @@ const LANGS: Lang[] = ["en", "fa"];
 const env = (k: string) => process.env[k] || undefined;
 // D5 (ledger d-010): one media root. Carousels live under renders/carousel/<key>/.
 export const dataRoot = () => resolveDataRoot();
-const renderRoot = () => env("MYTODO_CAROUSEL_DIR") ?? join(dataRoot(), "renders", "carousel");
+const renderRoot = () => rwEnv("CAROUSEL_DIR") ?? join(dataRoot(), "renders", "carousel");
 // Where the avatar may come from.
 const inputRoots = () =>
-  (env("MYTODO_CAROUSEL_INPUT_ROOTS")?.split(":") ?? [dataRoot(), join(homedir(), "mbaneshi-assets"), join(homedir(), "Pictures")]).filter(Boolean);
+  (rwEnv("CAROUSEL_INPUT_ROOTS")?.split(":") ?? [dataRoot(), join(homedir(), "mbaneshi-assets"), join(homedir(), "Pictures")]).filter(Boolean);
 
 const packageRoot = () => dirname(fileURLToPath(import.meta.url));
 const fontsDir = () => join(packageRoot(), "fonts");
@@ -141,7 +141,7 @@ export async function produceCarousel(
   if (moving && !ffmpeg) return fail("setup", "ffmpeg not found — animated slides need it");
 
   const chrome = await chromeVersion();
-  if (!chrome) return fail("setup", `Chrome not found at ${env("MYTODO_CHROME") ?? "the default macOS location"} (set MYTODO_CHROME)`);
+  if (!chrome) return fail("setup", `Chrome not found at ${rwEnv("CHROME") ?? "the default macOS location"} (set REELWRIGHT_CHROME)`);
 
   const avatarSha = await hashFile(spec.author.avatar);
   // Bytes count, not paths: the avatar's and every clip's paths leave the identity; their hashes stay.

@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 import { ExecutionContext } from "@reelwright/db";
 import { asService, servicePrincipalId } from "@reelwright/db/identity";
 
@@ -15,7 +16,7 @@ import { asService, servicePrincipalId } from "@reelwright/db/identity";
 // P2 (#369): each context also carries a credential signed with that service's own key (`just keys`);
 // withDb presents it. If the id variable is unset, the key file supplies it.
 export function eveContext(requestId: string): ExecutionContext {
-  const orgId = process.env.MYTODO_ORG_ID;
+  const orgId = rwEnv("ORG_ID");
   const userId = servicePrincipalId("agent:eve", process.env.MYTODO_EVE_PRINCIPAL_ID);
   if (!orgId || !userId) {
     throw new Error("eve has no identity: set MYTODO_ORG_ID and MYTODO_EVE_PRINCIPAL_ID (see `just auth-user`)");
@@ -28,7 +29,7 @@ export function eveContext(requestId: string): ExecutionContext {
  * Resolved once at startup, so a misconfigured watcher fails before it records anything.
  */
 export function watcherContext(kind: "dl" | "obs"): ExecutionContext {
-  const orgId = process.env.MYTODO_ORG_ID;
+  const orgId = rwEnv("ORG_ID");
   const userId = servicePrincipalId(`watcher:${kind}`, process.env.MYTODO_WATCHER_PRINCIPAL_ID);
   if (!orgId || !userId) {
     throw new Error(`the ${kind} watcher has no identity: set MYTODO_ORG_ID and MYTODO_WATCHER_PRINCIPAL_ID (see \`just auth-user\`)`);

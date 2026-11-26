@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 import { defineAgent } from "eve";
 import { mockModel } from "eve/evals";
 import { contextWindowTokens, languageModel } from "@reelwright/models";
@@ -24,7 +25,7 @@ const scriptedRouter = mockModel({
 });
 
 export default defineAgent({
-  model: process.env.MYTODO_ORCHESTRATOR_MOCK === "1" ? scriptedRouter : languageModel("orchestrator"),
+  model: rwEnv("ORCHESTRATOR_MOCK") === "1" ? scriptedRouter : languageModel("orchestrator"),
   // eve can't look up non-Gateway models; declare the smallest window in the chain (gemma4:26b,
   // `ollama show`: 262144) so compaction keeps a conversation that still fits the fallback.
   modelContextWindowTokens: contextWindowTokens("orchestrator")!,

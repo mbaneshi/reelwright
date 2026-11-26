@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 // The job → model table (issue #232, owner decision 2026-10-05). One row per job: an ordered
 // provider chain (AvalAI first, the local Ollama model as the fallback) and whether the job is
 // critical. Non-critical jobs leave AvalAI at 95% of the monthly budget (spend.ts); critical ones
@@ -61,6 +62,6 @@ export function parseChain(spec: string): ModelRef[] {
 export function resolveJob(name: string, env: Record<string, string | undefined> = process.env): Job & { name: string } {
   const base = (JOBS as Record<string, Job>)[name];
   if (!base) throw new Error(`unknown model job "${name}" — known: ${Object.keys(JOBS).join(", ")}`);
-  const override = env[`MYTODO_MODEL_${name.toUpperCase()}`];
+  const override = rwEnv(`MODEL_${name.toUpperCase()}`, env);
   return { name, ...base, chain: override ? parseChain(override) : base.chain };
 }

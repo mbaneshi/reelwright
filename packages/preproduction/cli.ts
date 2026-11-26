@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 import { asService, servicePrincipalId } from "@reelwright/db/identity";
 const USAGE =
   "usage: cli.ts start [--recipe <name>] <idea…> [--notes <text…>] | advance <runId> [--force] | regenerate <runId> <stage> [note…]" +
@@ -12,9 +13,9 @@ const USAGE =
  * when web authorized this run for a person.
  */
 export function workerContext(org: string | undefined, cmd: string, runId?: string, env: Record<string, string | undefined> = process.env) {
-  const orgId = org ?? env.MYTODO_ORG_ID;
+  const orgId = org ?? rwEnv("ORG_ID", env);
   const userId = servicePrincipalId("worker:preproduction", env.MYTODO_WORKER_PRINCIPAL_ID);
-  if (!orgId || !userId) throw new Error("the pre-production worker has no identity: set MYTODO_ORG_ID (or pass --org), and run `just keys` (or set MYTODO_WORKER_PRINCIPAL_ID)");
+  if (!orgId || !userId) throw new Error("the pre-production worker has no identity: set REELWRIGHT_ORG_ID (or pass --org), and run `just keys` (or set MYTODO_WORKER_PRINCIPAL_ID)");
   const ctx = { orgId, userId, actor: "worker:preproduction", role: "member", source: "worker", requestId: `cli:${cmd}${runId ? `:${runId}` : ""}` } as const;
   return asService(ctx, "worker:preproduction", env.MYTODO_GRANT || undefined);
 }

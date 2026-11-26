@@ -1,15 +1,15 @@
 import { homedir } from "node:os";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { join } from "node:path";
 import { run } from "@reelwright/media";
 
 const env = (k: string) => process.env[k] || undefined;
 // D5 (ledger d-010): one media root. Generated media lives under renders/generate/<kind>/<key>/.
 export const dataRoot = () => resolveDataRoot();
-export const renderRoot = () => env("MYTODO_GENERATE_DIR") ?? join(dataRoot(), "renders", "generate");
+export const renderRoot = () => rwEnv("GENERATE_DIR") ?? join(dataRoot(), "renders", "generate");
 /** Where an input image for normalize may come from. */
 export const inputRoots = () =>
-  env("MYTODO_GENERATE_INPUT_ROOTS")?.split(":").filter(Boolean)
+  rwEnv("GENERATE_INPUT_ROOTS")?.split(":").filter(Boolean)
     ?? [dataRoot(), join(homedir(), "Screenshots"), join(homedir(), "Pictures"), join(homedir(), "Downloads"), join(homedir(), "ai-images")];
 
 let ffmpegMemo: string | null = null;

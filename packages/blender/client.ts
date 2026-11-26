@@ -1,5 +1,5 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,14 +44,14 @@ export const COLOR = {
 } as const;
 
 const env = (k: string) => process.env[k] || undefined;
-const cacheDir = () => env("MYTODO_BLENDER_CACHE") ?? join(homedir(), ".cache/mytodo-blender");
+const cacheDir = () => rwEnv("BLENDER_CACHE") ?? join(homedir(), ".cache/mytodo-blender");
 // D5 (ledger d-010): one media root, #27's <data dir> (MYTODO_DATA_ROOT, shared with Resolve's
 // session data). Blender renders live under renders/blender/<template>/<key>/.
 export const dataRoot = () => resolveDataRoot();
-const renderRoot = () => env("MYTODO_RENDER_DIR") ?? join(dataRoot(), "renders", "blender");
+const renderRoot = () => rwEnv("RENDER_DIR") ?? join(dataRoot(), "renders", "blender");
 // Where a template's input files (a logo, a screen recording) may come from.
 const inputRoots = () =>
-  (env("MYTODO_BLENDER_INPUT_ROOTS")?.split(":") ?? [dataRoot(), renderRoot(), join(homedir(), "mbaneshi-assets"),
+  (rwEnv("BLENDER_INPUT_ROOTS")?.split(":") ?? [dataRoot(), renderRoot(), join(homedir(), "mbaneshi-assets"),
     join(homedir(), "Pictures"), join(homedir(), "Movies")]).filter(Boolean);
 
 // ---- result types (the shared contract, plus Blender's version under its old name) ----------
@@ -70,13 +70,13 @@ export const stats = { blenderLaunches: 0 };
 // output instead. Fall back to the repo layout relative to the agent's working directory.
 export function packageRoot(): string {
   const candidates = [
-    env("MYTODO_BLENDER_PKG"),
+    rwEnv("BLENDER_PKG"),
     dirname(fileURLToPath(import.meta.url)),
     join(process.cwd(), "../../packages/blender"), // eve runs from apps/agent
     join(process.cwd(), "packages/blender"),
   ];
   const root = candidates.find((d) => d && existsSync(join(d, "py/runner.py")));
-  if (!root) throw new Error("Can't find packages/blender — set MYTODO_BLENDER_PKG.");
+  if (!root) throw new Error("Can't find packages/blender — set REELWRIGHT_BLENDER_PKG.");
   return realpathSync(root);
 }
 

@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -26,7 +27,7 @@ export const PRIMARY_MODEL = "gpt-image-2.5-flare";
 export const FALLBACK_MODEL = "gemini-3.1-flash-image";
 
 const pkgRoot = () => {
-  const candidates = [process.env.MYTODO_GENERATE_PKG, import.meta.dir, join(process.cwd(), "../../packages/generate"), join(process.cwd(), "packages/generate")];
+  const candidates = [rwEnv("GENERATE_PKG"), import.meta.dir, join(process.cwd(), "../../packages/generate"), join(process.cwd(), "packages/generate")];
   return candidates.find((d) => d && existsSync(join(d, "styles"))) ?? import.meta.dir;
 };
 

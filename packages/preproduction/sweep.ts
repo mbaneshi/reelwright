@@ -1,3 +1,4 @@
+import { rwEnv } from "@reelwright/media";
 import type { Store } from "./types";
 
 // #296: recovery for runs left `running` by a process that died mid-stage (reboot, power loss,
@@ -13,10 +14,10 @@ export const STALE_RUN_ERROR = "interrupted (process died) — Retry available";
 export const DEFAULT_STALE_MIN = 45;
 
 export function staleAfterMs(env: Record<string, string | undefined> = process.env): number {
-  const raw = env.MYTODO_RUN_STALE_MIN;
+  const raw = rwEnv("RUN_STALE_MIN", env);
   if (raw === undefined || raw === "") return DEFAULT_STALE_MIN * 60_000;
   const min = Number(raw);
-  if (!Number.isFinite(min) || min < 21) throw new Error(`MYTODO_RUN_STALE_MIN must be a number ≥ 21 (a healthy stage can take 20 min), got "${raw}"`);
+  if (!Number.isFinite(min) || min < 21) throw new Error(`REELWRIGHT_RUN_STALE_MIN (legacy MYTODO_RUN_STALE_MIN) must be a number ≥ 21 (a healthy stage can take 20 min), got "${raw}"`);
   return min * 60_000;
 }
 

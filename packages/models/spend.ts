@@ -1,5 +1,5 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dataRoot as resolveDataRoot } from "@reelwright/media";
+import { dataRoot as resolveDataRoot, rwEnv } from "@reelwright/media";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { avalaiKey, AVALAI_USER_URL } from "./avalai";
@@ -45,7 +45,7 @@ const env = (d: SpendDeps) => d.env ?? process.env;
 const now = (d: SpendDeps) => (d.now ?? (() => new Date()))();
 
 export function spendDir(e: Env = process.env): string {
-  return e.MYTODO_SPEND_DIR ?? join(resolveDataRoot({ env: e }), "spend");
+  return rwEnv("SPEND_DIR", e) ?? join(resolveDataRoot({ env: e }), "spend");
 }
 
 /** Local calendar month (the M4 runs on Tehran time), e.g. "2026-10". */

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
-import { contentAddressedJob, failure, mediaKey, run, sha256, tail, validateOutputs, type MediaFailure, type MediaSuccess, type OutputExpect } from "@reelwright/media";
+import { contentAddressedJob, failure, mediaKey, run, rwEnv, sha256, tail, validateOutputs, type MediaFailure, type MediaSuccess, type OutputExpect } from "@reelwright/media";
 import { post } from "./avalai";
 import { ffmpegVersion, renderRoot } from "./common";
 import { cleanWav, tailCheck } from "./wav";
@@ -71,8 +71,8 @@ export function leakCheck(input: string, transcript: string): LeakVerdict {
 
 /** whisper-cli transcript of a WAV (converted to 16 kHz mono first). */
 export async function whisperTranscribe(wav: string, language = "fa"): Promise<string> {
-  const bin = process.env.MYTODO_WHISPER_BIN || "whisper-cli";
-  const model = process.env.MYTODO_WHISPER_MODEL || join(homedir(), "models/whisper/ggml-large-v3-turbo-q5_0.bin");
+  const bin = rwEnv("WHISPER_BIN") || "whisper-cli";
+  const model = rwEnv("WHISPER_MODEL") || join(homedir(), "models/whisper/ggml-large-v3-turbo-q5_0.bin");
   const w16 = wav.replace(/\.wav$/, ".16k.wav");
   await run("ffmpeg", ["-v", "error", "-y", "-i", wav, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", w16], join(wav, ".."), 60_000);
   const r = await run(bin, ["-m", model, "-l", language, "-nt", "-f", w16], join(wav, ".."), 180_000);
