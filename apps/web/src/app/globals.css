@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./tokens.css";
+@import "./type.css";
+@import "./brand.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Dark only for now (spec §4). Every value is a --ds-* step from tokens.css, which is generated
+ * from mbaneshi-ir-site's tokens.json (d-013, d-014). Step roles: 100-300 component bg ·
+ * 400-600 border · 700/800 solid · 900 secondary text · 1000 primary text. Status hues
+ * (red/green/amber/blue) are for badges, borders and icons only — gold is the only text accent.
+ */
+:root {
+  --background: var(--ds-background-100);
+  --foreground: var(--ds-gray-1000);
+  --card: var(--ds-gray-100);
+  --card-foreground: var(--ds-gray-1000);
+  --popover: var(--ds-gray-100);
+  --popover-foreground: var(--ds-gray-1000);
+  --primary: var(--ds-gold-700);
+  --primary-foreground: var(--ds-background-100);
+  --secondary: var(--ds-gray-200);
+  --secondary-foreground: var(--ds-gray-1000);
+  --muted: var(--ds-gray-100);
+  --muted-foreground: var(--ds-gray-900);
+  --accent: var(--ds-gold-700);
+  --accent-foreground: var(--ds-background-100);
+  --destructive: var(--ds-red-700);
+  --border: var(--ds-gray-400);
+  --input: var(--ds-gray-400);
+  --ring: var(--ds-gold-700);
+  --chart-1: var(--ds-gold-700);
+  --chart-2: var(--ds-blue-700);
+  --chart-3: var(--ds-green-700);
+  --chart-4: var(--ds-amber-700);
+  --chart-5: var(--ds-gray-900);
+  --radius: 0.5rem;
+  --sidebar: var(--ds-background-200);
+  --sidebar-foreground: var(--ds-gray-1000);
+  --sidebar-primary: var(--ds-gold-700);
+  --sidebar-primary-foreground: var(--ds-background-100);
+  --sidebar-accent: var(--ds-gray-200);
+  --sidebar-accent-foreground: var(--ds-gray-1000);
+  --sidebar-border: var(--ds-gray-400);
+  --sidebar-ring: var(--ds-gold-700);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Persian UI (#391): Vazirmatn leads (it carries Latin too); headings drop Fraunces, which has no
+     Arabic-script glyphs, and the Latin-tuned negative tracking that breaks joined letters. */
+  html:lang(fa) {
+    --font-heading: var(--font-vazirmatn), var(--font-fraunces), ui-serif, serif;
+    font-family: var(--font-vazirmatn), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Unlayered so it outranks brand.css's `main h1` (in @layer components). */
+html:lang(fa) main h1,
+html:lang(fa) .text-candy {
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}

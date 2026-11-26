@@ -1,0 +1,173 @@
+{
+  "slug": "2026-10-04-wrong-question",
+  "canvases": ["portrait", "square", "story"],
+  "author": { "avatar": "<data dir>/brand/avatar.png" },
+  "langs": {
+    "en": {
+      "documentTitle": "WordPress or Next.js? Wrong question.",
+      "hashtags": ["#ecommerce", "#aiagents", "#headlesscommerce", "#nextjs"],
+      "caption": "Everyone's debating WordPress vs Next.js.\n\nI think it's the wrong question.\n\nPicture an AI agent whose job is checking your stock every morning. It won't log into your dashboard or click through admin pages. It needs data and an API.\n\nIf your business logic is spread across 30 plugins, nobody, human or AI, can easily see how it all fits together.\n\nThat doesn't mean everyone should migrate. A simple store that works fine on WooCommerce should stay there.\n\nBut the question is changing:\nfrom \"how do I build a website?\"\nto \"can software help run my business?\"\n\nWhich one are you asking? 👇\n\nPart 2 next: what an AI-native store actually looks like.",
+      "slides": [
+        {
+          "pill": { "icon": "box", "text": "AI-native business" },
+          "blocks": [
+            { "type": "kicker", "text": "~~WordPress or Next.js?~~" },
+            { "type": "title", "text": "You're asking the wrong question.", "size": 128 },
+            { "type": "card", "label": "Key idea", "labelIcon": "bulb", "text": "The real shift isn't in websites. It's in **who operates the business**: humans, automation and AI agents." }
+          ],
+          "alt": "Title slide. Crossed-out text \"WordPress or Next.js?\" above the headline \"You're asking the wrong question.\" Key idea: the real shift is in who operates the business: humans, automation and AI agents."
+        },
+        {
+          "pill": { "icon": "grid", "text": "Then vs now" },
+          "blocks": [
+            { "type": "headline", "text": "Your website is no longer ==the center.==" },
+            { "type": "card", "variant": "plain", "label": "Then", "rows": [
+              { "arrows": true, "items": [ { "icon": "user", "text": "Human" }, { "icon": "globe", "text": "Website" }, { "icon": "cart", "text": "Checkout" } ] }
+            ] },
+            { "type": "card", "label": "Now", "rows": [
+              { "arrows": true, "trailing": true, "items": [ { "hue": "intro", "icon": "db", "text": "Data" }, { "hue": "edit", "icon": "api", "text": "APIs" } ] },
+              { "items": [ { "hue": "cut", "icon": "globe", "text": "Website" }, { "hue": "deliver", "icon": "phone", "text": "App" }, { "hue": "fairlight", "icon": "chat", "text": "WhatsApp" }, { "hue": "fusion", "icon": "bot", "text": "AI agents", "highlight": true } ] }
+            ] }
+          ],
+          "alt": "Comparison. Then: human → website → checkout. Now: data → APIs → website, app, WhatsApp and AI agents. Headline: \"Your website is no longer the center.\""
+        },
+        {
+          "pill": { "icon": "bot", "text": "A day in 2026" },
+          "blocks": [
+            { "type": "steps", "numbered": false, "items": [ { "hue": "fusion", "icon": "bot", "meta": "06:00 · inventory agent", "title": "\"Flag the products likely to run out this week.\"" } ] },
+            { "type": "headline", "text": "It won't log into your admin panel. It wants ==data.==" },
+            { "type": "tabs", "rows": [ { "items": [ { "icon": "x", "text": "Admin login" }, { "icon": "x", "text": "Clicking" }, { "hue": "edit", "icon": "check", "text": "An API" } ] } ] }
+          ],
+          "alt": "An inventory agent at 06:00 asks to flag products likely to run out this week. Headline: \"It won't log into your admin panel. It wants data.\" Admin login and clicking are crossed out; an API is ticked."
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "What the agent ==actually does.==" },
+            { "type": "steps", "items": [
+              { "hue": "edit", "icon": "db", "title": "`GET /products`", "sub": "Stock levels, every SKU" },
+              { "hue": "fairlight", "icon": "chart", "title": "`GET /sales`", "sub": "Recent sales history" },
+              { "hue": "fusion", "icon": "zap", "title": "Predict demand", "sub": "Which items run out first" },
+              { "hue": "color", "icon": "cart", "title": "Recommend a reorder", "sub": "Quantities, supplier, timing" },
+              { "hue": "intro", "icon": "approve", "title": "A human approves", "sub": "You stay in the loop", "highlight": true }
+            ] }
+          ],
+          "alt": "Five steps the agent takes: get products, get sales, predict demand, recommend a reorder, and a human approves."
+        },
+        {
+          "pill": { "icon": "question", "text": "Myth vs fact" },
+          "blocks": [
+            { "type": "card", "variant": "plain", "muted": true, "tile": { "hue": "media", "icon": "x" }, "label": "Myth", "title": "~~\"WordPress is dead.\"~~", "titleSize": 46 },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "Fact", "title": "A simple store that works? ==Don't migrate.==", "titleSize": 50 },
+            { "type": "card", "variant": "plain", "label": "Where it breaks", "labelIcon": "bulb", "text": "When **30 plugins become your business logic** and nobody, human or AI, can see how they fit together." }
+          ],
+          "alt": "Myth: \"WordPress is dead.\" Fact: \"A simple store that works? Don't migrate.\" It breaks when 30 plugins become your business logic."
+        },
+        {
+          "pill": { "icon": "check", "text": "Your checklist" },
+          "blocks": [
+            { "type": "headline", "text": "Ask this ==instead.==" },
+            { "type": "checklist", "items": [
+              { "hue": "edit", "icon": "db", "text": "Where does my business data live?" },
+              { "hue": "fusion", "icon": "api", "text": "Can software reach it through an ==API?==" },
+              { "hue": "fairlight", "icon": "zap", "text": "Which tasks could run without anyone clicking?" },
+              { "hue": "intro", "icon": "approve", "text": "Where must a human stay in the loop?" }
+            ] }
+          ],
+          "alt": "Checklist, \"Ask this instead\": Where does my business data live? Can software reach it through an API? Which tasks could run without anyone clicking? Where must a human stay in the loop?"
+        },
+        {
+          "pill": { "icon": "bulb", "text": "The takeaway" },
+          "blocks": [
+            { "type": "title", "text": "The website was the beginning.", "size": 112 },
+            { "type": "headline", "text": "The business underneath it is what comes ==next.==", "size": 66 },
+            { "type": "cta", "text": "Follow for Part 2", "icon": "arrow", "sub": "What an AI-native store actually looks like: database, APIs, agents." }
+          ],
+          "alt": "Closing slide: \"The website was the beginning. The business underneath it is what comes next.\" Button: Follow for Part 2."
+        }
+      ]
+    },
+    "fa": {
+      "documentTitle": "وردپرس یا Next.js؟ سؤال اشتباه.",
+      "hashtags": ["#فروشگاه_اینترنتی", "#هوش_مصنوعی", "#کسب_و_کار_آنلاین"],
+      "caption": "همه درگیر این بحث‌اند که وردپرس بهتر است یا Next.js.\nبه نظر من سؤال اشتباهی است.\n\nایجنتی را تصور کنید که هر صبح موجودی انبار را چک می‌کند. وارد پنل مدیریت نمی‌شود و روی هیچ دکمه‌ای کلیک نمی‌کند؛ فقط داده و یک API لازم دارد.\n\nاین یعنی همه باید مهاجرت کنند؟ نه. فروشگاه ساده‌ای که خوب کار می‌کند، همان‌جا بماند.\nاما سؤال دارد عوض می‌شود: از «سایتم را چطور بسازم؟» به «نرم‌افزار می‌تواند کسب‌وکارم را بچرخاند؟»\n\nشما کدام را می‌پرسید؟",
+      "slides": [
+        {
+          "pill": { "icon": "box", "text": "کسب‌وکار هوش‌مصنوعی‌محور" },
+          "blocks": [
+            { "type": "kicker", "text": "وردپرس یا Next.js؟" },
+            { "type": "title", "text": "دارید سؤال اشتباهی می‌پرسید.", "size": 112 },
+            { "type": "card", "label": "ایدهٔ اصلی", "labelIcon": "bulb", "text": "تحول اصلی در سایت‌ها نیست؛ در این است که **چه کسی کسب‌وکار را می‌چرخاند**: آدم‌ها، اتوماسیون و ایجنت‌های هوش مصنوعی." }
+          ],
+          "alt": "اسلاید عنوان. بالای صفحه با رنگ کم‌رنگ: «وردپرس یا Next.js؟» و تیتر اصلی: «دارید سؤال اشتباهی می‌پرسید.» ایدهٔ اصلی: تحول در این است که چه کسی کسب‌وکار را می‌چرخاند."
+        },
+        {
+          "pill": { "icon": "grid", "text": "قبلاً و حالا" },
+          "blocks": [
+            { "type": "headline", "text": "سایت دیگر ==مرکز ماجرا== نیست." },
+            { "type": "card", "variant": "plain", "label": "قبلاً", "rows": [
+              { "arrows": true, "items": [ { "icon": "user", "text": "مشتری" }, { "icon": "globe", "text": "سایت" }, { "icon": "cart", "text": "پرداخت" } ] }
+            ] },
+            { "type": "card", "label": "حالا", "rows": [
+              { "arrows": true, "trailing": true, "items": [ { "hue": "intro", "icon": "db", "text": "داده" }, { "hue": "edit", "icon": "api", "text": "API" } ] },
+              { "items": [ { "hue": "cut", "icon": "globe", "text": "سایت" }, { "hue": "deliver", "icon": "phone", "text": "اپ" }, { "hue": "fairlight", "icon": "chat", "text": "واتس‌اپ" }, { "hue": "fusion", "icon": "bot", "text": "ایجنت هوش مصنوعی", "highlight": true } ] }
+            ] }
+          ],
+          "alt": "مقایسه. قبلاً: مشتری، سایت، پرداخت. حالا: داده، API، و بعد سایت، اپ، واتس‌اپ و ایجنت هوش مصنوعی. تیتر: «سایت دیگر مرکز ماجرا نیست.»"
+        },
+        {
+          "pill": { "icon": "bot", "text": "یک روز در ۲۰۲۶" },
+          "blocks": [
+            { "type": "steps", "numbered": false, "items": [ { "hue": "fusion", "icon": "bot", "meta": "ساعت ۰۶:۰۰ · ایجنت انبار", "title": "«کالاهایی را که این هفته تمام می‌شوند، پیدا کن.»", "size": 34 } ] },
+            { "type": "headline", "text": "وارد پنل مدیریت شما نمی‌شود. فقط ==داده== می‌خواهد." },
+            { "type": "tabs", "rows": [ { "items": [ { "icon": "x", "text": "ورود به پنل" }, { "icon": "x", "text": "کلیک" }, { "hue": "edit", "icon": "check", "text": "یک API" } ] } ] }
+          ],
+          "alt": "ایجنت انبار ساعت ۶ صبح کالاهای رو به اتمام را پیدا می‌کند. تیتر: «وارد پنل مدیریت شما نمی‌شود. فقط داده می‌خواهد.»"
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "ایجنت ==دقیقاً چه می‌کند؟==" },
+            { "type": "steps", "items": [
+              { "hue": "edit", "icon": "db", "title": "`GET /products`", "sub": "موجودی همهٔ کالاها" },
+              { "hue": "fairlight", "icon": "chart", "title": "`GET /sales`", "sub": "سابقهٔ فروش اخیر" },
+              { "hue": "fusion", "icon": "zap", "title": "پیش‌بینی تقاضا", "sub": "کدام کالا زودتر تمام می‌شود" },
+              { "hue": "color", "icon": "cart", "title": "پیشنهاد سفارش دوباره", "sub": "تعداد، تأمین‌کننده، زمان" },
+              { "hue": "intro", "icon": "approve", "title": "یک انسان تأیید می‌کند", "sub": "تصمیم آخر با شماست", "highlight": true }
+            ] }
+          ],
+          "alt": "پنج قدم ایجنت: خواندن کالاها، خواندن فروش، پیش‌بینی تقاضا، پیشنهاد سفارش دوباره، و تأیید نهایی توسط انسان."
+        },
+        {
+          "pill": { "icon": "question", "text": "باور رایج و واقعیت" },
+          "blocks": [
+            { "type": "card", "variant": "plain", "muted": true, "tile": { "hue": "media", "icon": "x" }, "label": "باور رایج", "title": "«وردپرس مُرده.»", "titleSize": 46 },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "واقعیت", "title": "فروشگاه ساده‌ای که خوب کار می‌کند؟ ==مهاجرت نکنید.==", "titleSize": 48 },
+            { "type": "card", "variant": "plain", "label": "مشکل از کجا شروع می‌شود", "labelIcon": "bulb", "text": "وقتی **۳۰ افزونه منطق کسب‌وکارتان را در دست بگیرند** و نه آدم و نه هوش مصنوعی نداند این‌ها چطور به هم وصل‌اند." }
+          ],
+          "alt": "باور رایج: «وردپرس مُرده.» واقعیت: «فروشگاه ساده‌ای که خوب کار می‌کند؟ مهاجرت نکنید.» مشکل وقتی است که ۳۰ افزونه منطق کسب‌وکار را در دست بگیرند."
+        },
+        {
+          "pill": { "icon": "check", "text": "چک‌لیست شما" },
+          "blocks": [
+            { "type": "headline", "text": "به‌جایش ==این‌ها را بپرسید.==" },
+            { "type": "checklist", "items": [
+              { "hue": "edit", "icon": "db", "text": "داده‌های کسب‌وکارم کجاست؟" },
+              { "hue": "fusion", "icon": "api", "text": "نرم‌افزار از طریق ==API== به آن دسترسی دارد؟" },
+              { "hue": "fairlight", "icon": "zap", "text": "کدام کارها بدون کلیکِ آدم انجام می‌شود؟" },
+              { "hue": "intro", "icon": "approve", "text": "کجا باید تصمیم آخر با انسان بماند؟" }
+            ] }
+          ],
+          "alt": "چک‌لیست: داده‌های کسب‌وکارم کجاست؟ نرم‌افزار از طریق API به آن دسترسی دارد؟ کدام کارها بدون کلیک آدم انجام می‌شود؟ تصمیم آخر کجا با انسان می‌ماند؟"
+        },
+        {
+          "pill": { "icon": "bulb", "text": "حرف آخر" },
+          "blocks": [
+            { "type": "title", "text": "سایت فقط شروع ماجرا بود.", "size": 104 },
+            { "type": "headline", "text": "قدم بعدی، ==خودِ کسب‌وکار== است که پشت آن کار می‌کند.", "size": 62 },
+            { "type": "cta", "text": "قسمت دوم را دنبال کنید", "icon": "arrow", "sub": "یک فروشگاه هوش‌مصنوعی‌محور واقعاً چه شکلی است: دیتابیس، API، ایجنت." }
+          ],
+          "alt": "اسلاید پایانی: «سایت فقط شروع ماجرا بود.» دکمه: قسمت دوم را دنبال کنید."
+        }
+      ]
+    }
+  }
+}

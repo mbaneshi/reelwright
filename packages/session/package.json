@@ -1,0 +1,14 @@
+{
+  "name": "@reelwright/session",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./session.ts",
+    "./obs": "./obs.ts"
+  },
+  "dependencies": {
+    "@reelwright/media": "workspace:^",
+    "@reelwright/obs": "workspace:^"
+  }
+}

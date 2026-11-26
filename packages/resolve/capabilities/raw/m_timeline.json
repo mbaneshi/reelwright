@@ -1,0 +1,523 @@
+[
+ {
+  "apis": [
+   "Timeline.DuplicateTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.duplicate",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetName",
+   "Timeline.GetName"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.set_name",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.CreateEmptyTimeline",
+   "MediaPool.DeleteTimelines"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.empty_create",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetStartTimecode",
+   "Timeline.GetStartTimecode"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.start_timecode",
+  "kind": "reversible",
+  "note": "01:00:00:00 -> 00:00:10:00",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetCurrentTimecode",
+   "Timeline.GetCurrentTimecode"
+  ],
+  "executed": true,
+  "id": "timeline.playhead",
+  "kind": "reversible",
+  "note": "now 01:00:02:00",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetSetting",
+   "Timeline.GetSetting"
+  ],
+  "executed": true,
+  "id": "timeline.settings_deprecated",
+  "kind": "reversible",
+  "note": "0 -> 1",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetSettings",
+   "Timeline.GetSettings"
+  ],
+  "executed": true,
+  "id": "timeline.settings_canonical",
+  "kind": "reversible",
+  "note": "GetSettings keys=69",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.AddTrack",
+   "Timeline.SetTrackName",
+   "Timeline.GetTrackName",
+   "Timeline.DeleteTrack",
+   "Timeline.GetTrackCount"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "tracks.add_name_delete",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "delete": true,
+   "name": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.AddTrack",
+   "Timeline.GetTrackSubType"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "tracks.audio_add_subtype",
+  "kind": "reversible",
+  "note": "subtype stereo",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.AddTrack"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "tracks.subtitle_add",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetTrackEnable",
+   "Timeline.GetIsTrackEnabled",
+   "Timeline.SetTrackLock",
+   "Timeline.GetIsTrackLocked"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "tracks.enable_lock",
+  "kind": "reversible",
+  "returned": {
+   "enable": true,
+   "lock": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.AddMarker",
+   "Timeline.GetMarkers",
+   "Timeline.GetMarkerByCustomData",
+   "Timeline.UpdateMarkerCustomData",
+   "Timeline.GetMarkerCustomData",
+   "Timeline.DeleteMarkerAtFrame",
+   "Timeline.DeleteMarkersByColor",
+   "Timeline.DeleteMarkerByCustomData"
+  ],
+  "executed": true,
+  "id": "markers.timeline_crud",
+  "kind": "reversible",
+  "note": "byCustomData n=5 customData=probe-cd2",
+  "returned": {
+   "add": true,
+   "add3": true,
+   "del_cd": true,
+   "del_color": true,
+   "del_frame": true,
+   "update": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.SetMarkInOut",
+   "Timeline.GetMarkInOut",
+   "Timeline.ClearMarkInOut"
+  ],
+  "executed": true,
+  "id": "markin_out.timeline",
+  "kind": "reversible",
+  "returned": {
+   "after_clear": {
+    "audio": {},
+    "video": {}
+   },
+   "clear": true,
+   "set": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.fcpxml_1_10",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_10.fcpxml",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.fcpxml_1_9",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_9.fcpxml",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.fcpxml_1_8",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_8.fcpxml",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.edl",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-edl.edl",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.otio",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-otio.otio",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.csv",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-csv.csv",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.fcp7xml",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcp7xml.xml",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.drt",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-drt.drt",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.Export"
+  ],
+  "executed": true,
+  "id": "export.aaf",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/exports/probe-aaf.aaf",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "executed": true,
+  "id": "timeline.import_fcpxml_1_10",
+  "kind": "reversible",
+  "returned": false,
+  "verified": false
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_fcpxml_1_9",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_edl",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_otio",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_fcp7xml",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_aaf",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportTimelineFromFile"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.import_drt",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportMedia",
+   "MediaPool.AppendToTimeline",
+   "Timeline.AddTrack"
+  ],
+  "executed": true,
+  "id": "timeline.import_srt_subtitles",
+  "kind": "reversible",
+  "note": "subtitle items on track 1: 2",
+  "returned": {
+   "appended": 1,
+   "imported": 1,
+   "type": "Subtitle"
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertGeneratorIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.generator_insert",
+  "kind": "reversible",
+  "note": "10 Step",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertTitleIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.title_insert",
+  "kind": "reversible",
+  "note": "Text",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertFusionTitleIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.fusion_title_insert",
+  "kind": "reversible",
+  "note": "Text+ comps=1",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertFusionCompositionIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.fusion_composition_insert",
+  "kind": "reversible",
+  "note": "Fusion Composition",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertFusionGeneratorIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.fusion_generator_insert",
+  "kind": "reversible",
+  "note": "Noise Gradient",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.InsertOFXGeneratorIntoTimeline"
+  ],
+  "executed": true,
+  "id": "timeline.ofx_generator_insert",
+  "kind": "reversible",
+  "note": "no guessed OFX generator name was accepted",
+  "returned": {
+   "Color Bars": false,
+   "Color Generator": false,
+   "Gradient": false,
+   "Grid": false,
+   "Solid Color": false
+  },
+  "verified": false
+ },
+ {
+  "apis": [
+   "Timeline.SetOutputBlanking",
+   "Timeline.GetOutputBlanking"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "timeline.output_blanking_21_1",
+  "kind": "reversible",
+  "returned": {
+   "after": {
+    "Bottom": 980,
+    "Left": 0,
+    "Right": 1920,
+    "Top": 100
+   },
+   "before": {
+    "Bottom": 1080,
+    "Left": 0,
+    "Right": 1920,
+    "Top": 0
+   },
+   "restore": true,
+   "set": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.CreateCompoundClip"
+  ],
+  "executed": true,
+  "id": "timeline.compound_clip",
+  "kind": "reversible",
+  "note": "probe-compound",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.CreateFusionClip"
+  ],
+  "executed": true,
+  "id": "timeline.fusion_clip",
+  "kind": "reversible",
+  "note": "Fusion Clip 1",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.DeleteClips"
+  ],
+  "executed": true,
+  "id": "timeline.delete_clips",
+  "kind": "destructive",
+  "note": "7 -> 6",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.DeleteTimelines"
+  ],
+  "executed": true,
+  "id": "timeline.delete",
+  "kind": "destructive",
+  "returned": true,
+  "verified": true
+ }
+]

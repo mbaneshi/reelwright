@@ -1,0 +1,32 @@
+{
+  "name": "@reelwright/motion",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "studio": "remotion studio remotion/index.ts --public-dir=../carousel/fonts"
+  },
+  "dependencies": {
+    "@reelwright/media": "workspace:^",
+    "@remotion/bundler": "4.0.533",
+    "@remotion/captions": "4.0.533",
+    "@remotion/lottie": "4.0.533",
+    "@remotion/media-utils": "4.0.533",
+    "@remotion/paths": "4.0.533",
+    "@remotion/renderer": "4.0.533",
+    "@remotion/transitions": "4.0.533",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.137",
+    "lottie-web": "5.12.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.533",
+    "three": "0.186.1",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.533",
+    "@types/react": "19.2.2"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "gaps": [
+    "Ranked isn't the same as cited. Seer's cited-vs-uncited data shows that inside the same AI answer, being one of the few cited sources is what earns the remaining clicks. Most posts only show the drop, not this split.",
+    "Clicks aren't the only measure. Pew found only 1% of visits click a link inside the summary, so a citation works more like brand exposure than a traffic source. This sets up the series' measurement thread (count appearances, not just visits).",
+    "The decline isn't only about AI Overviews. Seer found click-through rate fell 41% even on queries without them, meaning people are taking questions to ChatGPT and Perplexity too. That supports checking several engines, not just Google.",
+    "A small-business-friendly version of the self-check: ask the same 5 customer questions in ChatGPT and Perplexity, run each one 2–3 times (answers change between runs), and note whether you're named, linked, or absent. Almost nobody explains that one check isn't enough because answers vary.",
+    "A Persian-language angle: few posts explain GEO in Persian, and Persian queries likely draw on a smaller pool of sources. That's a hypothesis for viewers to test, not a verified fact.",
+    "A correct reading of the 40% GEO figure (lab benchmark, relative share of attributed text) as a myth-busting point that builds credibility for the series."
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Pew Research Center tracked the real browsing of 900 U.S. adults in March 2025. When a Google search showed an AI summary, people clicked a regular result link on 8% of visits. Without a summary, they clicked on 15% of visits, almost twice as often.",
+      "source": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "confidence": "high"
+    },
+    {
+      "id": "f2",
+      "claim": "In the same Pew study, people clicked a link inside the AI summary itself on only 1% of visits. They were also more likely to stop browsing entirely after a page with a summary (26%) than after one without (16%). About 18% of the Google searches studied produced an AI summary.",
+      "source": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "confidence": "high"
+    },
+    {
+      "id": "f3",
+      "claim": "Ahrefs studied 300,000 keywords using Google Search Console data. When an AI Overview appeared, the #1-ranked page had a 58% lower average click-through rate: about 1.6% in December 2025, versus 7.3% in December 2023. Lower positions were hit too, from about 50% lower at position 2 to about 19% lower at position 10. Ahrefs' April 2025 version of the study found a 34.5% drop.",
+      "source": "https://ahrefs.com/blog/ai-overviews-reduce-clicks-update",
+      "confidence": "high"
+    },
+    {
+      "id": "f4",
+      "claim": "Seer Interactive looked at 3,119 informational queries across 42 organizations. On queries with AI Overviews, organic click-through rate fell 61%, from 1.76% in June 2024 to 0.61% in September 2025. Click-through rate on queries without AI Overviews also fell 41% year over year.",
+      "source": "https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update",
+      "confidence": "high"
+    },
+    {
+      "id": "f5",
+      "claim": "In Seer's Q3 2025 data, brands cited inside an AI Overview got 35% higher organic click-through rate than brands that weren't cited (0.70% vs 0.52%). Their paid click-through rate was 91% higher (7.89% vs 4.14%).",
+      "source": "https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update",
+      "confidence": "high"
+    },
+    {
+      "id": "f6",
+      "claim": "At Google I/O 2026, Sundar Pichai said AI Overviews has over 2.5 billion monthly active users. He also said AI Mode passed 1 billion monthly active users about a year after launch.",
+      "source": "https://blog.google/innovation-and-ai/sundar-pichai-io-2026/",
+      "confidence": "high"
+    },
+    {
+      "id": "f7",
+      "claim": "On February 27, 2026, OpenAI said ChatGPT had reached 900 million weekly active users, up from 800 million in October 2025.",
+      "source": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users",
+      "confidence": "high"
+    },
+    {
+      "id": "f8",
+      "claim": "The paper that named 'Generative Engine Optimization' (Aggarwal et al., Princeton/IIT Delhi, KDD 2024, arXiv 2311.09735) found that adding statistics, citations, and quotations could raise a source's visibility in AI-generated answers by up to 40%. This was measured on a 10,000-query benchmark in a controlled simulator, not on live engines.",
+      "source": "https://arxiv.org/pdf/2311.09735",
+      "confidence": "medium"
+    }
+  ],
+  "examples": [
+    "Pew found that Wikipedia, YouTube and Reddit are the most-linked sources in Google AI summaries (about 15% of all AI summary sources). Small businesses are competing for those few slots against giant platforms, not just against nearby competitors.",
+    "Seer's split shows two brands on the same AI Overview query getting different results: the cited one got about 35% more organic clicks than the uncited one. It's the clearest real-world 'ranked vs. cited' comparison available.",
+    "Ahrefs' position-1 numbers make a simple before/after for the carousel: about 7 clicks per 100 searches in 2023, about 1.6 in 2025 when an AI Overview sits on top.",
+    "Chegg sued Google in February 2025, saying AI Overviews cut its traffic. It's a well-known case of a publisher that ranked well and still lost visibility (not verified in this session; check before using).",
+    "Penske Media (Rolling Stone, Variety) sued Google in September 2025 over AI Overviews using its content and reducing clicks (not verified in this session; check before using)."
+  ],
+  "alreadyPosted": [
+    "'SEO is dead / Google is dying' hot takes",
+    "The headline click-drop numbers (Ahrefs 34.5%/58%, Pew 8% vs 15%) used without context, often with the wrong study dates",
+    "'Zero-click search' explainers that stop at 'you lose traffic' and offer no next step",
+    "Generic 'GEO vs SEO' comparison tables and 'top 10 GEO tactics' listicles",
+    "The Princeton '40% visibility boost' figure quoted as if it applied to live ChatGPT or Google results",
+    "Lists of user counts (ChatGPT weekly users, AI Overviews monthly users) with no 'so what' for small businesses"
+  ]
+}

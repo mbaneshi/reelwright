@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"title","type":"string","label":"Title","default":"یک جمله، چند قدم؟"},
+  {"id":"label","type":"string","label":"Series pill","default":"Claude Code از صفر تا agent · قسمت ۲"},
+  {"id":"accent","type":"enum","label":"Accent","default":"gold","options":[{"value":"gold","label":"Gold"},{"value":"coral","label":"Coral"},{"value":"pink","label":"Pink"},{"value":"purple","label":"Purple"},{"value":"blue","label":"Blue"},{"value":"teal","label":"Teal"},{"value":"paper","label":"Paper"}]},
+  {"id":"lang","type":"enum","label":"Language","default":"fa","options":[{"value":"fa","label":"Persian"},{"value":"ar","label":"Arabic"},{"value":"en","label":"English"}]}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  .stack { position: absolute; left: 0; right: 0; top: calc(100vh * 0.06); display: flex; flex-direction: column; align-items: center; gap: calc(min(100vw, 100vh) * 0.035); }
+  .landscape .stack { top: 34%; }
+  #pill { font-family: var(--fa); font-size: calc(min(100vw, 100vh) * 0.034); }
+  #title { font-family: var(--fa); font-weight: 900; font-size: calc(min(100vw, 100vh) * 0.105); line-height: 1.25; text-align: center; background-size: 200% 100%; white-space: nowrap; max-width: 92%; }
+  #title.wrap { white-space: normal; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <div class="stack">
+    <div id="pill" class="pill clip" dir="rtl" data-start="0" data-duration="3" data-track-index="1"></div>
+    <div id="title" class="candy clip" dir="rtl" data-start="0" data-duration="3" data-track-index="2"></div>
+  </div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const W = +document.getElementById("root").dataset.width, H = +document.getElementById("root").dataset.height;
+  if (W > H) document.getElementById("root").classList.add("landscape");
+  // Language sets direction (fa/ar right-to-left, en left-to-right); Vazirmatn covers all three scripts.
+  const dir = v.lang === "en" ? "ltr" : "rtl";
+  document.documentElement.lang = v.lang; document.getElementById("pill").dir = dir; document.getElementById("title").dir = dir;
+  document.getElementById("pill").textContent = v.label;   // textContent: data never becomes markup
+  document.getElementById("title").textContent = v.title;
+  // Fit: shrink the title to the frame width (down to 62% of base), then wrap to two lines. Runs
+  // once fonts are ready, since measuring with a fallback face gives the wrong width.
+  document.fonts.ready.then(() => {
+    const t = document.getElementById("title"), maxW = W * 0.92;
+    let size = parseFloat(getComputedStyle(t).fontSize); const floor = size * 0.62;
+    t.style.maxWidth = "none";
+    while (t.scrollWidth > maxW && size > floor) { size *= 0.95; t.style.fontSize = size + "px"; }
+    if (t.scrollWidth > maxW) { t.classList.add("wrap"); t.style.maxWidth = maxW + "px"; }
+  });
+  const tones = { gold: "#E5B53B", coral: "#E47A5B", pink: "#C97FB6", purple: "#A48BCE", blue: "#6BA2DA", teal: "#6CC5B2", paper: "#F2F0EA" };
+  document.getElementById("pill").style.background = `linear-gradient(180deg, #F2C95A, ${tones[v.accent] || tones.gold})`;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#pill", { opacity: 0, y: -40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0)
+    .fromTo("#title", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.2)
+    .fromTo("#title", { backgroundPosition: "0% 50%" }, { backgroundPosition: "100% 50%", duration: 3, ease: "none", immediateRender: false }, 0);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1686 @@
+{
+ "generated_at": "2026-10-01T07:27:07.056Z",
+ "resolve": "21.1.0.17 Free (macOS)",
+ "cases": [
+  {
+   "apis": [
+    "Timeline.DuplicateTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.duplicate",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetName",
+    "Timeline.GetName"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.set_name",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.CreateEmptyTimeline",
+    "MediaPool.DeleteTimelines"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.empty_create",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetStartTimecode",
+    "Timeline.GetStartTimecode"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.start_timecode",
+   "kind": "reversible",
+   "note": "01:00:00:00 -> 00:00:10:00",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetCurrentTimecode",
+    "Timeline.GetCurrentTimecode"
+   ],
+   "executed": true,
+   "id": "timeline.playhead",
+   "kind": "reversible",
+   "note": "now 01:00:02:00",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetSetting",
+    "Timeline.GetSetting"
+   ],
+   "executed": true,
+   "id": "timeline.settings_deprecated",
+   "kind": "reversible",
+   "note": "0 -> 1",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetSettings",
+    "Timeline.GetSettings"
+   ],
+   "executed": true,
+   "id": "timeline.settings_canonical",
+   "kind": "reversible",
+   "note": "GetSettings keys=69",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.AddTrack",
+    "Timeline.SetTrackName",
+    "Timeline.GetTrackName",
+    "Timeline.DeleteTrack",
+    "Timeline.GetTrackCount"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "tracks.add_name_delete",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "delete": true,
+    "name": true
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.AddTrack",
+    "Timeline.GetTrackSubType"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "tracks.audio_add_subtype",
+   "kind": "reversible",
+   "note": "subtype stereo",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.AddTrack"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "tracks.subtitle_add",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetTrackEnable",
+    "Timeline.GetIsTrackEnabled",
+    "Timeline.SetTrackLock",
+    "Timeline.GetIsTrackLocked"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "tracks.enable_lock",
+   "kind": "reversible",
+   "returned": {
+    "enable": true,
+    "lock": true
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.AddMarker",
+    "Timeline.GetMarkers",
+    "Timeline.GetMarkerByCustomData",
+    "Timeline.UpdateMarkerCustomData",
+    "Timeline.GetMarkerCustomData",
+    "Timeline.DeleteMarkerAtFrame",
+    "Timeline.DeleteMarkersByColor",
+    "Timeline.DeleteMarkerByCustomData"
+   ],
+   "executed": true,
+   "id": "markers.timeline_crud",
+   "kind": "reversible",
+   "note": "byCustomData n=5 customData=probe-cd2",
+   "returned": {
+    "add": true,
+    "add3": true,
+    "del_cd": true,
+    "del_color": true,
+    "del_frame": true,
+    "update": true
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetMarkInOut",
+    "Timeline.GetMarkInOut",
+    "Timeline.ClearMarkInOut"
+   ],
+   "executed": true,
+   "id": "markin_out.timeline",
+   "kind": "reversible",
+   "returned": {
+    "after_clear": {
+     "audio": {},
+     "video": {}
+    },
+    "clear": true,
+    "set": true
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.fcpxml_1_10",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_10.fcpxml",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.fcpxml_1_9",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_9.fcpxml",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.fcpxml_1_8",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcpxml_1_8.fcpxml",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.edl",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-edl.edl",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.otio",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-otio.otio",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.csv",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-csv.csv",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.fcp7xml",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-fcp7xml.xml",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.drt",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-drt.drt",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.Export"
+   ],
+   "executed": true,
+   "id": "export.aaf",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/exports/probe-aaf.aaf",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "executed": true,
+   "id": "timeline.import_fcpxml_1_10",
+   "kind": "reversible",
+   "returned": false,
+   "verified": false,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_fcpxml_1_9",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_edl",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_otio",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_fcp7xml",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_aaf",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportTimelineFromFile"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.import_drt",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportMedia",
+    "MediaPool.AppendToTimeline",
+    "Timeline.AddTrack"
+   ],
+   "executed": true,
+   "id": "timeline.import_srt_subtitles",
+   "kind": "reversible",
+   "note": "subtitle items on track 1: 2",
+   "returned": {
+    "appended": 1,
+    "imported": 1,
+    "type": "Subtitle"
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertGeneratorIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.generator_insert",
+   "kind": "reversible",
+   "note": "10 Step",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertTitleIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.title_insert",
+   "kind": "reversible",
+   "note": "Text",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertFusionTitleIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.fusion_title_insert",
+   "kind": "reversible",
+   "note": "Text+ comps=1",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertFusionCompositionIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.fusion_composition_insert",
+   "kind": "reversible",
+   "note": "Fusion Composition",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertFusionGeneratorIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.fusion_generator_insert",
+   "kind": "reversible",
+   "note": "Noise Gradient",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.InsertOFXGeneratorIntoTimeline"
+   ],
+   "executed": true,
+   "id": "timeline.ofx_generator_insert",
+   "kind": "reversible",
+   "note": "no guessed OFX generator name was accepted",
+   "returned": {
+    "Color Bars": false,
+    "Color Generator": false,
+    "Gradient": false,
+    "Grid": false,
+    "Solid Color": false
+   },
+   "verified": false,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.SetOutputBlanking",
+    "Timeline.GetOutputBlanking"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "timeline.output_blanking_21_1",
+   "kind": "reversible",
+   "returned": {
+    "after": {
+     "Bottom": 980,
+     "Left": 0,
+     "Right": 1920,
+     "Top": 100
+    },
+    "before": {
+     "Bottom": 1080,
+     "Left": 0,
+     "Right": 1920,
+     "Top": 0
+    },
+    "restore": true,
+    "set": true
+   },
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.CreateCompoundClip"
+   ],
+   "executed": true,
+   "id": "timeline.compound_clip",
+   "kind": "reversible",
+   "note": "probe-compound",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.CreateFusionClip"
+   ],
+   "executed": true,
+   "id": "timeline.fusion_clip",
+   "kind": "reversible",
+   "note": "Fusion Clip 1",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "Timeline.DeleteClips"
+   ],
+   "executed": true,
+   "id": "timeline.delete_clips",
+   "kind": "destructive",
+   "note": "7 -> 6",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.DeleteTimelines"
+   ],
+   "executed": true,
+   "id": "timeline.delete",
+   "kind": "destructive",
+   "returned": true,
+   "verified": true,
+   "group": "m_timeline"
+  },
+  {
+   "apis": [
+    "MediaPool.AddSubFolder",
+    "Folder.GetName",
+    "MediaPool.DeleteFolders"
+   ],
+   "executed": true,
+   "id": "bins.add_rename_delete",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "delete": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.SetCurrentFolder",
+    "MediaPool.GetCurrentFolder"
+   ],
+   "executed": true,
+   "id": "bins.current_folder",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.MoveClips",
+    "MediaPool.MoveFolders"
+   ],
+   "executed": true,
+   "id": "bins.move_clips_and_folders",
+   "kind": "reversible",
+   "returned": {
+    "move_clips": true,
+    "move_folders": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportMedia"
+   ],
+   "executed": true,
+   "id": "import.canonical_dict_form",
+   "kind": "reversible",
+   "note": "README canonical [{FilePath=...}] form",
+   "returned": 0,
+   "verified": false,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportMedia"
+   ],
+   "executed": true,
+   "id": "import.deprecated_paths_form",
+   "kind": "reversible",
+   "note": "deprecated list-of-paths form",
+   "returned": 1,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaStorage.AddItemListToMediaPool"
+   ],
+   "executed": true,
+   "id": "import.media_storage_dict",
+   "kind": "reversible",
+   "returned": 1,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportMedia"
+   ],
+   "executed": true,
+   "id": "import.image_sequence_range",
+   "kind": "reversible",
+   "note": "dict form with StartIndex/EndIndex",
+   "returned": 0,
+   "verified": false,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaStorage.GetMountedVolumeList",
+    "MediaStorage.GetSubFolderList",
+    "MediaStorage.GetFileList"
+   ],
+   "executed": true,
+   "id": "storage.browse",
+   "kind": "read-only",
+   "note": "paths outside Media Storage volumes list as empty",
+   "returned": {
+    "files": 1,
+    "outside_volume": 0,
+    "subfolders": 4,
+    "volumes": 1
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetMetadata",
+    "MediaPoolItem.GetMetadata"
+   ],
+   "executed": true,
+   "id": "clip.metadata_canonical",
+   "kind": "reversible",
+   "note": "keys=2",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetMetadata",
+    "MediaPoolItem.GetMetadata"
+   ],
+   "executed": true,
+   "id": "clip.metadata_deprecated",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetThirdPartyMetadata",
+    "MediaPoolItem.GetThirdPartyMetadata"
+   ],
+   "executed": true,
+   "id": "clip.third_party_metadata",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetClipProperty",
+    "MediaPoolItem.GetClipProperty"
+   ],
+   "executed": true,
+   "id": "clip.clip_property",
+   "kind": "reversible",
+   "note": "GetClipProperty() keys=263",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetClipColor",
+    "MediaPoolItem.GetClipColor",
+    "MediaPoolItem.ClearClipColor"
+   ],
+   "executed": true,
+   "id": "clip.color",
+   "kind": "reversible",
+   "returned": {
+    "clear": true,
+    "set": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.AddFlag",
+    "MediaPoolItem.GetFlagList",
+    "MediaPoolItem.ClearFlags"
+   ],
+   "executed": true,
+   "id": "clip.flags",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "clear": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.AddMarker",
+    "MediaPoolItem.GetMarkers",
+    "MediaPoolItem.UpdateMarkerCustomData",
+    "MediaPoolItem.GetMarkerCustomData",
+    "MediaPoolItem.DeleteMarkerAtFrame",
+    "MediaPoolItem.DeleteMarkersByColor"
+   ],
+   "executed": true,
+   "id": "clip.markers",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "del": true,
+    "del_all": true,
+    "update": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetMarkInOut",
+    "MediaPoolItem.GetMarkInOut",
+    "MediaPoolItem.ClearMarkInOut"
+   ],
+   "executed": true,
+   "id": "clip.mark_in_out",
+   "kind": "reversible",
+   "returned": {
+    "clear": true,
+    "got": {
+     "audio": {
+      "in": 10,
+      "out": 40
+     },
+     "video": {
+      "in": 10,
+      "out": 40
+     }
+    },
+    "set": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.SetName",
+    "MediaPoolItem.GetName"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "clip.name",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.GetAudioMapping",
+    "MediaPoolItem.SetAudioMapping"
+   ],
+   "executed": true,
+   "id": "clip.audio_mapping_21_1",
+   "kind": "reversible",
+   "note": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{\"1\":{\"channel_idx\":[1],\"mute\":false,\"type\":\"mono\"}}}",
+   "returned": {
+    "set": true,
+    "type": "string"
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.LinkProxyMedia",
+    "MediaPoolItem.UnlinkProxyMedia"
+   ],
+   "executed": true,
+   "id": "clip.proxy_link",
+   "kind": "reversible",
+   "note": "proxy path=~/Movies/resolve-capability-fixtures/proxy/clip-a-1080x1920-30p-6s.mov",
+   "returned": {
+    "link": true,
+    "unlink": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.ReplaceClip"
+   ],
+   "executed": true,
+   "id": "clip.replace",
+   "kind": "reversible",
+   "note": "~/Movies/resolve-capability-fixtures/clip-a-copy-1080x1920-30p-6s.mov",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPoolItem.GetUniqueId",
+    "MediaPool.SetSelectedClip",
+    "MediaPool.GetSelectedClips"
+   ],
+   "executed": true,
+   "id": "clip.unique_id_and_select",
+   "kind": "reversible",
+   "note": "GetSelectedClips returned table (selection may need the Media page in focus)",
+   "returned": {
+    "id": "52f1b002-70de-41d8-9d00-ae5cead9c5eb",
+    "selected_type": "table",
+    "set": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.ExportMetadata"
+   ],
+   "executed": true,
+   "id": "pool.export_metadata",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "Folder.Export"
+   ],
+   "executed": true,
+   "id": "pool.folder_export_drb",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.ImportFolderFromFile"
+   ],
+   "executed": true,
+   "id": "pool.import_folder_drb",
+   "kind": "reversible",
+   "note": "imported bin clips=6",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.RefreshFolders",
+    "Folder.GetIsFolderStale"
+   ],
+   "executed": true,
+   "id": "pool.refresh",
+   "kind": "read-only",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.UnlinkClips",
+    "MediaPool.RelinkClips"
+   ],
+   "executed": true,
+   "id": "pool.unlink_relink",
+   "kind": "reversible",
+   "note": "after unlink=OFFLINE - ",
+   "returned": {
+    "relink": true,
+    "unlink": true
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.GetClipMatteList",
+    "MediaPool.GetTimelineMatteList"
+   ],
+   "executed": true,
+   "id": "pool.matte_lists",
+   "kind": "read-only",
+   "returned": {
+    "clip": "table",
+    "timeline": "table"
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.AppendToTimeline"
+   ],
+   "executed": true,
+   "id": "pool.append_to_timeline_dict",
+   "kind": "reversible",
+   "note": "duration=29 (endFrame exclusive)",
+   "returned": 1,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.AppendToTimeline"
+   ],
+   "executed": true,
+   "id": "pool.append_to_timeline_list",
+   "kind": "reversible",
+   "note": "deprecated list form",
+   "returned": 1,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaPool.CreateMulticamClip"
+   ],
+   "executed": true,
+   "id": "pool.stereo_and_multicam_21_1",
+   "kind": "reversible",
+   "note": "clips created in bin=1",
+   "returned": {
+    "values_returned": 1
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaStorage.AddClipMattesToMediaPool"
+   ],
+   "executed": true,
+   "id": "storage.mattes_to_pool",
+   "kind": "reversible",
+   "returned": true,
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "MediaStorage.SetCloneToolSettings",
+    "MediaStorage.GetCloneStatus"
+   ],
+   "executed": true,
+   "id": "storage.clone_settings_21_1",
+   "kind": "read-only",
+   "note": "clone not started (copies files); only status read",
+   "returned": {
+    "status": {
+     "CompletionPercentage": 100,
+     "JobStatus": "Complete"
+    }
+   },
+   "verified": true,
+   "group": "m_media"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetProperties",
+    "TimelineItem.GetProperties"
+   ],
+   "executed": true,
+   "id": "item.properties_canonical",
+   "kind": "reversible",
+   "note": "property keys=32",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetProperty",
+    "TimelineItem.GetProperty"
+   ],
+   "executed": true,
+   "id": "item.properties_deprecated",
+   "kind": "reversible",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetProperties"
+   ],
+   "executed": true,
+   "id": "item.crop_flip_composite",
+   "kind": "reversible",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetProperties",
+    "TimelineItem.GetProperties"
+   ],
+   "executed": true,
+   "id": "item.audio_properties_21_1",
+   "kind": "reversible",
+   "note": "AudioVolume 0 -> -6",
+   "returned": {
+    "keys": [
+     "AudioPan",
+     "AudioPanEnabled",
+     "AudioPitchCents",
+     "AudioPitchEnabled",
+     "AudioPitchSemiTones",
+     "AudioVolume",
+     "AudioVolumeEnabled"
+    ],
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetName",
+    "TimelineItem.GetName"
+   ],
+   "cleanup": true,
+   "executed": true,
+   "id": "item.name",
+   "kind": "reversible",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetFades",
+    "TimelineItem.GetFades"
+   ],
+   "executed": true,
+   "id": "item.fades_21_1",
+   "kind": "reversible",
+   "returned": {
+    "got": {
+     "FadeIn": 10,
+     "FadeOut": 15
+    },
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetSpeed",
+    "TimelineItem.GetSpeed"
+   ],
+   "executed": true,
+   "id": "item.speed_21_1",
+   "kind": "reversible",
+   "returned": {
+    "after": {
+     "Percentage": 50,
+     "PitchCorrection": true
+    },
+    "before": {
+     "Percentage": 100,
+     "PitchCorrection": true
+    },
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddTransition"
+   ],
+   "executed": true,
+   "id": "item.transition_21_1",
+   "kind": "reversible",
+   "note": "variant 5: Dip To Color Dissolve dur=10",
+   "returned": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.GetType"
+   ],
+   "executed": true,
+   "id": "item.type_21_1",
+   "kind": "read-only",
+   "returned": "video",
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddMarker",
+    "TimelineItem.GetMarkers",
+    "TimelineItem.UpdateMarkerCustomData",
+    "TimelineItem.GetMarkerByCustomData",
+    "TimelineItem.DeleteMarkerByCustomData",
+    "TimelineItem.DeleteMarkersByColor"
+   ],
+   "executed": true,
+   "id": "item.markers",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "del": true,
+    "del_all": true,
+    "update": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddFlag",
+    "TimelineItem.GetFlagList",
+    "TimelineItem.ClearFlags",
+    "TimelineItem.SetClipColor",
+    "TimelineItem.GetClipColor",
+    "TimelineItem.ClearClipColor",
+    "TimelineItem.SetClipEnabled",
+    "TimelineItem.GetClipEnabled"
+   ],
+   "executed": true,
+   "id": "item.flags_color_enable",
+   "kind": "reversible",
+   "returned": {
+    "color": true,
+    "enable": true,
+    "flag": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.GetLinkedItems",
+    "Timeline.SetClipsLinked"
+   ],
+   "executed": true,
+   "id": "item.linked_items",
+   "kind": "reversible",
+   "note": "1 -> 0",
+   "returned": {
+    "relink": true,
+    "unlink": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddTake",
+    "TimelineItem.GetTakesCount",
+    "TimelineItem.SelectTakeByIndex",
+    "TimelineItem.GetSelectedTakeIndex",
+    "TimelineItem.DeleteTakeByIndex",
+    "TimelineItem.FinalizeTake"
+   ],
+   "executed": true,
+   "id": "item.takes",
+   "kind": "reversible",
+   "note": "takes=2",
+   "returned": {
+    "add": true,
+    "delete": true,
+    "finalize": true,
+    "select": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddFusionComp",
+    "TimelineItem.GetFusionCompCount",
+    "TimelineItem.GetFusionCompNameList",
+    "TimelineItem.RenameFusionCompByName",
+    "TimelineItem.ExportFusionComp",
+    "TimelineItem.ImportFusionComp",
+    "TimelineItem.LoadFusionCompByName",
+    "TimelineItem.DeleteFusionCompByName"
+   ],
+   "executed": true,
+   "id": "item.fusion_comps",
+   "kind": "reversible",
+   "note": "comps 0 -> 1 -> import 1 -> delete 1",
+   "returned": {
+    "add": true,
+    "delete": false,
+    "export": true,
+    "import": true,
+    "load": true,
+    "names_after_import": [
+     "probe-comp"
+    ],
+    "names_after_rename": [
+     "probe-comp"
+    ],
+    "rename": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetOutputBlanking",
+    "TimelineItem.GetOutputBlanking",
+    "TimelineItem.SetUseTimelineForOutputBlanking",
+    "TimelineItem.GetUseTimelineForOutputBlanking"
+   ],
+   "executed": true,
+   "id": "item.output_blanking_21_1",
+   "kind": "reversible",
+   "returned": {
+    "after": {
+     "Bottom": 1920,
+     "Left": 0,
+     "Right": 1080,
+     "Top": 50
+    },
+    "before": {
+     "Bottom": 1920,
+     "Left": 0,
+     "Right": 1080,
+     "Top": 0
+    },
+    "set": true,
+    "use_tl": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.GetSourceAudioChannelMapping",
+    "TimelineItem.SetSourceAudioChannelMapping"
+   ],
+   "executed": true,
+   "id": "item.audio_channel_mapping_21_1",
+   "kind": "reversible",
+   "note": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{\"1\":{\"channel_idx\":[1],\"mute\":false,\"type\":\"mono\"}}}",
+   "returned": {
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetColorOutputCache",
+    "TimelineItem.GetIsColorOutputCacheEnabled",
+    "TimelineItem.SetFusionOutputCache",
+    "TimelineItem.GetIsFusionOutputCacheEnabled"
+   ],
+   "executed": true,
+   "id": "item.caches",
+   "kind": "reversible",
+   "note": "both setters return false on Free 21.1 with project cache mode at default",
+   "returned": {
+    "color": false,
+    "fusion": false,
+    "g1": 0,
+    "g2": -1
+   },
+   "unverifiable": false,
+   "verified": false,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.GetMediaPoolItem",
+    "TimelineItem.GetSourceStartFrame",
+    "TimelineItem.GetSourceEndFrame"
+   ],
+   "executed": true,
+   "id": "item.media_pool_item_and_source",
+   "kind": "read-only",
+   "returned": {
+    "e": 120,
+    "name": "clip-a-1080x1920-30p-6s.mov",
+    "s": 0
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.UpdateSidecar"
+   ],
+   "executed": true,
+   "id": "item.update_sidecar_non_braw",
+   "kind": "reversible",
+   "note": "only meaningful for BRAW/R3D; fixture is H.264 (not applicable)",
+   "returned": false,
+   "unverifiable": true,
+   "verified": false,
+   "group": "m_items"
+  },
+  {
+   "apis": [
+    "TimelineItem.GetNodeGraph",
+    "Graph.GetNumNodes",
+    "Graph.GetNodeLabel",
+    "Graph.GetToolsInNode",
+    "Graph.GetLUT",
+    "Graph.GetNodeCacheMode"
+   ],
+   "executed": true,
+   "id": "graph.read",
+   "kind": "read-only",
+   "returned": {
+    "cache": -1,
+    "label": "",
+    "lut": "",
+    "nodes": 1
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Project.RefreshLUTList",
+    "Graph.SetLUT",
+    "Graph.GetLUT"
+   ],
+   "executed": true,
+   "id": "graph.lut_relative_master",
+   "kind": "reversible",
+   "returned": {
+    "got": "HDR ST 2084/Gamma 2.4 to HDR 800 nits.cube",
+    "refresh": true,
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Graph.SetLUT",
+    "Graph.GetLUT"
+   ],
+   "executed": true,
+   "id": "graph.lut_absolute_master",
+   "kind": "reversible",
+   "returned": {
+    "got": "HDR ST 2084/Gamma 2.4 to HDR 800 nits.cube",
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Graph.SetLUT"
+   ],
+   "executed": true,
+   "id": "graph.lut_outside_lut_folders",
+   "kind": "reversible",
+   "note": "a .cube outside the master/custom LUT folders",
+   "returned": false,
+   "unverifiable": false,
+   "verified": false,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Graph.SetNodeEnabled"
+   ],
+   "executed": true,
+   "id": "graph.node_enable",
+   "kind": "reversible",
+   "note": "no getter for node enabled state: executed only",
+   "returned": {
+    "off": true,
+    "on": true
+   },
+   "unverifiable": true,
+   "verified": false,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Graph.SetNodeCacheMode",
+    "Graph.GetNodeCacheMode"
+   ],
+   "executed": true,
+   "id": "graph.node_cache",
+   "kind": "reversible",
+   "returned": {
+    "got": 1,
+    "set": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "TimelineItem.SetCDL"
+   ],
+   "executed": true,
+   "id": "color.cdl",
+   "kind": "reversible",
+   "note": "no CDL getter; verified only via ExportLUT difference below",
+   "returned": true,
+   "unverifiable": true,
+   "verified": false,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "TimelineItem.ExportLUT"
+   ],
+   "executed": true,
+   "id": "color.export_lut_after_cdl",
+   "kind": "reversible",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "TimelineItem.AddVersion",
+    "TimelineItem.GetVersionNameList",
+    "TimelineItem.LoadVersionByName",
+    "TimelineItem.GetCurrentVersion",
+    "TimelineItem.RenameVersionByName",
+    "TimelineItem.DeleteVersionByName"
+   ],
+   "executed": true,
+   "id": "color.versions",
+   "kind": "reversible",
+   "returned": {
+    "add": true,
+    "current": {
+     "versionName": "probe-v",
+     "versionType": 0
+    },
+    "delete": true,
+    "load": true,
+    "rename": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "TimelineItem.CopyGrades"
+   ],
+   "executed": true,
+   "id": "color.copy_grades",
+   "kind": "reversible",
+   "note": "no grade getter; executed only",
+   "returned": true,
+   "unverifiable": true,
+   "verified": false,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "TimelineItem.ResetAllNodeColors",
+    "Graph.ResetAllGrades"
+   ],
+   "executed": true,
+   "id": "color.reset_node_colors",
+   "kind": "reversible",
+   "note": "no state getter; executed only",
+   "returned": {
+    "grades": true,
+    "node_colors": true
+   },
+   "unverifiable": true,
+   "verified": false,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Project.AddColorGroup",
+    "Project.GetColorGroupsList",
+    "ColorGroup.SetName",
+    "ColorGroup.GetName",
+    "TimelineItem.AssignToColorGroup",
+    "TimelineItem.GetColorGroup",
+    "ColorGroup.GetClipsInTimeline",
+    "ColorGroup.GetPreClipNodeGraph",
+    "ColorGroup.GetPostClipNodeGraph",
+    "TimelineItem.RemoveFromColorGroup",
+    "Project.DeleteColorGroup"
+   ],
+   "executed": true,
+   "id": "color.groups",
+   "kind": "reversible",
+   "returned": {
+    "assign": true,
+    "delete": true,
+    "members": 2,
+    "mine": true,
+    "name": "probe-cg2",
+    "post": true,
+    "pre": true,
+    "remove": true,
+    "rename": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Gallery.CreateGalleryStillAlbum",
+    "Gallery.GetGalleryStillAlbums",
+    "Gallery.SetAlbumName",
+    "Gallery.GetAlbumName",
+    "Gallery.SetCurrentStillAlbum",
+    "Gallery.CreateGalleryPowerGradeAlbum",
+    "Gallery.GetGalleryPowerGradeAlbums"
+   ],
+   "executed": true,
+   "id": "gallery.albums",
+   "kind": "reversible",
+   "note": "no album delete API: albums persist in the scratch project",
+   "returned": {
+    "create": true,
+    "current": true,
+    "powergrade": true,
+    "rename": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Timeline.GrabStill",
+    "GalleryStillAlbum.GetStills",
+    "GalleryStillAlbum.SetLabel",
+    "GalleryStillAlbum.GetLabel",
+    "GalleryStillAlbum.ExportStills",
+    "GalleryStillAlbum.ImportStills",
+    "GalleryStillAlbum.DeleteStills"
+   ],
+   "executed": true,
+   "id": "gallery.grab_export_import_delete_stills",
+   "kind": "reversible",
+   "returned": {
+    "counts": [
+     0,
+     1,
+     2,
+     0
+    ],
+    "delete": true,
+    "export": true,
+    "grab": true,
+    "import": true,
+    "label": true
+   },
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Graph.ApplyGradeFromDRX",
+    "TimelineItem.GetNodeGraph"
+   ],
+   "executed": true,
+   "id": "color.drx_apply",
+   "kind": "reversible",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  },
+  {
+   "apis": [
+    "Timeline.GetNodeGraph"
+   ],
+   "executed": true,
+   "id": "timeline.node_graph",
+   "kind": "read-only",
+   "note": "nodes=0",
+   "returned": true,
+   "unverifiable": false,
+   "verified": true,
+   "group": "m_color"
+  }
+ ]
+}

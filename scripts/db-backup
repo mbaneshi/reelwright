@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Full backup of the self-hosted Supabase Postgres (#289, P0.1 of the master plan).
+#
+#   scripts/db-backup            # → <data dir>/backups/db/<UTC ts>/
+#
+# What it writes (dir and files are owner-only, 700/600 — the dumps hold auth data and role hashes):
+#   globals.sql       roles + grants (pg_dumpall --globals-only)
+#   postgres.dump     the app database, every schema incl. auth/storage/drizzle (pg_dump -Fc)
+#   _supabase.dump    Supabase's internal database (supavisor/analytics config)
+#   counts.tsv        exact row count per table, taken right after the dump (the drill compares to it)
+#   SHA256SUMS        checksums of the above
+#
+# Verifies before it reports success: every dump is listable by pg_restore, the app tables' data
+# sections are present, and the checksums were written. Runs as supabase_admin inside the live
+# container — pg_dump is read-only and takes a consistent snapshot; it never touches compose or
+# the bind-mounted PGDATA. Keeps the newest $KEEP backups (default 14) and deletes older ones.
+set -euo pipefail
+source "$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/lib/data-root.sh"
+
+CONTAINER="${DB_CONTAINER:-supabase-db}"
+ROOT="${BACKUP_ROOT:-$REELWRIGHT_DATA_DIR/backups/db}"
+KEEP="${KEEP:-14}"
+APP_SCHEMAS="public tasks chat content auth drizzle"
+
+log() { echo "$(date -u +%FT%TZ) db-backup: $*"; }
+die() { log "FAILED: $*"; exit 1; }
+
+docker exec "$CONTAINER" pg_isready -U supabase_admin -q || die "$CONTAINER is not accepting connections"
+
+ts="$(date -u +%Y%m%dT%H%M%SZ)"
+dir="$ROOT/$ts"
+mkdir -p "$dir"
+chmod 700 "$ROOT" "$dir"
+umask 077
+
+docker exec "$CONTAINER" pg_dumpall -U supabase_admin --globals-only > "$dir/globals.sql"
+docker exec "$CONTAINER" pg_dump -U supabase_admin -d postgres -Fc > "$dir/postgres.dump"
+docker exec "$CONTAINER" pg_dump -U supabase_admin -d _supabase -Fc > "$dir/_supabase.dump"
+
+# Row counts per table in the schemas that matter, generated from the catalog so new tables are
+# picked up without editing this script.
+schemas_sql="$(printf "'%s'," $APP_SCHEMAS)"; schemas_sql="${schemas_sql%,}"
+docker exec "$CONTAINER" psql -U supabase_admin -d postgres -Atc "
+  select format('select %L, count(*) from %I.%I', n.nspname||'.'||c.relname, n.nspname, c.relname)
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where c.relkind = 'r' and n.nspname in ($schemas_sql) order by 1" \
+  | paste -sd'\n' - | sed 's/$/ union all/; $ s/ union all$/ order by 1;/' \
+  | docker exec -i "$CONTAINER" psql -U supabase_admin -d postgres -At -F $'\t' > "$dir/counts.tsv"
+
+# Integrity: each archive must list, and the app tables' data must be in it.
+for f in postgres _supabase; do
+  docker exec -i "$CONTAINER" pg_restore --list < "$dir/$f.dump" > "$dir/$f.toc" \
+    || die "$f.dump is not a readable archive"
+done
+for s in public tasks chat content auth; do
+  grep -q "TABLE DATA $s " "$dir/postgres.toc" || die "postgres.dump has no table data for schema $s"
+done
+[ -s "$dir/globals.sql" ] && grep -q 'CREATE ROLE' "$dir/globals.sql" || die "globals.sql has no roles"
+[ -s "$dir/counts.tsv" ] || die "row counts are empty"
+
+(cd "$dir" && shasum -a 256 globals.sql postgres.dump _supabase.dump counts.tsv > SHA256SUMS)
+chmod 600 "$dir"/*
+
+# Retention: newest $KEEP timestamped dirs survive.
+find "$ROOT" -mindepth 1 -maxdepth 1 -type d -name '20*Z' | sort -r | tail -n +"$((KEEP + 1))" \
+  | while read -r old; do rm -rf -- "$old" && log "pruned $old"; done
+
+echo "$dir" > "$ROOT/LATEST"
+log "ok $dir ($(du -sh "$dir" | cut -f1), $(wc -l < "$dir/counts.tsv" | tr -d ' ') tables, $(grep -c 'TABLE DATA' "$dir/postgres.toc") data sections)"

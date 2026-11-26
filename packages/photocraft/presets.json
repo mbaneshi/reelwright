@@ -1,0 +1,42 @@
+{
+  "ig-portrait": {
+    "width": 1080,
+    "height": 1350,
+    "use": "Instagram / LinkedIn portrait post (4:5)",
+    "actions": [
+      { "command": "image.adjustments.vibrance", "params": { "vibrance": 25, "saturation": 0 } },
+      { "command": "filter.sharpen.unsharpMask", "params": { "amount": 60, "radius": 0.8, "threshold": 2 } },
+      { "command": "layer.flattenImage", "params": {} }
+    ]
+  },
+  "story": {
+    "width": 1080,
+    "height": 1920,
+    "use": "Story / Reel / Short cover (9:16)",
+    "actions": [
+      { "command": "image.adjustments.vibrance", "params": { "vibrance": 25, "saturation": 0 } },
+      { "command": "filter.sharpen.unsharpMask", "params": { "amount": 60, "radius": 0.8, "threshold": 2 } },
+      { "command": "layer.flattenImage", "params": {} }
+    ]
+  },
+  "square": {
+    "width": 1080,
+    "height": 1080,
+    "use": "Square post (1:1)",
+    "actions": [
+      { "command": "image.adjustments.vibrance", "params": { "vibrance": 25, "saturation": 0 } },
+      { "command": "filter.sharpen.unsharpMask", "params": { "amount": 60, "radius": 0.8, "threshold": 2 } },
+      { "command": "layer.flattenImage", "params": {} }
+    ]
+  },
+  "thumb-16x9": {
+    "width": 1280,
+    "height": 720,
+    "use": "YouTube thumbnail (16:9)",
+    "actions": [
+      { "command": "image.adjustments.vibrance", "params": { "vibrance": 25, "saturation": 0 } },
+      { "command": "filter.sharpen.unsharpMask", "params": { "amount": 60, "radius": 0.8, "threshold": 2 } },
+      { "command": "layer.flattenImage", "params": {} }
+    ]
+  }
+}

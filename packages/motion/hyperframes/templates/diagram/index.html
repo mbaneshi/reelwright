@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"nodes","type":"string","label":"Three node labels (JSON array)","default":"[\"GATHER CONTEXT\",\"TAKE ACTION\",\"VERIFY RESULTS\"]"},
+  {"id":"center","type":"string","label":"Center label","default":"TASK"},
+  {"id":"exit","type":"string","label":"Exit label","default":"DONE"},
+  {"id":"repeat","type":"string","label":"Loop label","default":"REPEAT"},
+  {"id":"caption","type":"string","label":"Persian caption","default":"جمع کن، عمل کن، بررسی کن"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #stage { position: absolute; inset: 0; }
+  #o { position: absolute; left: 50%; top: 45%; width: 0; height: 0; }
+  svg#ring { position: absolute; left: calc(var(--u) * -360); top: calc(var(--u) * -360); width: calc(var(--u) * 720); height: calc(var(--u) * 720); overflow: visible; }
+  .node { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--ui); font-weight: 800; letter-spacing: .04em;
+          font-size: calc(var(--u) * 34); color: var(--paper); padding: calc(var(--u) * 18) calc(var(--u) * 28); border-radius: 999px;
+          background: var(--ink-2); border: calc(var(--u) * 3) solid rgba(242,240,234,.18); }
+  .node.lit { border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 calc(var(--u) * 40) rgba(229,181,59,.45); }
+  #center { font-size: calc(var(--u) * 46); padding: calc(var(--u) * 26) calc(var(--u) * 44); }
+  #pulseArm { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  #pulse { position: absolute; left: calc(var(--u) * -18); top: calc(var(--u) * -318); width: calc(var(--u) * 36); height: calc(var(--u) * 36); border-radius: 50%;
+           background: var(--gold); box-shadow: 0 0 calc(var(--u) * 30) var(--gold), 0 0 calc(var(--u) * 80) rgba(229,181,59,.6); }
+  #repeat { position: absolute; transform: translate(-50%, -50%); font-family: var(--mono); font-size: calc(var(--u) * 26); color: var(--teal); letter-spacing: .2em; white-space: nowrap; }
+  #exit { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--ui); font-size: calc(var(--u) * 40); padding: calc(var(--u) * 16) calc(var(--u) * 40); }
+  #caption { position: absolute; left: 8%; right: 8%; top: 76%; height: 8%; display: flex; align-items: center; justify-content: center;
+             font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 64); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <div id="stage" class="clip" data-start="0" data-duration="8" data-track-index="1"><div id="o">
+    <svg id="ring" viewBox="-360 -360 720 720">
+      <circle id="track" r="300" fill="none" stroke="rgba(242,240,234,.12)" stroke-width="6"/>
+      <circle id="arc" r="300" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" transform="rotate(-90)"/>
+      <line id="exitLine" x1="0" y1="300" x2="0" y2="470" stroke="var(--gold)" stroke-width="6" stroke-dasharray="14 12"/>
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#F2C95A"/><stop offset=".33" stop-color="#E47A5B"/><stop offset=".66" stop-color="#A48BCE"/><stop offset="1" stop-color="#6CC5B2"/></linearGradient></defs>
+    </svg>
+    <div id="pulseArm"><div id="pulse"></div></div>
+    <div id="center" class="node"></div>
+    <div id="n0" class="node"></div><div id="n1" class="node"></div><div id="n2" class="node"></div>
+    <div id="repeat"></div>
+    <div id="exit" class="pill"></div>
+  </div></div>
+  <div id="caption" class="candy fa clip" dir="rtl" data-start="0" data-duration="8" data-track-index="2"></div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const W = +document.getElementById("root").dataset.width, H = +document.getElementById("root").dataset.height;
+  const labels = JSON.parse(v.nodes);
+  const u = Math.min(W, H) / 1080, R = 300 * u;
+  const $ = (id) => document.getElementById(id);
+  $("center").textContent = v.center; $("exit").textContent = v.exit; $("repeat").textContent = "↻ " + v.repeat; $("caption").textContent = v.caption;
+  // Nodes sit on the ring at 12, 4 and 8 o'clock; the pulse passes them at 0°, 120°, 240°.
+  [0, 120, 240].forEach((deg, i) => {
+    const a = (deg - 90) * Math.PI / 180, el = $("n" + i);
+    el.textContent = labels[i]; el.style.left = Math.cos(a) * R + "px"; el.style.top = Math.sin(a) * R + "px";
+  });
+  $("repeat").style.left = 0; $("repeat").style.top = -R * 0.42 + "px";
+  $("exit").style.left = 0; $("exit").style.top = 500 * u + "px";
+  const C = 2 * Math.PI * 300; $("arc").setAttribute("stroke-dasharray", C); $("arc").setAttribute("stroke-dashoffset", C);
+  $("exitLine").setAttribute("stroke-dashoffset", 0);
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#caption", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+  tl.fromTo("#center", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.2);
+  tl.fromTo("#arc", { attr: { "stroke-dashoffset": C } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power1.inOut" }, 0.6);
+  ["#n0", "#n1", "#n2"].forEach((id, i) => tl.fromTo(id, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.8 + i * 0.5));
+  tl.fromTo("#repeat", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.3);
+  tl.fromTo("#pulse", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.4);
+  // Two laps from 2.4 s to 6.4 s; each node lights while the pulse sits on it.
+  tl.fromTo("#pulseArm", { rotation: 0 }, { rotation: 720, duration: 4, ease: "none" }, 2.4);
+  for (let lap = 0; lap < 2; lap++) [0, 1, 2].forEach((i) => {
+    const t = 2.4 + lap * 2 + i * (2 / 3);
+    tl.set("#n" + i, { className: "node lit" }, t).set("#n" + i, { className: "node" }, t + 0.55);
+  });
+  tl.fromTo("#exitLine", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.4);
+  tl.fromTo("#exit", { opacity: 0, y: -40 * u, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, 6.5);
+  tl.set("#center", { className: "node lit" }, 6.5);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

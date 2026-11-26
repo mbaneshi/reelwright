@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Restore drill (#289, P0.1): prove the latest backup actually restores and the app works on it.
+#
+#   scripts/db-restore-drill [backup-dir]      # default: the dir named in <data dir>/backups/db/LATEST
+#
+# Steps, all against a throwaway container — never the live DB, never via docker compose:
+#   1. verify SHA256SUMS of the backup
+#   2. start supabase/postgres (same image as the live container) on 127.0.0.1:<random port>,
+#      no host mounts
+#   3. load globals.sql, restore postgres.dump into a fresh database `drill`
+#   4. compare exact per-table row counts with counts.tsv taken at backup time
+#   5. run the DB-backed test suites ($DRILL_SUITES) with DATABASE_URL pointing at the drill DB
+#   6. tear the container down (also on failure)
+# Writes drill-<ts>.log next to the backup and prints PASS/FAIL. Exit code 0 only on PASS.
+set -euo pipefail
+source "$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/lib/data-root.sh"
+
+ROOT="${BACKUP_ROOT:-$REELWRIGHT_DATA_DIR/backups/db}"
+LIVE="${DB_CONTAINER:-supabase-db}"
+REPO="${MYTODO_REPO:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)}"
+DRILL_SUITES="${DRILL_SUITES:-packages/preproduction apps/agent}"
+BUN="${BUN:-$HOME/.bun/bin/bun}"
+
+dir="${1:-$(cat "$ROOT/LATEST")}"
+[ -d "$dir" ] || { echo "no backup dir: $dir" >&2; exit 1; }
+logf="$dir/drill-$(date -u +%Y%m%dT%H%M%SZ).log"
+exec > >(tee -a "$logf") 2>&1
+
+name="mytodo-restore-drill-$$"
+cleanup() { docker rm -f "$name" >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+fail() { echo "DRILL FAIL: $*"; exit 1; }
+step() { echo "== $*"; }
+
+step "backup $dir"
+(cd "$dir" && shasum -a 256 -c SHA256SUMS) || fail "checksum mismatch"
+
+image="$(docker inspect "$LIVE" --format '{{.Config.Image}}')"
+step "scratch container $name from $image"
+docker run -d --name "$name" -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" \
+  -p 127.0.0.1::5432 "$image" >/dev/null
+for _ in $(seq 1 60); do
+  docker exec "$name" pg_isready -U postgres -h localhost -q 2>/dev/null && break
+  sleep 2
+done
+docker exec "$name" pg_isready -U postgres -h localhost -q || fail "scratch postgres never became ready"
+# The image's init scripts run before the server accepts TCP for good; give them a beat to finish.
+sleep 3
+port="$(docker port "$name" 5432/tcp | head -1 | sed 's/.*://')"
+
+step "restore globals + postgres.dump into database drill"
+docker exec -i "$name" psql -U supabase_admin -d postgres -q < "$dir/globals.sql" 2>&1 \
+  | grep -vE 'already exists|already been granted' || true
+docker exec "$name" psql -U supabase_admin -d postgres -qc "create database drill template template0"
+docker exec -i "$name" pg_restore -U supabase_admin -d drill < "$dir/postgres.dump" \
+  || fail "pg_restore reported errors"
+
+step "row counts vs counts.tsv"
+schemas="$(cut -d. -f1 "$dir/counts.tsv" | sort -u | sed "s/.*/'&'/" | paste -sd, -)"
+docker exec "$name" psql -U supabase_admin -d drill -Atc "
+  select format('select %L, count(*) from %I.%I', n.nspname||'.'||c.relname, n.nspname, c.relname)
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where c.relkind = 'r' and n.nspname in ($schemas) order by 1" \
+  | paste -sd'\n' - | sed 's/$/ union all/; $ s/ union all$/ order by 1;/' \
+  | docker exec -i "$name" psql -U supabase_admin -d drill -At -F $'\t' > "$dir/drill-counts.tsv"
+diff "$dir/counts.tsv" "$dir/drill-counts.tsv" || fail "row counts differ from the backup"
+echo "identical: $(wc -l < "$dir/counts.tsv" | tr -d ' ') tables"
+
+# globals.sql carries the live role hashes; give the drill's postgres role a throwaway password.
+pw="$(openssl rand -hex 16)"
+docker exec "$name" psql -U supabase_admin -d postgres -qc "alter role postgres password '$pw'"
+url="postgresql://postgres:$pw@127.0.0.1:$port/drill"
+
+for suite in $DRILL_SUITES; do
+  step "bun test $suite (DATABASE_URL → drill)"
+  (cd "$REPO/$suite" && DATABASE_URL="$url" "$BUN" test) || fail "suite $suite failed on the restored DB"
+done
+
+echo "DRILL PASS: $dir restored, counts identical, suites green ($DRILL_SUITES)"

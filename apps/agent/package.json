@@ -1,0 +1,44 @@
+{
+  "name": "agent",
+  "version": "0.0.0",
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*",
+    "#evals/*": "./evals/*"
+  },
+  "scripts": {
+    "build": "eve build",
+    "deploy": "eve deploy",
+    "dev": "eve dev --host 127.0.0.1",
+    "eval": "MYTODO_ASSET_STATUS=test eve eval --exclude-tag approvals",
+    "eval:approvals": "MYTODO_ORCHESTRATOR_MOCK=1 MYTODO_ASSET_STATUS=test AVALAI_API_KEY=eval-no-spend AVALAI_BASE_URL=http://127.0.0.1:9 eve eval approvals",
+    "start": "eve start --host 127.0.0.1",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@reelwright/blender": "workspace:^",
+    "@reelwright/carousel": "workspace:^",
+    "@reelwright/db": "workspace:^",
+    "@reelwright/dl": "workspace:^",
+    "@reelwright/filmcraft": "workspace:^",
+    "@reelwright/generate": "workspace:^",
+    "@reelwright/media": "workspace:^",
+    "@reelwright/models": "workspace:^",
+    "@reelwright/obs": "workspace:^",
+    "@reelwright/photocraft": "workspace:^",
+    "@reelwright/preproduction": "workspace:^",
+    "@reelwright/session": "workspace:^",
+    "@vercel/connect": "1.0.0",
+    "ai": "^7.0.93",
+    "drizzle-orm": "^0.36.0",
+    "eve": "^0.54.3",
+    "obs-websocket-js": "^5.0.8",
+    "ollama-ai-provider-v2": "^4.0.1",
+    "playwright": "^1.63.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "typescript": "7.0.2"
+  }
+}

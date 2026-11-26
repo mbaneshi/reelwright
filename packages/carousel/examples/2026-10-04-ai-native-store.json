@@ -1,0 +1,174 @@
+{
+  "slug": "2026-10-04-ai-native-store",
+  "canvases": ["portrait", "square", "story"],
+  "author": { "avatar": "<data dir>/brand/avatar.png" },
+  "langs": {
+    "en": {
+      "documentTitle": "What an AI-native store actually looks like",
+      "hashtags": ["#ecommerce", "#aiagents", "#headlesscommerce", "#softwarearchitecture"],
+      "caption": "Part 1 said \"WordPress or Next.js?\" is the wrong question.\n\nSo what does the right answer look like?\n\nFive layers, each with one job:\n→ Data: products, orders, customers\n→ Content & API: one way in for everything\n→ Experience: website, app, WhatsApp\n→ Automation: invoices, stock, follow-ups\n→ Intelligence: AI agents that read, analyse, recommend\n\nFollow one order through it, and a human still approves the decision that matters.\n\nYou don't need all of this on day one. Start with your data. Move one piece at a time.\n\nSave this for your next build 🔖",
+      "slides": [
+        {
+          "pill": { "icon": "box", "text": "Part 2" },
+          "blocks": [
+            { "type": "title", "text": "What an AI-native store actually looks like.", "size": 100 },
+            { "type": "card", "label": "Key idea", "labelIcon": "bulb", "text": "**Five layers. Each one has one job.** So people, automation and AI agents can all work on the same system." }
+          ],
+          "alt": "Title slide, Part 2: \"What an AI-native store actually looks like.\" Key idea: five layers, each with one job, so people, automation and AI agents can work on the same system."
+        },
+        {
+          "pill": { "icon": "grid", "text": "Then vs now" },
+          "blocks": [
+            { "type": "headline", "text": "Stop stacking plugins. ==Split the jobs.==" },
+            { "type": "card", "variant": "plain", "label": "Then · everything in one box", "rows": [
+              { "items": [ { "icon": "globe", "text": "WordPress" }, { "icon": "cart", "text": "WooCommerce" }, { "icon": "grid", "text": "Theme" }, { "icon": "zap", "text": "Payments" }, { "icon": "box", "text": "Shipping" }, { "icon": "user", "text": "CRM" }, { "icon": "chart", "text": "SEO" }, { "icon": "grid", "text": "+23 plugins" } ] }
+            ] },
+            { "type": "card", "label": "Now · five layers", "rows": [
+              { "items": [ { "hue": "edit", "icon": "db", "text": "Data" }, { "hue": "fusion", "icon": "api", "text": "Content & API" }, { "hue": "cut", "icon": "globe", "text": "Experience" }, { "hue": "fairlight", "icon": "zap", "text": "Automation" }, { "hue": "intro", "icon": "bot", "text": "Intelligence" } ] }
+            ] }
+          ],
+          "alt": "Comparison. Then: WordPress, WooCommerce, theme, payments, shipping, CRM, SEO and 23 more plugins in one box. Now: five separate layers. Headline: \"Stop stacking plugins. Split the jobs.\""
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "The five ==layers.==" },
+            { "type": "steps", "items": [
+              { "hue": "edit", "icon": "db", "title": "Data", "sub": "e.g. PostgreSQL · products, orders, customers" },
+              { "hue": "fusion", "icon": "api", "title": "Content & API", "sub": "e.g. Directus · one API for everything" },
+              { "hue": "cut", "icon": "globe", "title": "Experience", "sub": "e.g. Next.js · website, app, WhatsApp" },
+              { "hue": "fairlight", "icon": "zap", "title": "Automation", "sub": "e.g. n8n · invoices, stock, follow-ups" },
+              { "hue": "intro", "icon": "bot", "title": "Intelligence", "sub": "AI agents · read, analyse, recommend", "highlight": true }
+            ] }
+          ],
+          "alt": "The five layers: Data (e.g. PostgreSQL), Content & API (e.g. Directus), Experience (e.g. Next.js), Automation (e.g. n8n), Intelligence (AI agents)."
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "Follow ==one order.==" },
+            { "type": "steps", "items": [
+              { "hue": "deliver", "icon": "chat", "title": "Order arrives on WhatsApp", "sub": "Experience layer" },
+              { "hue": "edit", "icon": "api", "title": "The API saves it", "sub": "Data + API layer" },
+              { "hue": "fairlight", "icon": "zap", "title": "Invoice sent, stock updated", "sub": "Automation layer" },
+              { "hue": "fusion", "icon": "bot", "title": "Agent spots low stock", "sub": "Intelligence layer" },
+              { "hue": "intro", "icon": "approve", "title": "A human approves the reorder", "sub": "You stay in the loop", "highlight": true }
+            ] }
+          ],
+          "alt": "One order's journey: arrives on WhatsApp, the API saves it, the invoice is sent and stock updated, an agent spots low stock, a human approves the reorder."
+        },
+        {
+          "pill": { "icon": "bot", "text": "For AI coding" },
+          "blocks": [
+            { "type": "headline", "text": "AI writes better code for ==clear systems.==" },
+            { "type": "card", "variant": "plain", "tile": { "hue": "media", "icon": "x" }, "label": "Plugins", "title": "Hidden dependencies", "titleSize": 40, "text": "Hooks, themes, custom PHP. The agent has to guess what breaks what." },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "APIs", "title": "Clear contracts", "titleSize": 40, "text": "Schemas, endpoints, modules. The agent reads the system instead of guessing." },
+            { "type": "lead", "text": "Context is the scarce resource in AI coding. **Clear structure means it needs less.**" }
+          ],
+          "alt": "\"AI writes better code for clear systems.\" Plugins mean hidden dependencies, so the agent guesses. APIs mean clear contracts, so the agent reads the system."
+        },
+        {
+          "pill": { "icon": "question", "text": "Myth vs fact" },
+          "blocks": [
+            { "type": "card", "variant": "plain", "muted": true, "tile": { "hue": "media", "icon": "x" }, "label": "Myth", "title": "~~\"You need all of this on day one.\"~~", "titleSize": 42 },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "Fact", "title": "Start with your data. ==Move one piece at a time.==", "titleSize": 48 },
+            { "type": "card", "variant": "plain", "label": "The honest cost", "labelIcon": "bulb", "rows": [
+              { "items": [ { "icon": "zap", "text": "Dev time" }, { "icon": "chart", "text": "SEO risk" }, { "icon": "box", "text": "New maintenance" }, { "icon": "user", "text": "Training" } ] }
+            ] }
+          ],
+          "alt": "Myth: \"You need all of this on day one.\" Fact: \"Start with your data. Move one piece at a time.\" Honest costs: dev time, SEO risk, new maintenance, training."
+        },
+        {
+          "pill": { "icon": "bulb", "text": "The takeaway" },
+          "blocks": [
+            { "type": "title", "text": "Businesses are becoming programmable.", "size": 108 },
+            { "type": "headline", "text": "The winners won't have the prettiest website. They'll have the most ==programmable operations.==", "size": 48 },
+            { "type": "cta", "text": "Save this for your next build", "icon": "bookmark", "sub": "Part 1: why \"WordPress or Next.js?\" is the wrong question." }
+          ],
+          "alt": "Closing slide: \"Businesses are becoming programmable. The winners won't have the prettiest website. They'll have the most programmable operations.\" Button: Save this for your next build."
+        }
+      ]
+    },
+    "fa": {
+      "documentTitle": "یک فروشگاه هوش‌مصنوعی‌محور واقعاً چه شکلی است؟",
+      "hashtags": ["#فروشگاه_اینترنتی", "#هوش_مصنوعی", "#تجارت_الکترونیک", "#معماری_نرم_افزار"],
+      "caption": "در قسمت اول گفتیم «وردپرس یا Next.js؟» سؤال اشتباهی است.\n\nپس جواب درست چه شکلی است؟\n\nپنج لایه، هر کدام یک کار:\n← داده: کالا، سفارش، مشتری\n← محتوا و API: یک راه ورود برای همه‌چیز\n← تجربهٔ کاربر: سایت، اپ، واتس‌اپ\n← اتوماسیون: فاکتور، موجودی، پیگیری\n← هوشمندی: ایجنت‌هایی که می‌خوانند، تحلیل می‌کنند، پیشنهاد می‌دهند\n\nیک سفارش را در این مسیر دنبال کنید؛ تصمیم مهم هنوز با یک انسان است.\n\nلازم نیست همهٔ این‌ها را از روز اول داشته باشید. از داده‌هایتان شروع کنید و هر بار یک تکه را جابه‌جا کنید.\n\nبرای پروژهٔ بعدی ذخیره‌اش کنید 🔖",
+      "slides": [
+        {
+          "pill": { "icon": "box", "text": "قسمت دوم" },
+          "blocks": [
+            { "type": "title", "text": "یک فروشگاه هوش‌مصنوعی‌محور واقعاً چه شکلی است؟", "size": 96 },
+            { "type": "card", "label": "ایدهٔ اصلی", "labelIcon": "bulb", "text": "**پنج لایه، هر کدام یک کار.** تا آدم‌ها، اتوماسیون و ایجنت‌های هوش مصنوعی همه روی یک سیستم کار کنند." }
+          ],
+          "alt": "اسلاید عنوان قسمت دوم: «یک فروشگاه هوش‌مصنوعی‌محور واقعاً چه شکلی است؟» ایدهٔ اصلی: پنج لایه، هر کدام یک کار."
+        },
+        {
+          "pill": { "icon": "grid", "text": "قبلاً و حالا" },
+          "blocks": [
+            { "type": "headline", "text": "افزونه روی افزونه نچینید. ==کارها را جدا کنید.==" },
+            { "type": "card", "variant": "plain", "label": "قبلاً · همه‌چیز در یک جعبه", "rows": [
+              { "items": [ { "icon": "globe", "text": "وردپرس" }, { "icon": "cart", "text": "ووکامرس" }, { "icon": "grid", "text": "قالب" }, { "icon": "zap", "text": "پرداخت" }, { "icon": "box", "text": "ارسال" }, { "icon": "user", "text": "CRM" }, { "icon": "chart", "text": "سئو" }, { "icon": "grid", "text": "+۲۳ افزونه" } ] }
+            ] },
+            { "type": "card", "label": "حالا · پنج لایه", "rows": [
+              { "items": [ { "hue": "edit", "icon": "db", "text": "داده" }, { "hue": "fusion", "icon": "api", "text": "محتوا و API" }, { "hue": "cut", "icon": "globe", "text": "تجربهٔ کاربر" }, { "hue": "fairlight", "icon": "zap", "text": "اتوماسیون" }, { "hue": "intro", "icon": "bot", "text": "هوشمندی" } ] }
+            ] }
+          ],
+          "alt": "مقایسه. قبلاً: وردپرس، ووکامرس، قالب، پرداخت، ارسال، CRM، سئو و ۲۳ افزونهٔ دیگر در یک جعبه. حالا: پنج لایهٔ جدا. تیتر: «افزونه روی افزونه نچینید. کارها را جدا کنید.»"
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "پنج ==لایه==" },
+            { "type": "steps", "items": [
+              { "hue": "edit", "icon": "db", "title": "داده", "sub": "مثلاً PostgreSQL · کالا، سفارش، مشتری" },
+              { "hue": "fusion", "icon": "api", "title": "محتوا و API", "sub": "مثلاً Directus · یک API برای همه‌چیز" },
+              { "hue": "cut", "icon": "globe", "title": "تجربهٔ کاربر", "sub": "مثلاً Next.js · سایت، اپ، واتس‌اپ" },
+              { "hue": "fairlight", "icon": "zap", "title": "اتوماسیون", "sub": "مثلاً n8n · فاکتور، موجودی، پیگیری" },
+              { "hue": "intro", "icon": "bot", "title": "هوشمندی", "sub": "ایجنت‌های هوش مصنوعی · می‌خوانند، تحلیل می‌کنند، پیشنهاد می‌دهند", "highlight": true }
+            ] }
+          ],
+          "alt": "پنج لایه: داده (مثلاً PostgreSQL)، محتوا و API (مثلاً Directus)، تجربهٔ کاربر (مثلاً Next.js)، اتوماسیون (مثلاً n8n)، هوشمندی (ایجنت‌های هوش مصنوعی)."
+        },
+        {
+          "blocks": [
+            { "type": "headline", "text": "مسیر ==یک سفارش==" },
+            { "type": "steps", "items": [
+              { "hue": "deliver", "icon": "chat", "title": "سفارش از واتس‌اپ می‌رسد", "sub": "لایهٔ تجربهٔ کاربر" },
+              { "hue": "edit", "icon": "api", "title": "API آن را ثبت می‌کند", "sub": "لایهٔ داده و API" },
+              { "hue": "fairlight", "icon": "zap", "title": "فاکتور می‌رود، موجودی به‌روز می‌شود", "sub": "لایهٔ اتوماسیون" },
+              { "hue": "fusion", "icon": "bot", "title": "ایجنت کمبود موجودی را می‌بیند", "sub": "لایهٔ هوشمندی" },
+              { "hue": "intro", "icon": "approve", "title": "یک انسان سفارش دوباره را تأیید می‌کند", "sub": "تصمیم آخر با شماست", "highlight": true }
+            ] }
+          ],
+          "alt": "مسیر یک سفارش: از واتس‌اپ می‌رسد، API ثبتش می‌کند، فاکتور می‌رود و موجودی به‌روز می‌شود، ایجنت کمبود را می‌بیند، یک انسان سفارش دوباره را تأیید می‌کند."
+        },
+        {
+          "pill": { "icon": "bot", "text": "برای کدنویسی با هوش مصنوعی" },
+          "blocks": [
+            { "type": "headline", "text": "هوش مصنوعی برای ==سیستم‌های شفاف== کد بهتری می‌نویسد." },
+            { "type": "card", "variant": "plain", "tile": { "hue": "media", "icon": "x" }, "label": "افزونه‌ها", "title": "وابستگی‌های پنهان", "titleSize": 40, "text": "هوک، قالب، کد سفارشی. ایجنت باید حدس بزند چه چیزی چه چیزی را خراب می‌کند." },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "APIها", "title": "قراردادهای روشن", "titleSize": 40, "text": "اسکیما، اندپوینت، ماژول. ایجنت به‌جای حدس زدن، سیستم را می‌خواند." }
+          ],
+          "alt": "«هوش مصنوعی برای سیستم‌های شفاف کد بهتری می‌نویسد.» افزونه‌ها یعنی وابستگی پنهان؛ APIها یعنی قرارداد روشن."
+        },
+        {
+          "pill": { "icon": "question", "text": "باور رایج و واقعیت" },
+          "blocks": [
+            { "type": "card", "variant": "plain", "muted": true, "tile": { "hue": "media", "icon": "x" }, "label": "باور رایج", "title": "«همهٔ این‌ها را از روز اول لازم دارید.»", "titleSize": 42 },
+            { "type": "card", "tile": { "hue": "fairlight", "icon": "check" }, "label": "واقعیت", "title": "از داده‌هایتان شروع کنید. ==هر بار یک تکه را جابه‌جا کنید.==", "titleSize": 46 },
+            { "type": "card", "variant": "plain", "label": "هزینهٔ واقعی", "labelIcon": "bulb", "rows": [
+              { "items": [ { "icon": "zap", "text": "زمان توسعه" }, { "icon": "chart", "text": "ریسک سئو" }, { "icon": "box", "text": "نگهداری جدید" }, { "icon": "user", "text": "آموزش تیم" } ] }
+            ] }
+          ],
+          "alt": "باور رایج: «همهٔ این‌ها را از روز اول لازم دارید.» واقعیت: «از داده‌هایتان شروع کنید. هر بار یک تکه را جابه‌جا کنید.» هزینه‌ها: زمان توسعه، ریسک سئو، نگهداری جدید، آموزش تیم."
+        },
+        {
+          "pill": { "icon": "bulb", "text": "حرف آخر" },
+          "blocks": [
+            { "type": "title", "text": "کسب‌وکارها دارند برنامه‌پذیر می‌شوند.", "size": 96 },
+            { "type": "headline", "text": "برنده‌ها لزوماً قشنگ‌ترین سایت را ندارند؛ ==برنامه‌پذیرترین عملیات== را دارند.", "size": 50 },
+            { "type": "cta", "text": "برای پروژهٔ بعدی ذخیره کنید", "icon": "bookmark", "sub": "قسمت اول: چرا «وردپرس یا Next.js؟» سؤال اشتباهی است." }
+          ],
+          "alt": "اسلاید پایانی: «کسب‌وکارها دارند برنامه‌پذیر می‌شوند.» دکمه: برای پروژهٔ بعدی ذخیره کنید."
+        }
+      ]
+    }
+  }
+}

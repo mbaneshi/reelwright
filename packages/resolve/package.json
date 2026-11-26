@@ -1,0 +1,20 @@
+{
+  "name": "@reelwright/resolve",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./bridge.ts"
+  },
+  "scripts": {
+    "discover": "bun run scripts/discover.ts",
+    "registry": "bun run scripts/registry.ts",
+    "inventory": "bun run scripts/inventory.ts",
+    "probe": "bun run scripts/run-probes.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@reelwright/media": "workspace:^",
+    "zod": "4.5.4"
+  }
+}

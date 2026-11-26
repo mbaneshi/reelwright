@@ -1,0 +1,350 @@
+[
+ {
+  "apis": [
+   "TimelineItem.SetProperties",
+   "TimelineItem.GetProperties"
+  ],
+  "executed": true,
+  "id": "item.properties_canonical",
+  "kind": "reversible",
+  "note": "property keys=32",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetProperty",
+   "TimelineItem.GetProperty"
+  ],
+  "executed": true,
+  "id": "item.properties_deprecated",
+  "kind": "reversible",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetProperties"
+  ],
+  "executed": true,
+  "id": "item.crop_flip_composite",
+  "kind": "reversible",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetProperties",
+   "TimelineItem.GetProperties"
+  ],
+  "executed": true,
+  "id": "item.audio_properties_21_1",
+  "kind": "reversible",
+  "note": "AudioVolume 0 -> -6",
+  "returned": {
+   "keys": [
+    "AudioPan",
+    "AudioPanEnabled",
+    "AudioPitchCents",
+    "AudioPitchEnabled",
+    "AudioPitchSemiTones",
+    "AudioVolume",
+    "AudioVolumeEnabled"
+   ],
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetName",
+   "TimelineItem.GetName"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "item.name",
+  "kind": "reversible",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetFades",
+   "TimelineItem.GetFades"
+  ],
+  "executed": true,
+  "id": "item.fades_21_1",
+  "kind": "reversible",
+  "returned": {
+   "got": {
+    "FadeIn": 10,
+    "FadeOut": 15
+   },
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetSpeed",
+   "TimelineItem.GetSpeed"
+  ],
+  "executed": true,
+  "id": "item.speed_21_1",
+  "kind": "reversible",
+  "returned": {
+   "after": {
+    "Percentage": 50,
+    "PitchCorrection": true
+   },
+   "before": {
+    "Percentage": 100,
+    "PitchCorrection": true
+   },
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddTransition"
+  ],
+  "executed": true,
+  "id": "item.transition_21_1",
+  "kind": "reversible",
+  "note": "variant 5: Dip To Color Dissolve dur=10",
+  "returned": [
+   false,
+   false,
+   false,
+   false,
+   true
+  ],
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.GetType"
+  ],
+  "executed": true,
+  "id": "item.type_21_1",
+  "kind": "read-only",
+  "returned": "video",
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddMarker",
+   "TimelineItem.GetMarkers",
+   "TimelineItem.UpdateMarkerCustomData",
+   "TimelineItem.GetMarkerByCustomData",
+   "TimelineItem.DeleteMarkerByCustomData",
+   "TimelineItem.DeleteMarkersByColor"
+  ],
+  "executed": true,
+  "id": "item.markers",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "del": true,
+   "del_all": true,
+   "update": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddFlag",
+   "TimelineItem.GetFlagList",
+   "TimelineItem.ClearFlags",
+   "TimelineItem.SetClipColor",
+   "TimelineItem.GetClipColor",
+   "TimelineItem.ClearClipColor",
+   "TimelineItem.SetClipEnabled",
+   "TimelineItem.GetClipEnabled"
+  ],
+  "executed": true,
+  "id": "item.flags_color_enable",
+  "kind": "reversible",
+  "returned": {
+   "color": true,
+   "enable": true,
+   "flag": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.GetLinkedItems",
+   "Timeline.SetClipsLinked"
+  ],
+  "executed": true,
+  "id": "item.linked_items",
+  "kind": "reversible",
+  "note": "1 -> 0",
+  "returned": {
+   "relink": true,
+   "unlink": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddTake",
+   "TimelineItem.GetTakesCount",
+   "TimelineItem.SelectTakeByIndex",
+   "TimelineItem.GetSelectedTakeIndex",
+   "TimelineItem.DeleteTakeByIndex",
+   "TimelineItem.FinalizeTake"
+  ],
+  "executed": true,
+  "id": "item.takes",
+  "kind": "reversible",
+  "note": "takes=2",
+  "returned": {
+   "add": true,
+   "delete": true,
+   "finalize": true,
+   "select": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddFusionComp",
+   "TimelineItem.GetFusionCompCount",
+   "TimelineItem.GetFusionCompNameList",
+   "TimelineItem.RenameFusionCompByName",
+   "TimelineItem.ExportFusionComp",
+   "TimelineItem.ImportFusionComp",
+   "TimelineItem.LoadFusionCompByName",
+   "TimelineItem.DeleteFusionCompByName"
+  ],
+  "executed": true,
+  "id": "item.fusion_comps",
+  "kind": "reversible",
+  "note": "comps 0 -> 1 -> import 1 -> delete 1",
+  "returned": {
+   "add": true,
+   "delete": false,
+   "export": true,
+   "import": true,
+   "load": true,
+   "names_after_import": [
+    "probe-comp"
+   ],
+   "names_after_rename": [
+    "probe-comp"
+   ],
+   "rename": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetOutputBlanking",
+   "TimelineItem.GetOutputBlanking",
+   "TimelineItem.SetUseTimelineForOutputBlanking",
+   "TimelineItem.GetUseTimelineForOutputBlanking"
+  ],
+  "executed": true,
+  "id": "item.output_blanking_21_1",
+  "kind": "reversible",
+  "returned": {
+   "after": {
+    "Bottom": 1920,
+    "Left": 0,
+    "Right": 1080,
+    "Top": 50
+   },
+   "before": {
+    "Bottom": 1920,
+    "Left": 0,
+    "Right": 1080,
+    "Top": 0
+   },
+   "set": true,
+   "use_tl": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.GetSourceAudioChannelMapping",
+   "TimelineItem.SetSourceAudioChannelMapping"
+  ],
+  "executed": true,
+  "id": "item.audio_channel_mapping_21_1",
+  "kind": "reversible",
+  "note": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{\"1\":{\"channel_idx\":[1],\"mute\":false,\"type\":\"mono\"}}}",
+  "returned": {
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetColorOutputCache",
+   "TimelineItem.GetIsColorOutputCacheEnabled",
+   "TimelineItem.SetFusionOutputCache",
+   "TimelineItem.GetIsFusionOutputCacheEnabled"
+  ],
+  "executed": true,
+  "id": "item.caches",
+  "kind": "reversible",
+  "note": "both setters return false on Free 21.1 with project cache mode at default",
+  "returned": {
+   "color": false,
+   "fusion": false,
+   "g1": 0,
+   "g2": -1
+  },
+  "unverifiable": false,
+  "verified": false
+ },
+ {
+  "apis": [
+   "TimelineItem.GetMediaPoolItem",
+   "TimelineItem.GetSourceStartFrame",
+   "TimelineItem.GetSourceEndFrame"
+  ],
+  "executed": true,
+  "id": "item.media_pool_item_and_source",
+  "kind": "read-only",
+  "returned": {
+   "e": 120,
+   "name": "clip-a-1080x1920-30p-6s.mov",
+   "s": 0
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.UpdateSidecar"
+  ],
+  "executed": true,
+  "id": "item.update_sidecar_non_braw",
+  "kind": "reversible",
+  "note": "only meaningful for BRAW/R3D; fixture is H.264 (not applicable)",
+  "returned": false,
+  "unverifiable": true,
+  "verified": false
+ }
+]

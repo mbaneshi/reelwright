@@ -1,0 +1,14 @@
+{
+  "name": "@reelwright/blender",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./client.ts",
+    "./templates/*": "./templates/*.ts"
+  },
+  "dependencies": {
+    "zod": "4.5.4",
+    "@reelwright/media": "workspace:^"
+  }
+}

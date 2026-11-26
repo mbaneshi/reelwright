@@ -1,0 +1,4390 @@
+{
+  "source": {
+    "docs_dir": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting",
+    "generated_at": "2026-10-01T07:08:53.527Z",
+    "pyi_methods": 410
+  },
+  "classes": {
+    "Resolve": {
+      "doc": "The Resolve application: pages, the current project and application-wide presets.",
+      "methods": [
+        "GetProjectManager",
+        "GetMediaStorage",
+        "Fusion",
+        "GetCurrentProject",
+        "GetCurrentTimeline",
+        "GetMediaPool",
+        "GetGallery",
+        "OpenPage",
+        "GetCurrentPage",
+        "SetHighPriority",
+        "GetVersion",
+        "GetVersionString",
+        "GetProductName",
+        "IsStudio",
+        "GetLayoutPresetList",
+        "LoadLayoutPreset",
+        "UpdateLayoutPreset",
+        "ExportLayoutPreset",
+        "DeleteLayoutPreset",
+        "SaveLayoutPreset",
+        "ImportLayoutPreset",
+        "Quit",
+        "ImportRenderPreset",
+        "ExportRenderPreset",
+        "GetBurnInPresetList",
+        "DeleteBurnInPreset",
+        "ImportBurnInPreset",
+        "ExportBurnInPreset",
+        "GetKeyboardPresetList",
+        "LoadKeyboardPreset",
+        "DeleteKeyboardPreset",
+        "GetCurrentKeyboardPreset",
+        "ImportKeyboardPreset",
+        "ExportKeyboardPreset",
+        "GetKeyframeMode",
+        "SetKeyframeMode",
+        "GetFairlightPresets",
+        "DisableBackgroundTasksForCurrentResolveSession",
+        "ValidateDCTL",
+        "EncryptDCTL",
+        "GetUserPreferencesPresetList",
+        "LoadUserPreferencesPreset",
+        "SaveUserPreferencesPreset",
+        "DeleteUserPreferencesPreset",
+        "ImportUserPreferencesPreset",
+        "ExportUserPreferencesPreset"
+      ]
+    },
+    "ProjectManager": {
+      "doc": "Creates, loads and organizes projects, project folders and databases. See README.md section 'Cloud Projects Settings'.",
+      "methods": [
+        "LoadProject",
+        "CreateProject",
+        "DeleteProject",
+        "SaveProject",
+        "GetCurrentProject",
+        "CreateFolder",
+        "GetProjectListInCurrentFolder",
+        "GetFolderListInCurrentFolder",
+        "GotoRootFolder",
+        "GotoParentFolder",
+        "OpenFolder",
+        "ImportProject",
+        "ExportProject",
+        "ArchiveProject",
+        "RestoreProject",
+        "GetProjectLastModifiedTime",
+        "GetProjectAttributesInCurrentFolder",
+        "CloseProject",
+        "GetCurrentFolder",
+        "DeleteFolder",
+        "GetCurrentDatabase",
+        "GetDatabaseList",
+        "SetCurrentDatabase",
+        "LoadCloudProject",
+        "CreateCloudProject",
+        "ImportCloudProject",
+        "RestoreCloudProject"
+      ]
+    },
+    "Project": {
+      "doc": "A project: timelines, settings, presets and render jobs. See README.md section 'Looking up Project and Clip properties'.",
+      "methods": [
+        "GetMediaPool",
+        "GetCurrentTimeline",
+        "SetCurrentTimeline",
+        "GetTimelineCount",
+        "GetTimelineByIndex",
+        "GetGallery",
+        "GetName",
+        "SetName",
+        "GetProjectSettingsPresetList",
+        "SetProjectSettingsPreset",
+        "DeleteProjectSettingsPreset",
+        "SaveCurrentProjectSettingsAsNewPreset",
+        "UpdateProjectSettingsPreset",
+        "ExportProjectSettingsPreset",
+        "ImportProjectSettingsPreset",
+        "GetRenderJobList",
+        "GetRenderPresetList",
+        "LoadRenderPreset",
+        "SaveAsNewRenderPreset",
+        "DeleteRenderPreset",
+        "UpdateRenderPreset",
+        "SetQuickExportEnabledForRenderPreset",
+        "StartRendering",
+        "StopRendering",
+        "IsRenderingInProgress",
+        "AddRenderJob",
+        "DeleteRenderJob",
+        "DeleteAllRenderJobs",
+        "SetRenderSettings",
+        "GetRenderResolutions",
+        "GetSettings",
+        "SetSettings",
+        "GetRenderJobStatus",
+        "GetQuickExportRenderPresets",
+        "RenderWithQuickExport",
+        "GetRenderFormats",
+        "GetAudioRenderFormats",
+        "GetRenderCodecs",
+        "GetAudioRenderCodecs",
+        "GetCurrentRenderFormatAndCodec",
+        "SetCurrentRenderFormatAndCodec",
+        "GetCurrentRenderMode",
+        "SetCurrentRenderMode",
+        "RefreshLUTList",
+        "GetUniqueId",
+        "InsertAudioToCurrentTrackAtPlayhead",
+        "LoadBurnInPreset",
+        "ExportCurrentFrameAsStill",
+        "GetColorGroupsList",
+        "AddColorGroup",
+        "DeleteColorGroup",
+        "ApplyFairlightPresetToCurrentTimeline",
+        "ResetIntellisearchAnalysis",
+        "GenerateSpeech"
+      ]
+    },
+    "MediaPool": {
+      "doc": "The media pool of a project: its folders, its clips and the timelines created from them.",
+      "methods": [
+        "AddSubFolder",
+        "GetCurrentFolder",
+        "RefreshFolders",
+        "SetCurrentFolder",
+        "GetRootFolder",
+        "CreateTimelineFromClips",
+        "AppendToTimeline",
+        "CreateEmptyTimeline",
+        "ImportTimelineFromFile",
+        "DeleteTimelines",
+        "ExportMetadata",
+        "DeleteClips",
+        "ImportFolderFromFile",
+        "DeleteFolders",
+        "MoveClips",
+        "MoveFolders",
+        "GetClipMatteList",
+        "GetTimelineMatteList",
+        "DeleteClipMattes",
+        "RelinkClips",
+        "UnlinkClips",
+        "ImportMedia",
+        "GetUniqueId",
+        "CreateStereoClip",
+        "CreateMulticamClip",
+        "AutoSyncAudio",
+        "GetSelectedClips",
+        "SetSelectedClip"
+      ]
+    },
+    "MediaPoolItem": {
+      "doc": "A clip in the media pool. See README.md section 'Looking up Project and Clip properties'.",
+      "methods": [
+        "GetName",
+        "SetName",
+        "GetTimeline",
+        "GetMetadata",
+        "SetMetadata",
+        "GetThirdPartyMetadata",
+        "SetThirdPartyMetadata",
+        "GetMediaId",
+        "AddMarker",
+        "DeleteMarkersByColor",
+        "DeleteMarkerAtFrame",
+        "DeleteMarkerByCustomData",
+        "GetMarkers",
+        "GetMarkerByCustomData",
+        "UpdateMarkerCustomData",
+        "GetMarkerCustomData",
+        "AddFlag",
+        "GetFlagList",
+        "ClearFlags",
+        "GetClipColor",
+        "SetClipColor",
+        "ClearClipColor",
+        "LinkFullResolutionMedia",
+        "LinkProxyMedia",
+        "UnlinkProxyMedia",
+        "ReplaceClip",
+        "ReplaceClipPreserveSubClip",
+        "GetClipProperty",
+        "SetClipProperty",
+        "GetUniqueId",
+        "TranscribeAudio",
+        "ClearTranscription",
+        "PerformAudioClassification",
+        "ClearAudioClassification",
+        "GetAudioMapping",
+        "SetAudioMapping",
+        "GetMarkInOut",
+        "SetMarkInOut",
+        "ClearMarkInOut",
+        "MonitorGrowingFile",
+        "RemoveMotionBlur",
+        "AnalyzeForIntellisearch",
+        "AnalyzeForSlate",
+        "GetTranscription"
+      ]
+    },
+    "Timeline": {
+      "doc": "A timeline: tracks, items, markers and export. See README.md section 'Looking up timeline export properties'.",
+      "methods": [
+        "GetName",
+        "SetName",
+        "GetStartFrame",
+        "GetEndFrame",
+        "GetTrackCount",
+        "GetItemListInTrack",
+        "GetSelectedClips",
+        "GetCurrentTimecode",
+        "SetCurrentTimecode",
+        "GetCurrentVideoItem",
+        "AddMarker",
+        "DeleteMarkersByColor",
+        "DeleteMarkerAtFrame",
+        "DeleteMarkerByCustomData",
+        "GetMarkers",
+        "GetMarkerByCustomData",
+        "UpdateMarkerCustomData",
+        "GetMarkerCustomData",
+        "GetCurrentClipThumbnailImage",
+        "AddTrack",
+        "DeleteTrack",
+        "GetTrackSubType",
+        "SetTrackEnable",
+        "GetIsTrackEnabled",
+        "SetTrackLock",
+        "GetIsTrackLocked",
+        "DeleteClips",
+        "SetClipsLinked",
+        "NormalizeAudioLevel",
+        "AutoAlignClips",
+        "GetNormalizeAudioModes",
+        "GetTrackName",
+        "SetTrackName",
+        "DuplicateTimeline",
+        "GrabStill",
+        "GrabAllStills",
+        "CreateCompoundClip",
+        "CreateFusionClip",
+        "Export",
+        "GetSettings",
+        "SetSettings",
+        "GetStartTimecode",
+        "SetStartTimecode",
+        "ImportIntoTimeline",
+        "InsertGeneratorIntoTimeline",
+        "InsertFusionGeneratorIntoTimeline",
+        "InsertFusionCompositionIntoTimeline",
+        "InsertOFXGeneratorIntoTimeline",
+        "InsertTitleIntoTimeline",
+        "InsertFusionTitleIntoTimeline",
+        "CreateSubtitlesFromAudio",
+        "GetUniqueId",
+        "DetectSceneCuts",
+        "ConvertTimelineToStereo",
+        "GetNodeGraph",
+        "AnalyzeDolbyVision",
+        "GetMediaPoolItem",
+        "GetMarkInOut",
+        "SetMarkInOut",
+        "ClearMarkInOut",
+        "GetVoiceIsolationState",
+        "SetVoiceIsolationState",
+        "SetOutputBlanking",
+        "GetOutputBlanking"
+      ]
+    },
+    "TimelineItem": {
+      "doc": "A clip, title, generator or transition on a timeline track. See README.md section 'Looking up Timeline item properties'.",
+      "methods": [
+        "GetType",
+        "AddTransition",
+        "GetName",
+        "SetName",
+        "GetStart",
+        "GetEnd",
+        "GetSourceStartFrame",
+        "GetSourceEndFrame",
+        "GetSourceStartTime",
+        "GetSourceEndTime",
+        "GetDuration",
+        "GetLeftOffset",
+        "GetRightOffset",
+        "GetFusionCompCount",
+        "GetFusionCompNameList",
+        "GetFusionCompByIndex",
+        "GetFusionCompByName",
+        "AddFusionComp",
+        "GetMediaPoolItem",
+        "AddMarker",
+        "DeleteMarkersByColor",
+        "DeleteMarkerAtFrame",
+        "DeleteMarkerByCustomData",
+        "GetMarkers",
+        "GetMarkerByCustomData",
+        "UpdateMarkerCustomData",
+        "GetMarkerCustomData",
+        "SetProperties",
+        "GetProperties",
+        "SetSpeed",
+        "GetSpeed",
+        "AddFlag",
+        "GetFlagList",
+        "ClearFlags",
+        "GetStereoConvergenceValues",
+        "GetStereoLeftFloatingWindowParams",
+        "GetStereoRightFloatingWindowParams",
+        "GetClipColor",
+        "SetClipColor",
+        "ClearClipColor",
+        "ImportFusionComp",
+        "ExportFusionComp",
+        "DeleteFusionCompByName",
+        "LoadFusionCompByName",
+        "RenameFusionCompByName",
+        "RenameVersionByName",
+        "DeleteVersionByName",
+        "LoadVersionByName",
+        "AddVersion",
+        "GetVersionNameList",
+        "SetCDL",
+        "AddTake",
+        "GetSelectedTakeIndex",
+        "GetTakesCount",
+        "GetTakeByIndex",
+        "DeleteTakeByIndex",
+        "SelectTakeByIndex",
+        "FinalizeTake",
+        "CopyGrades",
+        "GetClipEnabled",
+        "SetClipEnabled",
+        "GetCurrentVersion",
+        "UpdateSidecar",
+        "GetUniqueId",
+        "LoadBurnInPreset",
+        "CreateMagicMask",
+        "RegenerateMagicMask",
+        "Stabilize",
+        "SmartReframe",
+        "GetNodeGraph",
+        "GetColorGroup",
+        "AssignToColorGroup",
+        "RemoveFromColorGroup",
+        "ExportLUT",
+        "GetLinkedItems",
+        "GetTrackTypeAndIndex",
+        "GetSourceAudioChannelMapping",
+        "SetSourceAudioChannelMapping",
+        "GetIsColorOutputCacheEnabled",
+        "GetIsFusionOutputCacheEnabled",
+        "SetColorOutputCache",
+        "SetFusionOutputCache",
+        "GetVoiceIsolationState",
+        "SetVoiceIsolationState",
+        "ResetAllNodeColors",
+        "SetOutputBlanking",
+        "GetOutputBlanking",
+        "SetUseTimelineForOutputBlanking",
+        "GetUseTimelineForOutputBlanking",
+        "PerformMulticamSmartSwitch",
+        "FlattenMulticam",
+        "GetFades",
+        "SetFades"
+      ]
+    },
+    "ColorGroup": {
+      "doc": "A group of clips sharing a pre-clip and a post-clip grade.",
+      "methods": [
+        "GetName",
+        "SetName",
+        "GetClipsInTimeline",
+        "GetPreClipNodeGraph",
+        "GetPostClipNodeGraph"
+      ]
+    },
+    "Folder": {
+      "doc": "A media pool folder: its clips, its subfolders and their analysis.",
+      "methods": [
+        "GetName",
+        "GetSubFolderList",
+        "GetClipList",
+        "GetIsFolderStale",
+        "GetUniqueId",
+        "Export",
+        "TranscribeAudio",
+        "ClearTranscription",
+        "PerformAudioClassification",
+        "ClearAudioClassification",
+        "RemoveMotionBlur",
+        "AnalyzeForIntellisearch",
+        "AnalyzeForSlate"
+      ]
+    },
+    "Gallery": {
+      "doc": "The gallery of a project: its still albums and PowerGrade albums.",
+      "methods": [
+        "GetAlbumName",
+        "SetAlbumName",
+        "GetCurrentStillAlbum",
+        "SetCurrentStillAlbum",
+        "CreateGalleryStillAlbum",
+        "CreateGalleryPowerGradeAlbum",
+        "GetGalleryStillAlbums",
+        "GetGalleryPowerGradeAlbums"
+      ]
+    },
+    "GalleryStill": {
+      "doc": "A still of a gallery album, used as a handle by the GalleryStillAlbum functions.",
+      "methods": []
+    },
+    "GalleryStillAlbum": {
+      "doc": "An album of gallery stills, which can be labelled, imported and exported.",
+      "methods": [
+        "GetStills",
+        "GetLabel",
+        "SetLabel",
+        "ImportStills",
+        "ExportStills",
+        "DeleteStills"
+      ]
+    },
+    "Graph": {
+      "doc": "The node graph of a clip or of a color group: its nodes, LUTs and grades. See README.md section 'Cache Mode information'.",
+      "methods": [
+        "GetNumNodes",
+        "SetLUT",
+        "GetLUT",
+        "SetNodeCacheMode",
+        "GetNodeCacheMode",
+        "GetNodeLabel",
+        "GetToolsInNode",
+        "SetNodeEnabled",
+        "ApplyArriCdlLut",
+        "ApplyGradeFromDRX",
+        "ResetAllGrades"
+      ]
+    },
+    "MediaStorage": {
+      "doc": "Browses the volumes of the file system and adds media files to the media pool.",
+      "methods": [
+        "GetMountedVolumeList",
+        "GetSubFolderList",
+        "GetFileList",
+        "RevealInStorage",
+        "AddItemListToMediaPool",
+        "AddClipMattesToMediaPool",
+        "AddTimelineMattesToMediaPool",
+        "StartCloneMedia",
+        "SetCloneToolSettings",
+        "StopCloneMedia",
+        "GetCloneStatus"
+      ]
+    },
+    "Fusion": {
+      "doc": "",
+      "methods": []
+    },
+    "FusionComp": {
+      "doc": "",
+      "methods": []
+    }
+  },
+  "methods": [
+    {
+      "class": "Resolve",
+      "method": "GetProjectManager",
+      "signature": "GetProjectManager() -> ProjectManager",
+      "doc": "Returns the project manager object for currently open database",
+      "pyi_line": 1492,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetMediaStorage",
+      "signature": "GetMediaStorage() -> MediaStorage",
+      "doc": "Returns the media storage object to query and act on media locations",
+      "pyi_line": 1495,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "Fusion",
+      "signature": "Fusion() -> Fusion",
+      "doc": "Starting point for Fusion scripts",
+      "pyi_line": 1498,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetCurrentProject",
+      "signature": "GetCurrentProject() -> Project",
+      "doc": "Returns the currently loaded Resolve project",
+      "pyi_line": 1501,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetCurrentTimeline",
+      "signature": "GetCurrentTimeline() -> Timeline",
+      "doc": "Returns the currently loaded timeline",
+      "pyi_line": 1504,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetMediaPool",
+      "signature": "GetMediaPool() -> MediaPool",
+      "doc": "Returns the MediaPool object for the current project",
+      "pyi_line": 1507,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetGallery",
+      "signature": "GetGallery() -> Gallery",
+      "doc": "Returns the Gallery object for the current project",
+      "pyi_line": 1510,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "OpenPage",
+      "signature": "OpenPage(pageName: str) -> bool",
+      "doc": "Switches DaVinci Resolve Page. pageName can be: 'media', 'photo', 'cut', 'edit', 'fusion', 'color', 'fairlight', 'deliver'",
+      "pyi_line": 1513,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetCurrentPage",
+      "signature": "GetCurrentPage() -> str",
+      "doc": "Returns current DaVinci Resolve Page: 'media', 'photo', 'cut', 'edit', 'fusion', 'color', 'fairlight', 'deliver'",
+      "pyi_line": 1516,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "SetHighPriority",
+      "signature": "SetHighPriority(highPriority: bool) -> bool",
+      "doc": "Sets the script execution priority to high or normal",
+      "pyi_line": 1519,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetVersion",
+      "signature": "GetVersion() -> list[int | str]",
+      "doc": "Returns list of product version fields in [major, minor, patch, build, suffix] format",
+      "pyi_line": 1522,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetVersionString",
+      "signature": "GetVersionString() -> str",
+      "doc": "Returns product version in major.minor.patch[suffix].build format",
+      "pyi_line": 1525,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetProductName",
+      "signature": "GetProductName() -> str",
+      "doc": "Returns product name",
+      "pyi_line": 1528,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "IsStudio",
+      "signature": "IsStudio() -> bool",
+      "doc": "Returns whether this is the Studio version of the product",
+      "pyi_line": 1531,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetLayoutPresetList",
+      "signature": "GetLayoutPresetList() -> list[str]",
+      "doc": "Returns a list of available UI layout preset names",
+      "pyi_line": 1534,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "LoadLayoutPreset",
+      "signature": "LoadLayoutPreset(presetName: str) -> bool",
+      "doc": "Loads UI layout from saved preset",
+      "pyi_line": 1537,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "UpdateLayoutPreset",
+      "signature": "UpdateLayoutPreset(presetName: str) -> bool",
+      "doc": "Overwrites preset named 'presetName' with current UI layout",
+      "pyi_line": 1540,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ExportLayoutPreset",
+      "signature": "ExportLayoutPreset(presetName: str, presetFilePath: str) -> bool",
+      "doc": "Exports preset named 'presetName' to path 'presetFilePath'",
+      "pyi_line": 1543,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "DeleteLayoutPreset",
+      "signature": "DeleteLayoutPreset(presetName: str) -> bool",
+      "doc": "Deletes preset named 'presetName'",
+      "pyi_line": 1546,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "SaveLayoutPreset",
+      "signature": "SaveLayoutPreset(presetName: str) -> bool",
+      "doc": "Saves current UI layout as a preset",
+      "pyi_line": 1549,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ImportLayoutPreset",
+      "signature": "ImportLayoutPreset(presetFilePath: str, presetName: str | None = None) -> bool",
+      "doc": "Imports UI layout preset from file",
+      "pyi_line": 1552,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "Quit",
+      "signature": "Quit() -> bool",
+      "doc": "Quits the Resolve App",
+      "pyi_line": 1555,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ImportRenderPreset",
+      "signature": "ImportRenderPreset(presetPath: str) -> bool",
+      "doc": "Import a render preset from a file and select it",
+      "pyi_line": 1558,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ExportRenderPreset",
+      "signature": "ExportRenderPreset(presetName: str, exportPath: str) -> bool",
+      "doc": "Export a render preset to a file",
+      "pyi_line": 1561,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetBurnInPresetList",
+      "signature": "GetBurnInPresetList() -> list[str]",
+      "doc": "Returns a list of available data burn in preset names",
+      "pyi_line": 1564,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "DeleteBurnInPreset",
+      "signature": "DeleteBurnInPreset(presetName: str) -> bool",
+      "doc": "Deletes the named data burn in preset",
+      "pyi_line": 1567,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ImportBurnInPreset",
+      "signature": "ImportBurnInPreset(presetPath: str) -> bool",
+      "doc": "Import a data burn in preset from a file",
+      "pyi_line": 1570,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ExportBurnInPreset",
+      "signature": "ExportBurnInPreset(presetName: str, exportPath: str) -> bool",
+      "doc": "Export a data burn in preset to a file",
+      "pyi_line": 1573,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetKeyboardPresetList",
+      "signature": "GetKeyboardPresetList() -> list[str]",
+      "doc": "Returns a list of available keyboard preset names",
+      "pyi_line": 1576,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "LoadKeyboardPreset",
+      "signature": "LoadKeyboardPreset(presetName: str) -> bool",
+      "doc": "Loads the named keyboard preset",
+      "pyi_line": 1579,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "DeleteKeyboardPreset",
+      "signature": "DeleteKeyboardPreset(presetName: str) -> bool",
+      "doc": "Deletes the named keyboard preset",
+      "pyi_line": 1582,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetCurrentKeyboardPreset",
+      "signature": "GetCurrentKeyboardPreset() -> str",
+      "doc": "Returns the name of the currently active keyboard preset",
+      "pyi_line": 1585,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ImportKeyboardPreset",
+      "signature": "ImportKeyboardPreset(filePath: str, presetName: str | None = None) -> bool",
+      "doc": "Imports a keyboard preset from file. Uses file base name as preset name if not specified.",
+      "pyi_line": 1588,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ExportKeyboardPreset",
+      "signature": "ExportKeyboardPreset(presetName: str, exportPath: str) -> bool",
+      "doc": "Exports the named keyboard preset to the specified file path",
+      "pyi_line": 1591,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetKeyframeMode",
+      "signature": "GetKeyframeMode() -> int",
+      "doc": "Returns the currently set keyframe mode, one of the resolve.KEYFRAME_MODE_* constants. Color Page only.",
+      "pyi_line": 1594,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "SetKeyframeMode",
+      "signature": "SetKeyframeMode(keyframeMode: KeyframeMode) -> bool",
+      "doc": "Set keyframe mode",
+      "pyi_line": 1597,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetFairlightPresets",
+      "signature": "GetFairlightPresets() -> list[str]",
+      "doc": "Returns a list of Fairlight presets by name",
+      "pyi_line": 1600,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "DisableBackgroundTasksForCurrentResolveSession",
+      "signature": "DisableBackgroundTasksForCurrentResolveSession()",
+      "doc": "Disables all background tasks for current Resolve session",
+      "pyi_line": 1603,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ValidateDCTL",
+      "signature": "ValidateDCTL(dctlSource: str) -> str | None",
+      "doc": "Validates DCTL source code. Returns None on success, error string on failure.",
+      "pyi_line": 1606,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "EncryptDCTL",
+      "signature": "EncryptDCTL(inputPath: str, encryptDCTLOptions: EncryptDCTLOptions | None = None) -> bool",
+      "doc": "Encrypts the DCTL at inputPath and writes it to an output folder.",
+      "pyi_line": 1609,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "GetUserPreferencesPresetList",
+      "signature": "GetUserPreferencesPresetList() -> list[str]",
+      "doc": "Returns a list of available user preferences preset names",
+      "pyi_line": 1612,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "LoadUserPreferencesPreset",
+      "signature": "LoadUserPreferencesPreset(presetName: str) -> bool",
+      "doc": "Loads the named user preferences preset",
+      "pyi_line": 1615,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "SaveUserPreferencesPreset",
+      "signature": "SaveUserPreferencesPreset(presetName: str) -> bool",
+      "doc": "Saves current user preferences as a preset with the given name",
+      "pyi_line": 1618,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "DeleteUserPreferencesPreset",
+      "signature": "DeleteUserPreferencesPreset(presetName: str) -> bool",
+      "doc": "Deletes the named user preferences preset",
+      "pyi_line": 1621,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ImportUserPreferencesPreset",
+      "signature": "ImportUserPreferencesPreset(filePath: str, presetName: str | None = None) -> bool",
+      "doc": "Imports a user preferences preset from file. Uses file base name as preset name if not specified.",
+      "pyi_line": 1624,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Resolve",
+      "method": "ExportUserPreferencesPreset",
+      "signature": "ExportUserPreferencesPreset(presetName: str, exportPath: str) -> bool",
+      "doc": "Exports the named user preferences preset to the specified file path",
+      "pyi_line": 1627,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "LoadProject",
+      "signature": "LoadProject(projectName: str) -> Project | None",
+      "doc": "Loads and returns a project. Returns None if project was not found.",
+      "pyi_line": 1633,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "CreateProject",
+      "signature": "CreateProject(projectName: str, mediaLocationPath: str | None = None) -> Project | None",
+      "doc": "Creates and returns a project. Returns None if projectName exists.",
+      "pyi_line": 1636,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "DeleteProject",
+      "signature": "DeleteProject(projectName: str) -> bool",
+      "doc": "Delete project in the current folder. Project must not be currently loaded.",
+      "pyi_line": 1639,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "SaveProject",
+      "signature": "SaveProject() -> bool",
+      "doc": "Saves the currently loaded project with its own name.",
+      "pyi_line": 1642,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetCurrentProject",
+      "signature": "GetCurrentProject() -> Project",
+      "doc": "Returns the currently loaded Resolve project",
+      "pyi_line": 1645,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "CreateFolder",
+      "signature": "CreateFolder(folderName: str) -> bool",
+      "doc": "Creates a folder. Returns False if it already existed.",
+      "pyi_line": 1648,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetProjectListInCurrentFolder",
+      "signature": "GetProjectListInCurrentFolder() -> list[str]",
+      "doc": "Returns a list of project names in current folder",
+      "pyi_line": 1651,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetFolderListInCurrentFolder",
+      "signature": "GetFolderListInCurrentFolder() -> list[str]",
+      "doc": "Returns a list of folder names in current folder",
+      "pyi_line": 1654,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GotoRootFolder",
+      "signature": "GotoRootFolder() -> bool",
+      "doc": "Opens root folder in database",
+      "pyi_line": 1657,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GotoParentFolder",
+      "signature": "GotoParentFolder() -> bool",
+      "doc": "Opens parent folder of current folder in database. Returns False if current folder has no parent.",
+      "pyi_line": 1660,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "OpenFolder",
+      "signature": "OpenFolder(folderName: str) -> bool",
+      "doc": "Opens folder",
+      "pyi_line": 1663,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "ImportProject",
+      "signature": "ImportProject(filePath: str, projectName: str | None = None) -> bool",
+      "doc": "Imports a project from the file",
+      "pyi_line": 1666,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "ExportProject",
+      "signature": "ExportProject(projectName: str, filePath: str, withStillsAndLUTs = True) -> bool",
+      "doc": "Exports project to a file.",
+      "pyi_line": 1669,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "ArchiveProject",
+      "signature": "ArchiveProject(projectName: str, filePath: str, isArchiveSrcMedia = True, isArchiveRenderCache = True, isArchiveProxyMedia = False) -> bool",
+      "doc": "Archives project to a file",
+      "pyi_line": 1672,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "RestoreProject",
+      "signature": "RestoreProject(filePath: str, projectName: str | None = None) -> bool",
+      "doc": "Restores a project from the file",
+      "pyi_line": 1675,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetProjectLastModifiedTime",
+      "signature": "GetProjectLastModifiedTime(projectName: str) -> int",
+      "doc": "Returns the last modified time of the project as an epoch timestamp",
+      "pyi_line": 1678,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetProjectAttributesInCurrentFolder",
+      "signature": "GetProjectAttributesInCurrentFolder() -> dict[str, ProjectAttributes]",
+      "doc": "Returns a dict of project names mapped to their attributes (lastModifiedDate, creationDate, notes, liveCollaborationMode) for all projects in the current folder",
+      "pyi_line": 1681,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "CloseProject",
+      "signature": "CloseProject(project: Project) -> bool",
+      "doc": "Closes the specified project without saving",
+      "pyi_line": 1684,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetCurrentFolder",
+      "signature": "GetCurrentFolder() -> str",
+      "doc": "Returns the current folder name",
+      "pyi_line": 1687,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "DeleteFolder",
+      "signature": "DeleteFolder(folderName: str) -> bool",
+      "doc": "Deletes the specified folder",
+      "pyi_line": 1690,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetCurrentDatabase",
+      "signature": "GetCurrentDatabase() -> DatabaseInfo",
+      "doc": "Returns a dictionary (with keys 'DbType', 'DbName' and optional 'IpAddress') corresponding to the current database connection",
+      "pyi_line": 1693,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "GetDatabaseList",
+      "signature": "GetDatabaseList() -> list[DatabaseInfo]",
+      "doc": "Returns a list of dictionary items (with keys 'DbType', 'DbName' and optional 'IpAddress') corresponding to all the databases added to Resolve",
+      "pyi_line": 1696,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "SetCurrentDatabase",
+      "signature": "SetCurrentDatabase(dbInfo: DatabaseInfo) -> bool",
+      "doc": "Switches current database connection to the database specified by the keys below, and closes any open project",
+      "pyi_line": 1699,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "LoadCloudProject",
+      "signature": "LoadCloudProject(cloudSettings: CloudSettings) -> Project | None",
+      "doc": "Loads and returns a cloud project with the given cloud settings. Returns None if not found",
+      "pyi_line": 1702,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "CreateCloudProject",
+      "signature": "CreateCloudProject(cloudSettings: CloudSettings) -> Project | None",
+      "doc": "Creates and returns a cloud project",
+      "pyi_line": 1705,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "ImportCloudProject",
+      "signature": "ImportCloudProject(filePath: str, cloudSettings: CloudSettings) -> bool",
+      "doc": "Imports a cloud project from the file path with given cloud settings",
+      "pyi_line": 1708,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ProjectManager",
+      "method": "RestoreCloudProject",
+      "signature": "RestoreCloudProject(folderPath: str, cloudSettings: CloudSettings) -> bool",
+      "doc": "Restores a cloud project from the folder path with given cloud settings",
+      "pyi_line": 1711,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetMediaPool",
+      "signature": "GetMediaPool() -> MediaPool",
+      "doc": "Returns the MediaPool object",
+      "pyi_line": 1717,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetCurrentTimeline",
+      "signature": "GetCurrentTimeline() -> Timeline",
+      "doc": "Returns the currently loaded timeline",
+      "pyi_line": 1720,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetCurrentTimeline",
+      "signature": "SetCurrentTimeline(timeline: Timeline) -> bool",
+      "doc": "Sets given timeline as current timeline for the project",
+      "pyi_line": 1723,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetTimelineCount",
+      "signature": "GetTimelineCount() -> int",
+      "doc": "Returns the number of timelines in the project",
+      "pyi_line": 1726,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetTimelineByIndex",
+      "signature": "GetTimelineByIndex(idx: int) -> Timeline | None",
+      "doc": "Returns timeline at the given index, 1 <= idx <= project.GetTimelineCount()",
+      "pyi_line": 1729,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetGallery",
+      "signature": "GetGallery() -> Gallery",
+      "doc": "Returns the Gallery object",
+      "pyi_line": 1732,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns project name",
+      "pyi_line": 1735,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetName",
+      "signature": "SetName(projectName: str) -> bool",
+      "doc": "Sets project name if given projectName is unique",
+      "pyi_line": 1738,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetProjectSettingsPresetList",
+      "signature": "GetProjectSettingsPresetList() -> list[ProjectSettingsPresetInfo]",
+      "doc": "Returns a list of project settings presets and their information",
+      "pyi_line": 1741,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetProjectSettingsPreset",
+      "signature": "SetProjectSettingsPreset(presetName: str) -> bool",
+      "doc": "Sets project settings preset by given name into project",
+      "pyi_line": 1744,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "DeleteProjectSettingsPreset",
+      "signature": "DeleteProjectSettingsPreset(presetName: str) -> bool",
+      "doc": "Deletes the project settings preset with the given name",
+      "pyi_line": 1747,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SaveCurrentProjectSettingsAsNewPreset",
+      "signature": "SaveCurrentProjectSettingsAsNewPreset(presetName: str) -> bool",
+      "doc": "Saves the current project settings as a new preset with the given name",
+      "pyi_line": 1750,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "UpdateProjectSettingsPreset",
+      "signature": "UpdateProjectSettingsPreset(presetName: str) -> bool",
+      "doc": "Updates the given project settings preset with current settings",
+      "pyi_line": 1753,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "ExportProjectSettingsPreset",
+      "signature": "ExportProjectSettingsPreset(presetName: str, exportPath: str) -> bool",
+      "doc": "Exports the given project settings preset to the specified file path",
+      "pyi_line": 1756,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "ImportProjectSettingsPreset",
+      "signature": "ImportProjectSettingsPreset(presetFilePath: str, presetName: str | None = None) -> bool",
+      "doc": "Imports a project settings preset from file. Uses file base name as preset name if not specified.",
+      "pyi_line": 1759,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderJobList",
+      "signature": "GetRenderJobList() -> list[RenderJobInfo]",
+      "doc": "Returns a list of render jobs and their information",
+      "pyi_line": 1762,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderPresetList",
+      "signature": "GetRenderPresetList() -> list[str]",
+      "doc": "Returns a list of render preset names",
+      "pyi_line": 1765,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "LoadRenderPreset",
+      "signature": "LoadRenderPreset(presetName: str) -> bool",
+      "doc": "Loads a render preset by name",
+      "pyi_line": 1768,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SaveAsNewRenderPreset",
+      "signature": "SaveAsNewRenderPreset(presetName: str) -> bool",
+      "doc": "Saves current render settings as a new preset with the given name",
+      "pyi_line": 1771,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "DeleteRenderPreset",
+      "signature": "DeleteRenderPreset(presetName: str) -> bool",
+      "doc": "Deletes given render preset",
+      "pyi_line": 1774,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "UpdateRenderPreset",
+      "signature": "UpdateRenderPreset(presetName: str) -> bool",
+      "doc": "Updates given render preset with current render settings",
+      "pyi_line": 1777,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetQuickExportEnabledForRenderPreset",
+      "signature": "SetQuickExportEnabledForRenderPreset(presetName: str, isEnabled: bool) -> bool",
+      "doc": "Enables or disables quick export for the named render preset",
+      "pyi_line": 1780,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "StartRendering",
+      "signature": "StartRendering(jobIds: list[str], isInteractiveMode = False) -> bool",
+      "doc": "Starts rendering jobs indicated by the input job ids",
+      "pyi_line": 1783,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "StopRendering",
+      "signature": "StopRendering()",
+      "doc": "Stops any current render processes",
+      "pyi_line": 1786,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "IsRenderingInProgress",
+      "signature": "IsRenderingInProgress() -> bool",
+      "doc": "Returns True if a rendering is in progress",
+      "pyi_line": 1789,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "AddRenderJob",
+      "signature": "AddRenderJob() -> str",
+      "doc": "Adds a render job based on current render settings to the render queue",
+      "pyi_line": 1792,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "DeleteRenderJob",
+      "signature": "DeleteRenderJob(jobId: str) -> bool",
+      "doc": "Deletes render job for input job id",
+      "pyi_line": 1795,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "DeleteAllRenderJobs",
+      "signature": "DeleteAllRenderJobs() -> bool",
+      "doc": "Deletes all render jobs in the queue",
+      "pyi_line": 1798,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetRenderSettings",
+      "signature": "SetRenderSettings(settings: RenderSettings) -> bool",
+      "doc": "Sets given settings for rendering",
+      "pyi_line": 1801,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderResolutions",
+      "signature": "GetRenderResolutions(format: str | None = None, codec: str | None = None) -> list[ResolutionInfo]",
+      "doc": "Returns list of resolutions applicable for the given render format and codec",
+      "pyi_line": 1804,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetSettings",
+      "signature": "GetSettings() -> ProjectSettings",
+      "doc": "Returns a dict with all project settings. See README.md section 'Looking up Project and Clip properties'.",
+      "pyi_line": 1807,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetSettings",
+      "signature": "SetSettings(settings: ProjectSettings) -> bool",
+      "doc": "Sets the project settings with specified dict of setting names and values. See README.md section 'Looking up Project and Clip properties'.",
+      "pyi_line": 1810,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderJobStatus",
+      "signature": "GetRenderJobStatus(jobId: str) -> RenderJobStatus",
+      "doc": "Returns a dict with job status and completion percentage",
+      "pyi_line": 1813,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetQuickExportRenderPresets",
+      "signature": "GetQuickExportRenderPresets() -> list[str]",
+      "doc": "Returns a list of quick export render presets",
+      "pyi_line": 1816,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "RenderWithQuickExport",
+      "signature": "RenderWithQuickExport(quickExportPresetName: str, presetInfo: QuickExportRenderSettings) -> QuickExportRenderStatus",
+      "doc": "Renders current timeline with quick export preset",
+      "pyi_line": 1819,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderFormats",
+      "signature": "GetRenderFormats() -> dict",
+      "doc": "Returns a dict (format -> file extension) of available render formats",
+      "pyi_line": 1822,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetAudioRenderFormats",
+      "signature": "GetAudioRenderFormats() -> dict",
+      "doc": "Returns a dict (format -> file extension) of available audio render formats",
+      "pyi_line": 1825,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderCodecs",
+      "signature": "GetRenderCodecs(renderFormatFileExtension: str) -> dict",
+      "doc": "Returns a dict (codec description -> codec name) of available codecs",
+      "pyi_line": 1828,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetAudioRenderCodecs",
+      "signature": "GetAudioRenderCodecs(audioRenderFormatFileExtension: str) -> dict",
+      "doc": "Returns a dict (codec description -> codec name) of available audio codecs for the given format",
+      "pyi_line": 1831,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetCurrentRenderFormatAndCodec",
+      "signature": "GetCurrentRenderFormatAndCodec() -> dict[str, str]",
+      "doc": "Returns a dict with currently selected format and render codec",
+      "pyi_line": 1834,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetCurrentRenderFormatAndCodec",
+      "signature": "SetCurrentRenderFormatAndCodec(format: str, codec: str) -> bool",
+      "doc": "Sets given render format and render codec as options for rendering",
+      "pyi_line": 1837,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetCurrentRenderMode",
+      "signature": "GetCurrentRenderMode() -> int",
+      "doc": "Returns the render mode: 0 - Individual clips, 1 - Single clip",
+      "pyi_line": 1840,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "SetCurrentRenderMode",
+      "signature": "SetCurrentRenderMode(renderMode: int) -> bool",
+      "doc": "Sets the render mode: 0 for Individual clips, 1 for Single clip",
+      "pyi_line": 1843,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "RefreshLUTList",
+      "signature": "RefreshLUTList() -> bool",
+      "doc": "Refreshes LUT List",
+      "pyi_line": 1846,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the project item",
+      "pyi_line": 1849,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "InsertAudioToCurrentTrackAtPlayhead",
+      "signature": "InsertAudioToCurrentTrackAtPlayhead(mediaPath: str, startOffsetInSamples: int, durationInSamples: int) -> bool",
+      "doc": "Inserts the media with startOffset and duration in samples to the current track at the playhead",
+      "pyi_line": 1852,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "LoadBurnInPreset",
+      "signature": "LoadBurnInPreset(presetName: str) -> bool",
+      "doc": "Loads user defined data burn in preset",
+      "pyi_line": 1855,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "ExportCurrentFrameAsStill",
+      "signature": "ExportCurrentFrameAsStill(filePath: str) -> bool",
+      "doc": "Exports current frame as still to supplied filePath",
+      "pyi_line": 1858,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GetColorGroupsList",
+      "signature": "GetColorGroupsList() -> list[ColorGroup]",
+      "doc": "Returns a list of all group objects in the timeline",
+      "pyi_line": 1861,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "AddColorGroup",
+      "signature": "AddColorGroup(groupName: str) -> ColorGroup",
+      "doc": "Creates a new ColorGroup with unique groupName",
+      "pyi_line": 1864,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "DeleteColorGroup",
+      "signature": "DeleteColorGroup(colorGroup: ColorGroup) -> bool",
+      "doc": "Deletes the given ColorGroup and sets clips to ungrouped",
+      "pyi_line": 1867,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "ApplyFairlightPresetToCurrentTimeline",
+      "signature": "ApplyFairlightPresetToCurrentTimeline(presetName: str) -> bool",
+      "doc": "Applies Fairlight preset to current timeline",
+      "pyi_line": 1870,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "ResetIntellisearchAnalysis",
+      "signature": "ResetIntellisearchAnalysis() -> bool",
+      "doc": "Resets intellisearch analysis for the project",
+      "pyi_line": 1873,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Project",
+      "method": "GenerateSpeech",
+      "signature": "GenerateSpeech(speechSettings: SpeechSettings) -> MediaPoolItem",
+      "doc": "Generates speech for given speechSettings dict",
+      "pyi_line": 1876,
+      "new_in_21_1": false,
+      "extras_gated": true
+    },
+    {
+      "class": "MediaPool",
+      "method": "AddSubFolder",
+      "signature": "AddSubFolder(folder: Folder, name: str) -> Folder",
+      "doc": "Adds new subfolder under specified Folder object with the given name",
+      "pyi_line": 1882,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetCurrentFolder",
+      "signature": "GetCurrentFolder() -> Folder",
+      "doc": "Returns currently selected Folder",
+      "pyi_line": 1885,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "RefreshFolders",
+      "signature": "RefreshFolders() -> bool",
+      "doc": "Updates the folders in collaboration mode",
+      "pyi_line": 1888,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "SetCurrentFolder",
+      "signature": "SetCurrentFolder(folder: Folder) -> bool",
+      "doc": "Sets current folder by given Folder",
+      "pyi_line": 1891,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetRootFolder",
+      "signature": "GetRootFolder() -> Folder",
+      "doc": "Returns root Folder of Media Pool",
+      "pyi_line": 1894,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "CreateTimelineFromClips",
+      "signature": "CreateTimelineFromClips(name: str, clipInfos: list[CreateTimelineClipInfo]) -> Timeline",
+      "doc": "Creates new timeline with specified name, and appends the specified MediaPoolItem objects",
+      "pyi_line": 1897,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "AppendToTimeline",
+      "signature": "AppendToTimeline(clipInfos: list[AppendClipInfo]) -> list[TimelineItem]",
+      "doc": "Appends specified MediaPoolItem objects in the current timeline. Returns the list of appended timelineItems",
+      "pyi_line": 1900,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "CreateEmptyTimeline",
+      "signature": "CreateEmptyTimeline(name: str) -> Timeline",
+      "doc": "Adds new timeline with given name",
+      "pyi_line": 1903,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "ImportTimelineFromFile",
+      "signature": "ImportTimelineFromFile(filePath: str, importOptions: ImportOptions | None = None) -> Timeline",
+      "doc": "Creates timeline based on parameters within given file (AAF/EDL/XML/FCPXML/DRT/ADL/OTIO) and optional importOptions dict",
+      "pyi_line": 1906,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "DeleteTimelines",
+      "signature": "DeleteTimelines(timelines: list[Timeline]) -> bool",
+      "doc": "Deletes specified timelines in the media pool",
+      "pyi_line": 1909,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "ExportMetadata",
+      "signature": "ExportMetadata(fileName: str, clips: list[MediaPoolItem] | None = None) -> bool",
+      "doc": "Exports metadata of specified clips to 'fileName' in CSV format. If no clips are specified, all clips from media pool will be used",
+      "pyi_line": 1912,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "DeleteClips",
+      "signature": "DeleteClips(clips: list[MediaPoolItem]) -> bool",
+      "doc": "Deletes specified clips or timeline mattes in the media pool",
+      "pyi_line": 1915,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "ImportFolderFromFile",
+      "signature": "ImportFolderFromFile(filePath: str, sourceClipsPath: str | None = None) -> bool",
+      "doc": "Imports a DRB folder from the given file path",
+      "pyi_line": 1918,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "DeleteFolders",
+      "signature": "DeleteFolders(subfolders: list[Folder]) -> bool",
+      "doc": "Deletes specified subfolders in the media pool",
+      "pyi_line": 1921,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "MoveClips",
+      "signature": "MoveClips(clips: list[MediaPoolItem], targetFolder: Folder) -> bool",
+      "doc": "Moves specified clips to target folder",
+      "pyi_line": 1924,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "MoveFolders",
+      "signature": "MoveFolders(folders: list[Folder], targetFolder: Folder) -> bool",
+      "doc": "Moves specified folders to target folder",
+      "pyi_line": 1927,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetClipMatteList",
+      "signature": "GetClipMatteList(mediaPoolItem: MediaPoolItem) -> list[str]",
+      "doc": "Get mattes for specified MediaPoolItem, as a list of paths to the matte files",
+      "pyi_line": 1930,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetTimelineMatteList",
+      "signature": "GetTimelineMatteList(folder: Folder) -> list[MediaPoolItem]",
+      "doc": "Get mattes in specified Folder, as list of MediaPoolItems",
+      "pyi_line": 1933,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "DeleteClipMattes",
+      "signature": "DeleteClipMattes(mediaPoolItem: MediaPoolItem, paths: list[str]) -> bool",
+      "doc": "Delete mattes based on their file paths, for specified MediaPoolItem",
+      "pyi_line": 1936,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "RelinkClips",
+      "signature": "RelinkClips(clips: list[MediaPoolItem], folderPath: str) -> bool",
+      "doc": "Update the folder location of specified media pool clips with the specified folder path",
+      "pyi_line": 1939,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "UnlinkClips",
+      "signature": "UnlinkClips(clips: list[MediaPoolItem]) -> bool",
+      "doc": "Unlink specified media pool clips",
+      "pyi_line": 1942,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "ImportMedia",
+      "signature": "ImportMedia(clipInfos: list[ImportClipInfo]) -> list[MediaPoolItem]",
+      "doc": "Imports specified file/folder paths into current Media Pool folder. Returns a list of the MediaPoolItems created",
+      "pyi_line": 1945,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the media pool",
+      "pyi_line": 1948,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "CreateStereoClip",
+      "signature": "CreateStereoClip(leftMediaPoolItem: MediaPoolItem, rightMediaPoolItem: MediaPoolItem) -> MediaPoolItem",
+      "doc": "Takes in two existing media pool items and creates a new 3D stereoscopic media pool entry replacing the input media",
+      "pyi_line": 1951,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "CreateMulticamClip",
+      "signature": "CreateMulticamClip(clips: list[MediaPoolItem], multicamOptions: MulticamOptions) -> list[MediaPoolItem]",
+      "doc": "Creates Multicam clips from the specified MediaPoolItems and options",
+      "pyi_line": 1954,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "AutoSyncAudio",
+      "signature": "AutoSyncAudio(mediaPoolItems: list[MediaPoolItem], audioSyncSettings: AudioSyncSettings) -> bool",
+      "doc": "Syncs audio for specified MediaPoolItems. The list must contain at least one video and one audio clip.",
+      "pyi_line": 1957,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "GetSelectedClips",
+      "signature": "GetSelectedClips() -> list[MediaPoolItem]",
+      "doc": "Returns the current selected MediaPoolItems",
+      "pyi_line": 1960,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPool",
+      "method": "SetSelectedClip",
+      "signature": "SetSelectedClip(mediaPoolItem: MediaPoolItem) -> bool",
+      "doc": "Sets the selected MediaPoolItem to the given MediaPoolItem",
+      "pyi_line": 1963,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns the clip name.",
+      "pyi_line": 1969,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetName",
+      "signature": "SetName(name: str) -> bool",
+      "doc": "Sets the clip's name to name(string).",
+      "pyi_line": 1972,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetTimeline",
+      "signature": "GetTimeline() -> Timeline",
+      "doc": "Returns the timeline object if the mpItem is a timeline clip",
+      "pyi_line": 1975,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMetadata",
+      "signature": "GetMetadata(metadataType: str | None = None) -> str | dict",
+      "doc": "Returns the metadata value for the key 'metadataType'. If no argument is specified, a dict of all set metadata properties is returned.",
+      "pyi_line": 1978,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetMetadata",
+      "signature": "SetMetadata(metadata: dict) -> bool",
+      "doc": "Sets the item metadata with specified dict of key-value pairs",
+      "pyi_line": 1981,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetThirdPartyMetadata",
+      "signature": "GetThirdPartyMetadata(metadataType: str | None = None) -> str | dict",
+      "doc": "Returns the third party metadata value for the key 'metadataType'. If no argument, a dict of all set third party metadata properties is returned.",
+      "pyi_line": 1984,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetThirdPartyMetadata",
+      "signature": "SetThirdPartyMetadata(metadata: dict) -> bool",
+      "doc": "Sets/Add the item third party metadata with specified dict of key-value pairs",
+      "pyi_line": 1987,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMediaId",
+      "signature": "GetMediaId() -> str",
+      "doc": "Returns the unique ID for the MediaPoolItem.",
+      "pyi_line": 1990,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "AddMarker",
+      "signature": "AddMarker(frameId: int, color: MarkerColor, name: str, note: str, duration: int, customData: str | None = None) -> bool",
+      "doc": "Creates a new marker at given frameId position. 'customData' is optional.",
+      "pyi_line": 1993,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "DeleteMarkersByColor",
+      "signature": "DeleteMarkersByColor(color: MarkerColor | Literal['All']) -> bool",
+      "doc": "Delete all markers of the specified color. 'All' as argument deletes all color markers.",
+      "pyi_line": 1996,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "DeleteMarkerAtFrame",
+      "signature": "DeleteMarkerAtFrame(frameNum: int) -> bool",
+      "doc": "Delete marker at frame number from the media pool item.",
+      "pyi_line": 1999,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "DeleteMarkerByCustomData",
+      "signature": "DeleteMarkerByCustomData(customData: str) -> bool",
+      "doc": "Delete first matching marker with specified customData.",
+      "pyi_line": 2002,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMarkers",
+      "signature": "GetMarkers() -> dict[int, MarkerInfo]",
+      "doc": "Returns a dict (frameId -> {information}) of all markers.",
+      "pyi_line": 2005,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMarkerByCustomData",
+      "signature": "GetMarkerByCustomData(customData: str) -> MarkerInfo",
+      "doc": "Returns marker {information} for the first matching marker with specified customData.",
+      "pyi_line": 2008,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "UpdateMarkerCustomData",
+      "signature": "UpdateMarkerCustomData(frameId: int, customData: str) -> bool",
+      "doc": "Updates customData for the marker at given frameId position.",
+      "pyi_line": 2011,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMarkerCustomData",
+      "signature": "GetMarkerCustomData(frameId: int) -> str",
+      "doc": "Returns customData string for the marker at given frameId position.",
+      "pyi_line": 2014,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "AddFlag",
+      "signature": "AddFlag(color: FlagColor) -> bool",
+      "doc": "Adds a flag with given color (string).",
+      "pyi_line": 2017,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetFlagList",
+      "signature": "GetFlagList() -> list[str]",
+      "doc": "Returns a list of flag colors assigned to the item.",
+      "pyi_line": 2020,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ClearFlags",
+      "signature": "ClearFlags(color: FlagColor | Literal['All']) -> bool",
+      "doc": "Clears the flag of the given color if one exists. An 'All' argument is supported and clears all flags.",
+      "pyi_line": 2023,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetClipColor",
+      "signature": "GetClipColor() -> ClipColor | Literal['']",
+      "doc": "Returns the item color as a string.",
+      "pyi_line": 2026,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetClipColor",
+      "signature": "SetClipColor(colorName: ClipColor) -> bool",
+      "doc": "Sets the item color based on the colorName (string).",
+      "pyi_line": 2029,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ClearClipColor",
+      "signature": "ClearClipColor() -> bool",
+      "doc": "Clears the item color.",
+      "pyi_line": 2032,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "LinkFullResolutionMedia",
+      "signature": "LinkFullResolutionMedia(fullResMediaPath: str) -> bool",
+      "doc": "Links proxy media to full resolution media files specified via its path.",
+      "pyi_line": 2035,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "LinkProxyMedia",
+      "signature": "LinkProxyMedia(proxyMediaFilePath: str) -> bool",
+      "doc": "Links proxy media located at path specified by arg 'proxyMediaFilePath' with the current clip.",
+      "pyi_line": 2038,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "UnlinkProxyMedia",
+      "signature": "UnlinkProxyMedia() -> bool",
+      "doc": "Unlinks any proxy media associated with clip.",
+      "pyi_line": 2041,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ReplaceClip",
+      "signature": "ReplaceClip(filePath: str) -> bool",
+      "doc": "Replaces the underlying asset and metadata of MediaPoolItem with the specified absolute clip path.",
+      "pyi_line": 2044,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ReplaceClipPreserveSubClip",
+      "signature": "ReplaceClipPreserveSubClip(filePath: str) -> bool",
+      "doc": "Replaces the underlying asset and metadata preserving original sub clip extents.",
+      "pyi_line": 2047,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetClipProperty",
+      "signature": "GetClipProperty(propertyName: str | None = None) -> str | ClipProperties",
+      "doc": "Returns the property value for the key 'propertyName'. If no argument, a dict of all clip properties is returned.",
+      "pyi_line": 2050,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetClipProperty",
+      "signature": "SetClipProperty(propertyName: str, propertyValue: str) -> bool",
+      "doc": "Sets the given property to propertyValue (string).",
+      "pyi_line": 2053,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the media pool item",
+      "pyi_line": 2056,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "TranscribeAudio",
+      "signature": "TranscribeAudio(useSpeakerDetection: bool | None = None, transcribeAsNestedClip = False) -> bool",
+      "doc": "Transcribes audio of the MediaPoolItem",
+      "pyi_line": 2059,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ClearTranscription",
+      "signature": "ClearTranscription(clearNestedClipTranscription = False) -> bool",
+      "doc": "Clears audio transcription of the MediaPoolItem.",
+      "pyi_line": 2062,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "PerformAudioClassification",
+      "signature": "PerformAudioClassification() -> bool",
+      "doc": "Analyzes and classifies the audio of a MediaPoolItem.",
+      "pyi_line": 2065,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ClearAudioClassification",
+      "signature": "ClearAudioClassification() -> bool",
+      "doc": "Clears audio classification of the MediaPoolItem.",
+      "pyi_line": 2068,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetAudioMapping",
+      "signature": "GetAudioMapping() -> str",
+      "doc": "Returns a string with MediaPoolItem's audio mapping information (JSON format).",
+      "pyi_line": 2071,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetAudioMapping",
+      "signature": "SetAudioMapping(audioMapping: str) -> bool",
+      "doc": "Sets audio mapping from a JSON string.",
+      "pyi_line": 2074,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetMarkInOut",
+      "signature": "GetMarkInOut() -> MarkInOut",
+      "doc": "Returns dict of in/out marks set.",
+      "pyi_line": 2077,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "SetMarkInOut",
+      "signature": "SetMarkInOut(markIn: int, markOut: int, markType: MarkType | None = None) -> bool",
+      "doc": "Sets mark in/out of type MarkType (default: 'all').",
+      "pyi_line": 2080,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "ClearMarkInOut",
+      "signature": "ClearMarkInOut(markType: MarkType | None = None) -> bool",
+      "doc": "Clears mark in/out of type MarkType (default: 'all').",
+      "pyi_line": 2083,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "MonitorGrowingFile",
+      "signature": "MonitorGrowingFile() -> bool",
+      "doc": "Monitor a file as long as it keeps growing.",
+      "pyi_line": 2086,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "RemoveMotionBlur",
+      "signature": "RemoveMotionBlur(deblurOption: DeblurOptions) -> MediaPoolItem",
+      "doc": "Apply Motion Deblur on MediaPoolItem, Returns newly created MediaPoolItem.",
+      "pyi_line": 2089,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "AnalyzeForIntellisearch",
+      "signature": "AnalyzeForIntellisearch(identifyFaces: bool, isBetterMode: bool) -> bool",
+      "doc": "Perform Intellisearch analysis on the MediaPoolItem.",
+      "pyi_line": 2092,
+      "new_in_21_1": false,
+      "extras_gated": true
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "AnalyzeForSlate",
+      "signature": "AnalyzeForSlate(markerColor: SlateMarkerColor) -> bool",
+      "doc": "Perform Slate analysis on the MediaPoolItem.",
+      "pyi_line": 2095,
+      "new_in_21_1": false,
+      "extras_gated": true
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetTranscription",
+      "signature": "GetTranscription(useNestedClipTranscription = False) -> Transcription",
+      "doc": "Returns transcription data for the media pool item if available.",
+      "pyi_line": 2098,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns the timeline name.",
+      "pyi_line": 2104,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetName",
+      "signature": "SetName(timelineName: str) -> bool",
+      "doc": "Sets the timeline name if timelineName (string) is unique.",
+      "pyi_line": 2107,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetStartFrame",
+      "signature": "GetStartFrame() -> int",
+      "doc": "Returns the frame number at the start of timeline.",
+      "pyi_line": 2110,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetEndFrame",
+      "signature": "GetEndFrame() -> int",
+      "doc": "Returns the frame number at the end of timeline.",
+      "pyi_line": 2113,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetTrackCount",
+      "signature": "GetTrackCount(trackType: TrackType) -> int",
+      "doc": "Returns the number of tracks for the given TrackType.",
+      "pyi_line": 2116,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetItemListInTrack",
+      "signature": "GetItemListInTrack(trackType: TrackType, index: int) -> list[TimelineItem]",
+      "doc": "Returns a list of timeline items on specified track.",
+      "pyi_line": 2119,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetSelectedClips",
+      "signature": "GetSelectedClips() -> list[TimelineItem]",
+      "doc": "Returns the currently selected timeline items",
+      "pyi_line": 2122,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetCurrentTimecode",
+      "signature": "GetCurrentTimecode() -> str",
+      "doc": "Returns a string timecode representation for the current playhead position.",
+      "pyi_line": 2125,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetCurrentTimecode",
+      "signature": "SetCurrentTimecode(timecode: str) -> bool",
+      "doc": "Sets current playhead position from input timecode.",
+      "pyi_line": 2128,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetCurrentVideoItem",
+      "signature": "GetCurrentVideoItem() -> TimelineItem | None",
+      "doc": "Returns the current video timeline item.",
+      "pyi_line": 2131,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "AddMarker",
+      "signature": "AddMarker(frameId: int, color: MarkerColor, name: str, note: str, duration: int, customData: str | None = None) -> bool",
+      "doc": "Creates a new marker at given frameId position.",
+      "pyi_line": 2134,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DeleteMarkersByColor",
+      "signature": "DeleteMarkersByColor(color: MarkerColor | Literal['All']) -> bool",
+      "doc": "Deletes all timeline markers of the specified color.",
+      "pyi_line": 2137,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DeleteMarkerAtFrame",
+      "signature": "DeleteMarkerAtFrame(frameNum: int) -> bool",
+      "doc": "Deletes the timeline marker at the given frame number.",
+      "pyi_line": 2140,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DeleteMarkerByCustomData",
+      "signature": "DeleteMarkerByCustomData(customData: str) -> bool",
+      "doc": "Delete first matching marker with specified customData.",
+      "pyi_line": 2143,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetMarkers",
+      "signature": "GetMarkers() -> dict[int, MarkerInfo]",
+      "doc": "Returns a dict (frameId -> {information}) of all markers.",
+      "pyi_line": 2146,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetMarkerByCustomData",
+      "signature": "GetMarkerByCustomData(customData: str) -> MarkerInfo",
+      "doc": "Returns marker {information} for the first matching marker with specified customData.",
+      "pyi_line": 2149,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "UpdateMarkerCustomData",
+      "signature": "UpdateMarkerCustomData(frameId: int, customData: str) -> bool",
+      "doc": "Updates customData for the marker at given frameId position.",
+      "pyi_line": 2152,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetMarkerCustomData",
+      "signature": "GetMarkerCustomData(frameId: int) -> str",
+      "doc": "Returns customData string for the marker at given frameId position.",
+      "pyi_line": 2155,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetCurrentClipThumbnailImage",
+      "signature": "GetCurrentClipThumbnailImage() -> ThumbnailData",
+      "doc": "Returns a dict with data containing raw thumbnail image data for current media in the Color Page.",
+      "pyi_line": 2158,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "AddTrack",
+      "signature": "AddTrack(trackType: TrackType, subTrackType: str | None = None) -> bool",
+      "doc": "Adds track of TrackType. Optional argument subTrackType.",
+      "pyi_line": 2161,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DeleteTrack",
+      "signature": "DeleteTrack(trackType: TrackType, trackIndex: int) -> bool",
+      "doc": "Deletes track of trackType and given trackIndex. 1 <= trackIndex <= GetTrackCount(trackType).",
+      "pyi_line": 2164,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetTrackSubType",
+      "signature": "GetTrackSubType(trackType: TrackType, trackIndex: int) -> str",
+      "doc": "Returns an audio track's format.",
+      "pyi_line": 2167,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetTrackEnable",
+      "signature": "SetTrackEnable(trackType: TrackType, trackIndex: int, enabled: bool) -> bool",
+      "doc": "Enables/Disables track with given trackType and trackIndex",
+      "pyi_line": 2170,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetIsTrackEnabled",
+      "signature": "GetIsTrackEnabled(trackType: TrackType, trackIndex: int) -> bool",
+      "doc": "Returns True if track with given trackType and trackIndex is enabled.",
+      "pyi_line": 2173,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetTrackLock",
+      "signature": "SetTrackLock(trackType: TrackType, trackIndex: int, locked: bool) -> bool",
+      "doc": "Locks/Unlocks track with given trackType and trackIndex",
+      "pyi_line": 2176,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetIsTrackLocked",
+      "signature": "GetIsTrackLocked(trackType: TrackType, trackIndex: int) -> bool",
+      "doc": "Returns True if track with given trackType and trackIndex is locked.",
+      "pyi_line": 2179,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DeleteClips",
+      "signature": "DeleteClips(timelineItems: list[TimelineItem], rippleDelete = False) -> bool",
+      "doc": "Deletes specified TimelineItems from the timeline, performing ripple delete if second argument is True.",
+      "pyi_line": 2182,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetClipsLinked",
+      "signature": "SetClipsLinked(timelineItems: list[TimelineItem], linked: bool) -> bool",
+      "doc": "Links or unlinks the specified TimelineItems depending on second argument.",
+      "pyi_line": 2185,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "NormalizeAudioLevel",
+      "signature": "NormalizeAudioLevel(timelineItems: list[TimelineItem], normalizeAudioOptions: NormalizeAudioOptions | None = None) -> bool",
+      "doc": "Normalizes the audio level of specified TimelineItems using the given normalizeAudioOptions.",
+      "pyi_line": 2188,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "AutoAlignClips",
+      "signature": "AutoAlignClips(timelineItems: list[TimelineItem], autoAlignOptions: AutoAlignOptions | None = None) -> bool",
+      "doc": "Aligns specified TimelineItems using the given options. Returns True if successful, False otherwise.",
+      "pyi_line": 2191,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetNormalizeAudioModes",
+      "signature": "GetNormalizeAudioModes() -> list[str]",
+      "doc": "Returns the list of valid normalizationMode strings for NormalizeAudioLevel.",
+      "pyi_line": 2194,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetTrackName",
+      "signature": "GetTrackName(trackType: TrackType, trackIndex: int) -> str",
+      "doc": "Returns the track name for track indicated by trackType and index.",
+      "pyi_line": 2197,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetTrackName",
+      "signature": "SetTrackName(trackType: TrackType, trackIndex: int, name: str) -> bool",
+      "doc": "Sets the track name for track indicated by trackType and index.",
+      "pyi_line": 2200,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DuplicateTimeline",
+      "signature": "DuplicateTimeline(timelineName: str) -> Timeline",
+      "doc": "Duplicates the timeline and returns the created timeline.",
+      "pyi_line": 2203,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GrabStill",
+      "signature": "GrabStill() -> GalleryStill",
+      "doc": "Grabs still from the current video clip. Returns a GalleryStill object.",
+      "pyi_line": 2206,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GrabAllStills",
+      "signature": "GrabAllStills(stillFrameSource: int) -> list[GalleryStill]",
+      "doc": "Grabs stills from all clips at 'stillFrameSource' (1=First frame, 2=Middle frame).",
+      "pyi_line": 2209,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "CreateCompoundClip",
+      "signature": "CreateCompoundClip(timelineItems: list[TimelineItem], clipInfo: CompoundClipOptions | None = None) -> TimelineItem",
+      "doc": "Creates a compound clip of input timeline items.",
+      "pyi_line": 2212,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "CreateFusionClip",
+      "signature": "CreateFusionClip(timelineItems: list[TimelineItem]) -> TimelineItem",
+      "doc": "Creates a Fusion clip of input timeline items.",
+      "pyi_line": 2215,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "Export",
+      "signature": "Export(fileName: str, exportType: TimelineExportType, exportSubtype: TimelineExportSubtype) -> bool",
+      "doc": "Exports timeline to 'fileName' as per input exportType & exportSubtype format. See README.md section 'Looking up timeline export properties'.",
+      "pyi_line": 2218,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetSettings",
+      "signature": "GetSettings() -> TimelineSettings | ProjectSettings",
+      "doc": "Returns a dict with all timeline settings, or the project settings when useCustomSettings is '0'. See README.md section 'Looking up Project and Clip properties'.",
+      "pyi_line": 2221,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetSettings",
+      "signature": "SetSettings(settings: TimelineSettings) -> bool",
+      "doc": "Sets the timeline settings with specified dict of setting names and values. See README.md section 'Looking up Project and Clip properties'.",
+      "pyi_line": 2224,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetStartTimecode",
+      "signature": "GetStartTimecode() -> str",
+      "doc": "Returns the start timecode for the timeline.",
+      "pyi_line": 2227,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetStartTimecode",
+      "signature": "SetStartTimecode(timecode: str) -> bool",
+      "doc": "Set the start timecode of the timeline to the string 'timecode'.",
+      "pyi_line": 2230,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "ImportIntoTimeline",
+      "signature": "ImportIntoTimeline(filePath: str, importOptions: AAFImportOptions | None = None) -> bool",
+      "doc": "Imports timeline items from an AAF file.",
+      "pyi_line": 2233,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertGeneratorIntoTimeline",
+      "signature": "InsertGeneratorIntoTimeline(generatorName: str) -> TimelineItem",
+      "doc": "Inserts a generator into the timeline.",
+      "pyi_line": 2236,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertFusionGeneratorIntoTimeline",
+      "signature": "InsertFusionGeneratorIntoTimeline(generatorName: str) -> TimelineItem",
+      "doc": "Inserts a Fusion generator into the timeline.",
+      "pyi_line": 2239,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertFusionCompositionIntoTimeline",
+      "signature": "InsertFusionCompositionIntoTimeline() -> TimelineItem",
+      "doc": "Inserts a Fusion composition into the timeline.",
+      "pyi_line": 2242,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertOFXGeneratorIntoTimeline",
+      "signature": "InsertOFXGeneratorIntoTimeline(generatorName: str) -> TimelineItem",
+      "doc": "Inserts an OFX generator into the timeline.",
+      "pyi_line": 2245,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertTitleIntoTimeline",
+      "signature": "InsertTitleIntoTimeline(titleName: str) -> TimelineItem",
+      "doc": "Inserts a title into the timeline.",
+      "pyi_line": 2248,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "InsertFusionTitleIntoTimeline",
+      "signature": "InsertFusionTitleIntoTimeline(titleName: str) -> TimelineItem",
+      "doc": "Inserts a Fusion title into the timeline.",
+      "pyi_line": 2251,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "CreateSubtitlesFromAudio",
+      "signature": "CreateSubtitlesFromAudio(autoCaptionSettings: AutoCaptionSettings | None = None) -> bool",
+      "doc": "Creates subtitles from audio for the timeline.",
+      "pyi_line": 2254,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the timeline",
+      "pyi_line": 2257,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "DetectSceneCuts",
+      "signature": "DetectSceneCuts() -> bool",
+      "doc": "Detects and makes scene cuts along the timeline.",
+      "pyi_line": 2260,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "ConvertTimelineToStereo",
+      "signature": "ConvertTimelineToStereo() -> bool",
+      "doc": "Converts timeline to stereo.",
+      "pyi_line": 2263,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetNodeGraph",
+      "signature": "GetNodeGraph() -> Graph",
+      "doc": "Returns the timeline's node graph object.",
+      "pyi_line": 2266,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "AnalyzeDolbyVision",
+      "signature": "AnalyzeDolbyVision(timelineItems: list[TimelineItem], analysisType: DolbyVisionAnalysisType) -> bool",
+      "doc": "Analyzes Dolby Vision on clips present on the timeline.",
+      "pyi_line": 2269,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetMediaPoolItem",
+      "signature": "GetMediaPoolItem() -> MediaPoolItem | None",
+      "doc": "Returns the media pool item corresponding to the timeline",
+      "pyi_line": 2272,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetMarkInOut",
+      "signature": "GetMarkInOut() -> MarkInOut",
+      "doc": "Returns dict of in/out marks set.",
+      "pyi_line": 2275,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetMarkInOut",
+      "signature": "SetMarkInOut(markIn: int, markOut: int, markType: MarkType | None = None) -> bool",
+      "doc": "Sets mark in/out of type MarkType (default: 'all')",
+      "pyi_line": 2278,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "ClearMarkInOut",
+      "signature": "ClearMarkInOut(markType: MarkType | None = None) -> bool",
+      "doc": "Clears mark in/out of type MarkType (default: 'all')",
+      "pyi_line": 2281,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetVoiceIsolationState",
+      "signature": "GetVoiceIsolationState(trackIndex: int) -> VoiceIsolationState",
+      "doc": "Returns the Voice Isolation State as a dict.",
+      "pyi_line": 2284,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetVoiceIsolationState",
+      "signature": "SetVoiceIsolationState(trackIndex: int, voiceIsolationState: VoiceIsolationState) -> bool",
+      "doc": "Sets Voice Isolation state of audio track.",
+      "pyi_line": 2287,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "SetOutputBlanking",
+      "signature": "SetOutputBlanking(outputBlanking: OutputBlanking) -> bool",
+      "doc": "Sets the output blanking for the timeline. Accepts a dictionary with keys 'Top', 'Bottom', 'Left' and 'Right'. The values are in pixels.",
+      "pyi_line": 2290,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "Timeline",
+      "method": "GetOutputBlanking",
+      "signature": "GetOutputBlanking() -> OutputBlanking",
+      "doc": "Returns the output blanking for the timeline as a dictionary with keys 'Top', 'Bottom', 'Left' and 'Right'. The values are in pixels.",
+      "pyi_line": 2293,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetType",
+      "signature": "GetType() -> str",
+      "doc": "Returns the type of the item: 'video', 'audio', 'generator' or 'transition'",
+      "pyi_line": 2299,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddTransition",
+      "signature": "AddTransition(transitionOptions: TransitionOptions) -> TimelineItem | None",
+      "doc": "Adds a transition of the given type/category to the start or end of this item. Returns the created transition item or None on failure.",
+      "pyi_line": 2302,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns the item name",
+      "pyi_line": 2305,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetName",
+      "signature": "SetName(name: str) -> bool",
+      "doc": "Sets the clip's name to name.",
+      "pyi_line": 2308,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetStart",
+      "signature": "GetStart(subframePrecision = False) -> float",
+      "doc": "Returns the start frame position on the timeline. Returns fractional frames if subframe_precision is True",
+      "pyi_line": 2311,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetEnd",
+      "signature": "GetEnd(subframePrecision = False) -> float",
+      "doc": "Returns the end frame position on the timeline. Returns fractional frames if subframe_precision is True",
+      "pyi_line": 2314,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSourceStartFrame",
+      "signature": "GetSourceStartFrame() -> int",
+      "doc": "Returns the start frame position of the media pool clip in the timeline clip",
+      "pyi_line": 2317,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSourceEndFrame",
+      "signature": "GetSourceEndFrame() -> int",
+      "doc": "Returns the end frame position of the media pool clip in the timeline clip",
+      "pyi_line": 2320,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSourceStartTime",
+      "signature": "GetSourceStartTime() -> float",
+      "doc": "Returns the start time position of the media pool clip in the timeline clip",
+      "pyi_line": 2323,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSourceEndTime",
+      "signature": "GetSourceEndTime() -> float",
+      "doc": "Returns the end time position of the media pool clip in the timeline clip",
+      "pyi_line": 2326,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetDuration",
+      "signature": "GetDuration(subframePrecision = False) -> float",
+      "doc": "Returns the item duration. Returns fractional frames if subframe_precision is True",
+      "pyi_line": 2329,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetLeftOffset",
+      "signature": "GetLeftOffset(subframePrecision = False) -> float",
+      "doc": "Returns the maximum extension by frame for clip from left side. Returns fractional frames if subframe_precision is True",
+      "pyi_line": 2332,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetRightOffset",
+      "signature": "GetRightOffset(subframePrecision = False) -> float",
+      "doc": "Returns the maximum extension by frame for clip from right side. Returns fractional frames if subframe_precision is True",
+      "pyi_line": 2335,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFusionCompCount",
+      "signature": "GetFusionCompCount() -> int",
+      "doc": "Returns number of Fusion compositions associated with the timeline item",
+      "pyi_line": 2338,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFusionCompNameList",
+      "signature": "GetFusionCompNameList() -> list[str]",
+      "doc": "Returns a list of Fusion composition names associated with the timeline item",
+      "pyi_line": 2341,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFusionCompByIndex",
+      "signature": "GetFusionCompByIndex(compIndex: int) -> FusionComp | None",
+      "doc": "Returns the Fusion composition object based on given index. 1 <= compIndex <= timelineItem.GetFusionCompCount()",
+      "pyi_line": 2344,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFusionCompByName",
+      "signature": "GetFusionCompByName(compName: str) -> FusionComp | None",
+      "doc": "Returns the Fusion composition object based on given name",
+      "pyi_line": 2347,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddFusionComp",
+      "signature": "AddFusionComp() -> FusionComp",
+      "doc": "Adds a new Fusion composition associated with the timeline item",
+      "pyi_line": 2350,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetMediaPoolItem",
+      "signature": "GetMediaPoolItem() -> MediaPoolItem | None",
+      "doc": "Returns the media pool item corresponding to the timeline item if one exists",
+      "pyi_line": 2353,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddMarker",
+      "signature": "AddMarker(frameId: int, color: MarkerColor, name: str, note: str, duration: int, customData: str | None = None) -> bool",
+      "doc": "Creates a new marker at given frameId position and with given marker information. 'customData' is optional and helps to attach user specific data to the marker",
+      "pyi_line": 2356,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteMarkersByColor",
+      "signature": "DeleteMarkersByColor(color: MarkerColor | Literal['All']) -> bool",
+      "doc": "Deletes all markers of the specified color from the timeline item. 'All' as argument deletes all color markers",
+      "pyi_line": 2359,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteMarkerAtFrame",
+      "signature": "DeleteMarkerAtFrame(frameNum: int) -> bool",
+      "doc": "Deletes marker at frame number from the timeline item",
+      "pyi_line": 2362,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteMarkerByCustomData",
+      "signature": "DeleteMarkerByCustomData(customData: str) -> bool",
+      "doc": "Deletes first matching marker with specified customData",
+      "pyi_line": 2365,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetMarkers",
+      "signature": "GetMarkers() -> dict[int, MarkerInfo]",
+      "doc": "Returns a dict (frameId -> {information}) of all markers and dicts with their information",
+      "pyi_line": 2368,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetMarkerByCustomData",
+      "signature": "GetMarkerByCustomData(customData: str) -> MarkerInfo",
+      "doc": "Returns marker {information} for the first matching marker with specified customData",
+      "pyi_line": 2371,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "UpdateMarkerCustomData",
+      "signature": "UpdateMarkerCustomData(frameId: int, customData: str) -> bool",
+      "doc": "Updates customData (string) for the marker at given frameId position. CustomData is not exposed via UI and is useful for scripting developer to attach any user specific data to markers",
+      "pyi_line": 2374,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetMarkerCustomData",
+      "signature": "GetMarkerCustomData(frameId: int) -> str",
+      "doc": "Returns customData string for the marker at given frameId position",
+      "pyi_line": 2377,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetProperties",
+      "signature": "SetProperties(properties: TimelineItemProperties) -> bool",
+      "doc": "Sets the item properties with specified dict of property keys and values. See README.md section 'Looking up Timeline item properties'.",
+      "pyi_line": 2380,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetProperties",
+      "signature": "GetProperties() -> TimelineItemProperties",
+      "doc": "Returns a dict with all supported item properties. See README.md section 'Looking up Timeline item properties'.",
+      "pyi_line": 2383,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetSpeed",
+      "signature": "SetSpeed(speedOptions: SpeedOptions) -> bool",
+      "doc": "Sets the Clip Speed",
+      "pyi_line": 2386,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSpeed",
+      "signature": "GetSpeed() -> SpeedOptions",
+      "doc": "Returns the clip speed options",
+      "pyi_line": 2389,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddFlag",
+      "signature": "AddFlag(color: FlagColor) -> bool",
+      "doc": "Adds a flag with given color (string)",
+      "pyi_line": 2392,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFlagList",
+      "signature": "GetFlagList() -> list[str]",
+      "doc": "Returns a list of flag colors assigned to the item",
+      "pyi_line": 2395,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ClearFlags",
+      "signature": "ClearFlags(color: FlagColor | Literal['All']) -> bool",
+      "doc": "Clears flags of the specified color. An 'All' argument is supported to clear all flags",
+      "pyi_line": 2398,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetStereoConvergenceValues",
+      "signature": "GetStereoConvergenceValues() -> dict[int, float]",
+      "doc": "Returns a dict (offset -> value) of keyframe offsets and respective convergence values",
+      "pyi_line": 2401,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetStereoLeftFloatingWindowParams",
+      "signature": "GetStereoLeftFloatingWindowParams() -> dict[int, FloatingWindowParams]",
+      "doc": "For the LEFT eye -> returns a dict (offset -> dict) of keyframe offsets and respective floating window params",
+      "pyi_line": 2404,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetStereoRightFloatingWindowParams",
+      "signature": "GetStereoRightFloatingWindowParams() -> dict[int, FloatingWindowParams]",
+      "doc": "For the RIGHT eye -> returns a dict (offset -> dict) of keyframe offsets and respective floating window params",
+      "pyi_line": 2407,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetClipColor",
+      "signature": "GetClipColor() -> ClipColor | Literal['']",
+      "doc": "Returns the item color as a string",
+      "pyi_line": 2410,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetClipColor",
+      "signature": "SetClipColor(colorName: ClipColor) -> bool",
+      "doc": "Sets the item color based on the colorName (string)",
+      "pyi_line": 2413,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ClearClipColor",
+      "signature": "ClearClipColor() -> bool",
+      "doc": "Clears the item color",
+      "pyi_line": 2416,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ImportFusionComp",
+      "signature": "ImportFusionComp(path: str) -> FusionComp",
+      "doc": "Imports a Fusion composition from given file path by creating and adding a new composition for the item",
+      "pyi_line": 2419,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ExportFusionComp",
+      "signature": "ExportFusionComp(path: str, compIndex: int) -> bool",
+      "doc": "Exports the Fusion composition based on given index to the path provided",
+      "pyi_line": 2422,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteFusionCompByName",
+      "signature": "DeleteFusionCompByName(compName: str) -> bool",
+      "doc": "Deletes the named Fusion composition",
+      "pyi_line": 2425,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "LoadFusionCompByName",
+      "signature": "LoadFusionCompByName(compName: str) -> FusionComp",
+      "doc": "Loads the named Fusion composition as the active composition",
+      "pyi_line": 2428,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "RenameFusionCompByName",
+      "signature": "RenameFusionCompByName(oldName: str, newName: str) -> bool",
+      "doc": "Renames the Fusion composition identified by oldName",
+      "pyi_line": 2431,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "RenameVersionByName",
+      "signature": "RenameVersionByName(oldName: str, newName: str, versionType: int) -> bool",
+      "doc": "Renames the color version identified by oldName and versionType (0 - local, 1 - remote)",
+      "pyi_line": 2434,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteVersionByName",
+      "signature": "DeleteVersionByName(versionName: str, versionType: int) -> bool",
+      "doc": "Deletes a color version by name and versionType (0 - local, 1 - remote)",
+      "pyi_line": 2437,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "LoadVersionByName",
+      "signature": "LoadVersionByName(versionName: str, versionType: int) -> bool",
+      "doc": "Loads a named color version as the active version. versionType: 0 - local, 1 - remote",
+      "pyi_line": 2440,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddVersion",
+      "signature": "AddVersion(versionName: str, versionType: int) -> bool",
+      "doc": "Adds a new color version for a video clip based on versionType (0 - local, 1 - remote)",
+      "pyi_line": 2443,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetVersionNameList",
+      "signature": "GetVersionNameList(versionType: int) -> list[str]",
+      "doc": "Returns a list of all color versions for the given versionType (0 - local, 1 - remote)",
+      "pyi_line": 2446,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetCDL",
+      "signature": "SetCDL(CDL: CDL) -> bool",
+      "doc": "Sets CDL values on the node. Keys of map are: 'NodeIndex', 'Slope', 'Offset', 'Power', 'Saturation'",
+      "pyi_line": 2449,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AddTake",
+      "signature": "AddTake(mediaPoolItem: MediaPoolItem, startFrame: int | None = None, endFrame: int | None = None) -> bool",
+      "doc": "Adds mediaPoolItem as a new take. Initializes a take selector for the timeline item if needed. By default, the full clip extents is added. startFrame and endFrame are optional arguments used to specify the extents",
+      "pyi_line": 2452,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSelectedTakeIndex",
+      "signature": "GetSelectedTakeIndex() -> int",
+      "doc": "Returns the index of the currently selected take, or 0 if the clip is not a take selector",
+      "pyi_line": 2455,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetTakesCount",
+      "signature": "GetTakesCount() -> int",
+      "doc": "Returns the number of takes in take selector, or 0 if the clip is not a take selector",
+      "pyi_line": 2458,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetTakeByIndex",
+      "signature": "GetTakeByIndex(idx: int) -> TakeInfo | None",
+      "doc": "Returns a dict with take info for specified index",
+      "pyi_line": 2461,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "DeleteTakeByIndex",
+      "signature": "DeleteTakeByIndex(idx: int) -> bool",
+      "doc": "Deletes a take by index, 1 <= idx <= number of takes",
+      "pyi_line": 2464,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SelectTakeByIndex",
+      "signature": "SelectTakeByIndex(idx: int) -> bool",
+      "doc": "Selects a take by index, 1 <= idx <= number of takes",
+      "pyi_line": 2467,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "FinalizeTake",
+      "signature": "FinalizeTake() -> bool",
+      "doc": "Finalizes take selection",
+      "pyi_line": 2470,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "CopyGrades",
+      "signature": "CopyGrades(tgtTimelineItems: list[TimelineItem]) -> bool",
+      "doc": "Copies the current node stack layer grade to the same layer for each item in tgtTimelineItems.",
+      "pyi_line": 2473,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetClipEnabled",
+      "signature": "GetClipEnabled() -> bool",
+      "doc": "Gets clip enabled status",
+      "pyi_line": 2476,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetClipEnabled",
+      "signature": "SetClipEnabled(enabled: bool) -> bool",
+      "doc": "Sets clip enabled based on argument",
+      "pyi_line": 2479,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetCurrentVersion",
+      "signature": "GetCurrentVersion() -> VersionInfo",
+      "doc": "Returns the current version of the video clip. The returned value will have the keys versionName and versionType (0 - local, 1 - remote)",
+      "pyi_line": 2482,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "UpdateSidecar",
+      "signature": "UpdateSidecar() -> bool",
+      "doc": "Updates sidecar file for BRAW clips or RMD file for R3D clips",
+      "pyi_line": 2485,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the timeline item",
+      "pyi_line": 2488,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "LoadBurnInPreset",
+      "signature": "LoadBurnInPreset(presetName: str) -> bool",
+      "doc": "Loads user defined data burn in preset for clip when supplied presetName (string).",
+      "pyi_line": 2491,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "CreateMagicMask",
+      "signature": "CreateMagicMask(mode: str) -> bool",
+      "doc": "Creates a magic mask. mode can be 'F' (forward), 'B' (backward), or 'BI' (bidirectional)",
+      "pyi_line": 2494,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "RegenerateMagicMask",
+      "signature": "RegenerateMagicMask() -> bool",
+      "doc": "Regenerates the magic mask",
+      "pyi_line": 2497,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "Stabilize",
+      "signature": "Stabilize() -> bool",
+      "doc": "Performs stabilization on the clip",
+      "pyi_line": 2500,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SmartReframe",
+      "signature": "SmartReframe() -> bool",
+      "doc": "Performs Smart Reframe.",
+      "pyi_line": 2503,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetNodeGraph",
+      "signature": "GetNodeGraph(layerIdx: int | None = None) -> Graph",
+      "doc": "Returns the clip's node graph object at layerIdx (int, optional). Returns the first layer if layerIdx is skipped. 1 <= layerIdx <= project.GetSetting('nodeStackLayers')",
+      "pyi_line": 2506,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetColorGroup",
+      "signature": "GetColorGroup() -> ColorGroup | None",
+      "doc": "Returns the clip's color group if one exists",
+      "pyi_line": 2509,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "AssignToColorGroup",
+      "signature": "AssignToColorGroup(colorGroup: ColorGroup) -> bool",
+      "doc": "Assigns the clip to the given ColorGroup. ColorGroup must be an existing group in the current project",
+      "pyi_line": 2512,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "RemoveFromColorGroup",
+      "signature": "RemoveFromColorGroup() -> bool",
+      "doc": "Removes the clip from its ColorGroup",
+      "pyi_line": 2515,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ExportLUT",
+      "signature": "ExportLUT(exportType: ExportLutType, path: str) -> bool",
+      "doc": "Exports a LUT of the size given by 'exportType', saving it in the provided 'path'",
+      "pyi_line": 2518,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetLinkedItems",
+      "signature": "GetLinkedItems() -> list[TimelineItem]",
+      "doc": "Returns a list of linked timeline items",
+      "pyi_line": 2521,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetTrackTypeAndIndex",
+      "signature": "GetTrackTypeAndIndex() -> list[str | int]",
+      "doc": "Returns a list of two values that correspond to the TimelineItem's trackType (string) and trackIndex (int) respectively",
+      "pyi_line": 2524,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetSourceAudioChannelMapping",
+      "signature": "GetSourceAudioChannelMapping() -> str",
+      "doc": "Returns a string with TimelineItem's audio mapping information",
+      "pyi_line": 2527,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetSourceAudioChannelMapping",
+      "signature": "SetSourceAudioChannelMapping(audioMapping: str) -> bool",
+      "doc": "Sets source audio channel mapping from a JSON string.",
+      "pyi_line": 2530,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetIsColorOutputCacheEnabled",
+      "signature": "GetIsColorOutputCacheEnabled() -> bool",
+      "doc": "Returns if the cache corresponding to cache_type is enabled",
+      "pyi_line": 2533,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetIsFusionOutputCacheEnabled",
+      "signature": "GetIsFusionOutputCacheEnabled() -> str",
+      "doc": "Returns if the cache corresponding to cache_type is enabled (or auto)",
+      "pyi_line": 2536,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetColorOutputCache",
+      "signature": "SetColorOutputCache(enabled: bool) -> bool",
+      "doc": "Sets caching to enabled or disabled. Equivalent to clip context menu action 'Render Cache Color Output'",
+      "pyi_line": 2539,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetFusionOutputCache",
+      "signature": "SetFusionOutputCache(cacheValue: str) -> bool",
+      "doc": "Sets caching to auto, enabled or disabled. Equivalent to clip context menu action 'Render Cache Fusion Output'",
+      "pyi_line": 2542,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetVoiceIsolationState",
+      "signature": "GetVoiceIsolationState() -> VoiceIsolationState",
+      "doc": "Returns the Voice Isolation State as a dict {isEnabled, amount}, of the timelineItem",
+      "pyi_line": 2545,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetVoiceIsolationState",
+      "signature": "SetVoiceIsolationState(state: VoiceIsolationState) -> bool",
+      "doc": "Sets Voice Isolation state of the timelineItem to the given VoiceIsolationState of {isEnabled (bool), amount (int)}. amount is in range of [0, 100].",
+      "pyi_line": 2548,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "ResetAllNodeColors",
+      "signature": "ResetAllNodeColors() -> bool",
+      "doc": "Resets node color for all nodes in the active version of the clip.",
+      "pyi_line": 2551,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetOutputBlanking",
+      "signature": "SetOutputBlanking(outputBlanking: OutputBlanking) -> bool",
+      "doc": "Sets the output blanking for the clip. Accepts a dictionary with keys 'Top', 'Bottom', 'Left' and 'Right'. The values are in pixels.",
+      "pyi_line": 2554,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetOutputBlanking",
+      "signature": "GetOutputBlanking() -> OutputBlanking",
+      "doc": "Returns the output blanking for the clip as a dictionary with keys 'Top', 'Bottom', 'Left' and 'Right'. The values are in pixels. The dictionary will be empty if the timeline's output blanking is used.",
+      "pyi_line": 2557,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetUseTimelineForOutputBlanking",
+      "signature": "SetUseTimelineForOutputBlanking(useTimelineOutputBlanking: bool) -> bool",
+      "doc": "Sets the flag to use the timeline's output blanking for the clip.",
+      "pyi_line": 2560,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetUseTimelineForOutputBlanking",
+      "signature": "GetUseTimelineForOutputBlanking() -> bool",
+      "doc": "Gets the flag to use the timeline's output blanking for the clip.",
+      "pyi_line": 2563,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "PerformMulticamSmartSwitch",
+      "signature": "PerformMulticamSmartSwitch(smartSwitchSettings: SmartSwitchSettings) -> bool",
+      "doc": "Performs Multicam SmartSwitch on the multicam TimelineItem using the given smartSwitchSettings",
+      "pyi_line": 2566,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "FlattenMulticam",
+      "signature": "FlattenMulticam(gradeOption: FlattenMulticamGrade) -> bool",
+      "doc": "Flattens the multicam TimelineItem, using the grade source specified by gradeOption",
+      "pyi_line": 2569,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFades",
+      "signature": "GetFades() -> FadeInfo",
+      "doc": "Returns a dict {FadeIn, FadeOut} of the fade durations (in frames) for the item's video or audio fader",
+      "pyi_line": 2572,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetFades",
+      "signature": "SetFades(fades: FadeInfo) -> bool",
+      "doc": "Sets the fade durations (in frames) for the item's video or audio fader from a dict {FadeIn, FadeOut}",
+      "pyi_line": 2575,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "ColorGroup",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns the name of the ColorGroup",
+      "pyi_line": 2581,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ColorGroup",
+      "method": "SetName",
+      "signature": "SetName(groupName: str) -> bool",
+      "doc": "Renames ColorGroup to groupName",
+      "pyi_line": 2584,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ColorGroup",
+      "method": "GetClipsInTimeline",
+      "signature": "GetClipsInTimeline(timeline: Timeline | None = None) -> list[TimelineItem]",
+      "doc": "Returns a list of TimelineItems in the ColorGroup for the given Timeline",
+      "pyi_line": 2587,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ColorGroup",
+      "method": "GetPreClipNodeGraph",
+      "signature": "GetPreClipNodeGraph() -> Graph",
+      "doc": "Returns the ColorGroup Pre-clip graph",
+      "pyi_line": 2590,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "ColorGroup",
+      "method": "GetPostClipNodeGraph",
+      "signature": "GetPostClipNodeGraph() -> Graph",
+      "doc": "Returns the ColorGroup Post-clip graph",
+      "pyi_line": 2593,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "GetName",
+      "signature": "GetName() -> str",
+      "doc": "Returns the media folder name",
+      "pyi_line": 2599,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "GetSubFolderList",
+      "signature": "GetSubFolderList() -> list[Folder]",
+      "doc": "Returns a list of subfolders in the folder",
+      "pyi_line": 2602,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "GetClipList",
+      "signature": "GetClipList() -> list[MediaPoolItem]",
+      "doc": "Returns a list of clips (items) within the folder",
+      "pyi_line": 2605,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "GetIsFolderStale",
+      "signature": "GetIsFolderStale() -> bool",
+      "doc": "Returns true if folder is stale in collaboration mode",
+      "pyi_line": 2608,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "GetUniqueId",
+      "signature": "GetUniqueId() -> str",
+      "doc": "Returns a unique ID for the media pool folder",
+      "pyi_line": 2611,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "Export",
+      "signature": "Export(filePath: str) -> bool",
+      "doc": "Exports the folder as a DRB file to filePath",
+      "pyi_line": 2614,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "TranscribeAudio",
+      "signature": "TranscribeAudio(useSpeakerDetection: bool | None = None, transcribeAsNestedClip = False) -> bool",
+      "doc": "Transcribes audio of the MediaPoolItems within the folder and nested folders.",
+      "pyi_line": 2617,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "ClearTranscription",
+      "signature": "ClearTranscription() -> bool",
+      "doc": "Clears audio transcription of the MediaPoolItems within the folder and nested folders.",
+      "pyi_line": 2620,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "PerformAudioClassification",
+      "signature": "PerformAudioClassification() -> bool",
+      "doc": "Analyzes and classifies the audio of the MediaPoolItems within the folder and nested folders into categories and subcategories",
+      "pyi_line": 2623,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "ClearAudioClassification",
+      "signature": "ClearAudioClassification() -> bool",
+      "doc": "Clears audio classification of the MediaPoolItems within the folder and nested folders",
+      "pyi_line": 2626,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "RemoveMotionBlur",
+      "signature": "RemoveMotionBlur(deblurOption: DeblurOptions | None = None) -> list[list[MediaPoolItem]]",
+      "doc": "Apply Motion Deblur on MediaPoolItems in Folder, Returns a list of original to newly created MediaPoolItems",
+      "pyi_line": 2629,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Folder",
+      "method": "AnalyzeForIntellisearch",
+      "signature": "AnalyzeForIntellisearch(identifyFaces: bool, isBetterMode: bool) -> bool",
+      "doc": "Perform Intellisearch analysis to all the MediaPoolItems in the folder.",
+      "pyi_line": 2632,
+      "new_in_21_1": false,
+      "extras_gated": true
+    },
+    {
+      "class": "Folder",
+      "method": "AnalyzeForSlate",
+      "signature": "AnalyzeForSlate(markerColor: SlateMarkerColor) -> bool",
+      "doc": "Perform Slate analysis with current settings and use the stated markerColor to all the MediaPoolItems in the folder.",
+      "pyi_line": 2635,
+      "new_in_21_1": false,
+      "extras_gated": true
+    },
+    {
+      "class": "Gallery",
+      "method": "GetAlbumName",
+      "signature": "GetAlbumName(galleryStillAlbum: GalleryStillAlbum) -> str",
+      "doc": "Returns the name of a GalleryStillAlbum object",
+      "pyi_line": 2641,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "SetAlbumName",
+      "signature": "SetAlbumName(galleryStillAlbum: GalleryStillAlbum, albumName: str) -> bool",
+      "doc": "Sets the name of a GalleryStillAlbum object",
+      "pyi_line": 2644,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "GetCurrentStillAlbum",
+      "signature": "GetCurrentStillAlbum() -> GalleryStillAlbum",
+      "doc": "Returns current album as a GalleryStillAlbum object",
+      "pyi_line": 2647,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "SetCurrentStillAlbum",
+      "signature": "SetCurrentStillAlbum(galleryStillAlbum: GalleryStillAlbum) -> bool",
+      "doc": "Sets current album to the given GalleryStillAlbum object",
+      "pyi_line": 2650,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "CreateGalleryStillAlbum",
+      "signature": "CreateGalleryStillAlbum() -> GalleryStillAlbum",
+      "doc": "Creates a new gallery still album",
+      "pyi_line": 2653,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "CreateGalleryPowerGradeAlbum",
+      "signature": "CreateGalleryPowerGradeAlbum() -> GalleryStillAlbum",
+      "doc": "Creates a new gallery power grade album",
+      "pyi_line": 2656,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "GetGalleryStillAlbums",
+      "signature": "GetGalleryStillAlbums() -> list[GalleryStillAlbum]",
+      "doc": "Returns the gallery still albums as a list of GalleryStillAlbum objects",
+      "pyi_line": 2659,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Gallery",
+      "method": "GetGalleryPowerGradeAlbums",
+      "signature": "GetGalleryPowerGradeAlbums() -> list[GalleryStillAlbum]",
+      "doc": "Returns the gallery PowerGrade albums as a list of GalleryStillAlbum objects",
+      "pyi_line": 2662,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "GetStills",
+      "signature": "GetStills() -> list[GalleryStill]",
+      "doc": "Returns the list of GalleryStill objects in the album",
+      "pyi_line": 2671,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "GetLabel",
+      "signature": "GetLabel(galleryStill: GalleryStill) -> str",
+      "doc": "Returns the label of the galleryStill",
+      "pyi_line": 2674,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "SetLabel",
+      "signature": "SetLabel(galleryStill: GalleryStill, label: str) -> bool",
+      "doc": "Sets the new label to a GalleryStill object",
+      "pyi_line": 2677,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "ImportStills",
+      "signature": "ImportStills(filePaths: list[str]) -> bool",
+      "doc": "Imports GalleryStill from each filePath in the list",
+      "pyi_line": 2680,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "ExportStills",
+      "signature": "ExportStills(galleryStill: list[GalleryStill], folderPath: str, filePrefix: str, format: str) -> bool",
+      "doc": "Exports list of GalleryStill objects to a directory",
+      "pyi_line": 2683,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "GalleryStillAlbum",
+      "method": "DeleteStills",
+      "signature": "DeleteStills(galleryStill: list[GalleryStill]) -> bool",
+      "doc": "Deletes specified list of GalleryStill objects",
+      "pyi_line": 2686,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "GetNumNodes",
+      "signature": "GetNumNodes() -> int",
+      "doc": "Returns the number of nodes in the graph",
+      "pyi_line": 2692,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "SetLUT",
+      "signature": "SetLUT(nodeIndex: int, lutPath: str) -> bool",
+      "doc": "Sets LUT on the node mapping the node index provided, 1 <= nodeIndex <= GetNumNodes()",
+      "pyi_line": 2695,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "GetLUT",
+      "signature": "GetLUT(nodeIndex: int) -> str",
+      "doc": "Gets relative LUT path based on the node index provided, 1 <= nodeIndex <= GetNumNodes()",
+      "pyi_line": 2698,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "SetNodeCacheMode",
+      "signature": "SetNodeCacheMode(nodeIndex: int, cacheValue: CacheMode) -> bool",
+      "doc": "Sets the cache mode type on the node mapping the node index provided",
+      "pyi_line": 2701,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "GetNodeCacheMode",
+      "signature": "GetNodeCacheMode(nodeIndex: int) -> int",
+      "doc": "Returns the cache mode type on the node mapping the node index provided",
+      "pyi_line": 2704,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "GetNodeLabel",
+      "signature": "GetNodeLabel(nodeIndex: int) -> str",
+      "doc": "Returns the label of the node at nodeIndex",
+      "pyi_line": 2707,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "GetToolsInNode",
+      "signature": "GetToolsInNode(nodeIndex: int) -> list[str]",
+      "doc": "Returns toolsList of the tools used in the node indicated by given nodeIndex",
+      "pyi_line": 2710,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "SetNodeEnabled",
+      "signature": "SetNodeEnabled(nodeIndex: int, isEnabled: bool) -> bool",
+      "doc": "Sets the node at the given nodeIndex to isEnabled, 1 <= nodeIndex <= GetNumNodes()",
+      "pyi_line": 2713,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "ApplyArriCdlLut",
+      "signature": "ApplyArriCdlLut() -> bool",
+      "doc": "Applies ARRI CDL and LUT.",
+      "pyi_line": 2716,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "ApplyGradeFromDRX",
+      "signature": "ApplyGradeFromDRX(path: str, gradeMode: int) -> bool",
+      "doc": "Loads a still from given file path and applies grade to graph with gradeMode (0=No keyframes, 1=Source Timecode aligned, 2=Start Frames aligned)",
+      "pyi_line": 2719,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "Graph",
+      "method": "ResetAllGrades",
+      "signature": "ResetAllGrades() -> bool",
+      "doc": "Resets all grades in the graph",
+      "pyi_line": 2722,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetMountedVolumeList",
+      "signature": "GetMountedVolumeList() -> list[str]",
+      "doc": "Returns list of folder paths corresponding to mounted volumes displayed in Resolve's Media Storage",
+      "pyi_line": 2728,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetSubFolderList",
+      "signature": "GetSubFolderList(folderPath: str) -> list[str]",
+      "doc": "Returns list of folder paths in the given absolute folder path",
+      "pyi_line": 2731,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetFileList",
+      "signature": "GetFileList(folderPath: str) -> list[str]",
+      "doc": "Returns list of media and file listings in the given absolute folder path",
+      "pyi_line": 2734,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "RevealInStorage",
+      "signature": "RevealInStorage(path: str) -> bool",
+      "doc": "Expands and displays given file/folder path in Resolve's Media Storage",
+      "pyi_line": 2737,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "AddItemListToMediaPool",
+      "signature": "AddItemListToMediaPool(itemInfos: list[MediaStorageItemInfo]) -> list[MediaPoolItem]",
+      "doc": "Adds specified file/folder paths from Media Storage into current Media Pool folder. Returns a list of the MediaPoolItems created",
+      "pyi_line": 2740,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "AddClipMattesToMediaPool",
+      "signature": "AddClipMattesToMediaPool(mediaPoolItem: MediaPoolItem, paths: list[str], stereoEye: str | None = None) -> bool",
+      "doc": "Adds specified media files as mattes for the specified MediaPoolItem. stereoEye is 'left' or 'right' for stereo clips",
+      "pyi_line": 2743,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "AddTimelineMattesToMediaPool",
+      "signature": "AddTimelineMattesToMediaPool(paths: list[str]) -> list[MediaPoolItem]",
+      "doc": "Adds specified media files as timeline mattes in current media pool folder. Returns a list of created MediaPoolItems",
+      "pyi_line": 2746,
+      "new_in_21_1": false,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "StartCloneMedia",
+      "signature": "StartCloneMedia(sourceDir: str, targetDirs: str | list[str]) -> bool",
+      "doc": "Starts cloning media from sourceDir to targetDirs. Use SetCloneToolSettings to configure PreserveFolderName/ChecksumType beforehand.",
+      "pyi_line": 2749,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "SetCloneToolSettings",
+      "signature": "SetCloneToolSettings(cloneToolSettings: CloneToolSettings | None = None) -> bool",
+      "doc": "Sets the PreserveFolderName/ChecksumType options used by subsequent StartCloneMedia calls (and by the Clone Tool UI).",
+      "pyi_line": 2752,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "StopCloneMedia",
+      "signature": "StopCloneMedia() -> bool",
+      "doc": "Stops the currently in-progress clone job started via StartCloneMedia. Returns False if no clone job is in progress.",
+      "pyi_line": 2755,
+      "new_in_21_1": true,
+      "extras_gated": false
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetCloneStatus",
+      "signature": "GetCloneStatus() -> CloneStatus",
+      "doc": "Returns a dict with the status of the current (or most recently started) clone job",
+      "pyi_line": 2758,
+      "new_in_21_1": true,
+      "extras_gated": false
+    }
+  ],
+  "deprecated": [
+    {
+      "class": "Project",
+      "method": "GetPresets",
+      "note": "Returns a dict of presets and their information."
+    },
+    {
+      "class": "Project",
+      "method": "GetRenderPresets",
+      "note": "Returns a dict of render presets and their information."
+    },
+    {
+      "class": "Project",
+      "method": "GetPresetList",
+      "note": "Returns a list of presets and their information."
+    },
+    {
+      "class": "Project",
+      "method": "SetPreset",
+      "note": "Sets preset by given presetName (string) into project."
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetMountedVolumes",
+      "note": "Returns a dict of folder paths corresponding to mounted volumes displayed in Resolve's Media Storage."
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetSubFolders",
+      "note": "Returns a dict of folder paths in the given absolute folder path."
+    },
+    {
+      "class": "MediaStorage",
+      "method": "GetFiles",
+      "note": "Returns a dict of media and file listings in the given absolute folder path. Note that media listings may be logically consolidated entries."
+    },
+    {
+      "class": "MediaStorage",
+      "method": "AddItemsToMediaPool",
+      "note": "Adds specified file/folder paths from Media Storage into current Media Pool folder. Input is one or more file/folder paths. Returns a dict of the MediaPoolItems created."
+    },
+    {
+      "class": "MediaStorage",
+      "method": "AddItemsToMediaPool",
+      "note": "Adds specified file/folder paths from Media Storage into current Media Pool folder. Input is an array of file/folder paths. Returns a dict of the MediaPoolItems created."
+    },
+    {
+      "class": "Folder",
+      "method": "GetClips",
+      "note": "Returns a dict of clips (items) within the folder."
+    },
+    {
+      "class": "Folder",
+      "method": "GetSubFolders",
+      "note": "Returns a dict of subfolders in the folder."
+    },
+    {
+      "class": "MediaPoolItem",
+      "method": "GetFlags",
+      "note": "Returns a dict of flag colors assigned to the item."
+    },
+    {
+      "class": "Timeline",
+      "method": "GetItemsInTrack",
+      "note": "Returns a dict of Timeline items on the video or audio track (based on trackType) at specified"
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFusionCompNames",
+      "note": "Returns a dict of Fusion composition names associated with the timeline item."
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetFlags",
+      "note": "Returns a dict of flag colors assigned to the item."
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetVersionNames",
+      "note": "Returns a dict of version names by provided versionType: 0 - local, 1 - remote."
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetNumNodes",
+      "note": "Returns the number of nodes in the current graph for the timeline item"
+    },
+    {
+      "class": "TimelineItem",
+      "method": "SetLUT",
+      "note": "Sets LUT on the node mapping the node index provided, 1 <= nodeIndex <= total number of nodes."
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetLUT",
+      "note": "Gets relative LUT path based on the node index provided, 1 <= nodeIndex <= total number of nodes."
+    },
+    {
+      "class": "TimelineItem",
+      "method": "GetNodeLabel",
+      "note": "Returns the label of the node at nodeIndex."
+    }
+  ],
+  "deprecated_conventions": [
+    {
+      "class": "MediaStorage",
+      "form": "AddItemListToMediaPool(item1, item2, ...)"
+    },
+    {
+      "class": "MediaStorage",
+      "form": "AddItemListToMediaPool([items...])"
+    },
+    {
+      "class": "MediaPool",
+      "form": "AppendToTimeline(clip1, clip2, ...)"
+    },
+    {
+      "class": "MediaPool",
+      "form": "AppendToTimeline([clips])"
+    },
+    {
+      "class": "MediaPool",
+      "form": "CreateTimelineFromClips(name, clip1, clip2,...)"
+    },
+    {
+      "class": "MediaPool",
+      "form": "CreateTimelineFromClips(name, [clips])"
+    },
+    {
+      "class": "MediaPool",
+      "form": "ImportMedia([items...])"
+    },
+    {
+      "class": "MediaPoolItem",
+      "form": "SetMetadata(metadataType, metadataValue)"
+    },
+    {
+      "class": "MediaPoolItem",
+      "form": "SetThirdPartyMetadata(metadataType, metadataValue)"
+    },
+    {
+      "class": "MediaPoolItem",
+      "form": "GetMetadata(metadataType)"
+    },
+    {
+      "class": "MediaPoolItem",
+      "form": "GetClipProperty(propertyName)"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Project.GetSetting(settingName)"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Project.GetSetting()"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Timeline.GetSetting(settingName)"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Timeline.GetSetting()"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Project.SetSetting(settingName, settingValue)"
+    },
+    {
+      "class": "Project and Timeline",
+      "form": "Timeline.SetSetting(settingName, settingValue)"
+    },
+    {
+      "class": "TimelineItem",
+      "form": "GetProperty(propertyKey)"
+    },
+    {
+      "class": "TimelineItem",
+      "form": "GetProperty()"
+    },
+    {
+      "class": "TimelineItem",
+      "form": "SetProperty(propertyKey, propertyValue)"
+    },
+    {
+      "class": "TimelineItem",
+      "form": "SetProperty({properties})"
+    }
+  ],
+  "unsupported": [
+    {
+      "class": "Project",
+      "form": "StartRendering(index1, index2, ...)"
+    },
+    {
+      "class": "Project",
+      "form": "StartRendering([idxs...])"
+    },
+    {
+      "class": "Project",
+      "form": "DeleteRenderJobByIndex(idx)"
+    }
+  ]
+}

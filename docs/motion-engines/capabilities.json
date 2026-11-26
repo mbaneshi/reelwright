@@ -1,0 +1,2712 @@
+{
+  "generated_from": "packages/motion/catalog",
+  "query": "bun packages/motion/catalog/query.ts --help",
+  "total": 53,
+  "coverage": {
+    "hyperframes": {
+      "version": "0.8.137",
+      "updated": "2026-10-06",
+      "proven": 33,
+      "partial": 15,
+      "not-possible": 0,
+      "untested": 5
+    },
+    "remotion": {
+      "version": "4.0.533",
+      "updated": "2026-10-06",
+      "proven": 20,
+      "partial": 18,
+      "not-possible": 0,
+      "untested": 15
+    }
+  },
+  "engine_notes": {
+    "hyperframes": [
+      "Apache-2.0.",
+      "Everything the catalog uses renders locally. `cloud` and `publish` need a HeyGen login and may spend credits: never call them from a pipeline.",
+      "`tts` (Kokoro-82M), `transcribe` (whisper / parakeet) and `remove-background` run on-device; the first use downloads a model.",
+      "CLI telemetry is anonymous and on by default (`hyperframes telemetry status`)."
+    ],
+    "remotion": [
+      "Remotion licence: free for individuals and companies of up to 3 people; larger companies need a company licence (see ops.license).",
+      "Everything the catalog uses renders locally through `packages/motion/remotion/media.ts`."
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "type.persian-shaping",
+      "family": "typography",
+      "name": "Persian shaping + ZWNJ",
+      "use": "every FA piece",
+      "probe": "Vazirmatn title with joined glyphs and ZWNJ renders identically on two runs",
+      "tier": "short",
+      "workflows": [
+        "brand-type",
+        "localise"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "type.persian-shaping",
+          "status": "proven",
+          "how": "Vazirmatn woff2 vendored (packages/carousel/fonts) via brand.css @font-face, font-display:block; Chrome HarfBuzz shaping; ZWNJ words (می‌افته، می‌دی) join correctly",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+            "renders/motion-engines/hyperframes/captions/strip.png",
+            "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+          ],
+          "render_s": 7.7,
+          "limits": "Unknown font names silently fall back; fonts must be copied into each project.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Unknown font names silently fall back; fonts must be copied into each project."
+        },
+        "remotion": {
+          "id": "type.persian-shaping",
+          "status": "proven",
+          "how": "Vazirmatn woff2 (packages/carousel/fonts) loaded via FontFace in delayRender; Chrome HarfBuzz shapes; ZWNJ in «می‌شه»",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/hook.mp4",
+            "renders/motion-engines/remotion/hook-strip.png",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "render_s": 2.5,
+          "limits": "Not separately compared with a reference shaping; visual check plus identical framemd5 on two runs (Hook)",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Hook",
+            "command": "bun packages/motion/remotion/catalog.ts render Hook <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Not separately compared with a reference shaping; visual check plus identical framemd5 on two runs (Hook)"
+        }
+      }
+    },
+    {
+      "id": "type.bidi-mixed",
+      "family": "typography",
+      "name": "Mixed RTL/LTR runs",
+      "use": "English tech terms inside Persian lines",
+      "probe": "a FA sentence with an inline LTR `code` term keeps correct order and punctuation",
+      "tier": "short",
+      "workflows": [
+        "brand-type",
+        "localise",
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "type.bidi-mixed",
+          "status": "proven",
+          "how": "dir=rtl containers with direction:rtl (not unicode-bidi:plaintext, which flips Latin-leading Persian lines); captions group consecutive Latin words in one LTR span and isolate trailing punctuation",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/captions/strip.png",
+            "renders/motion-engines/hyperframes/chart/strip.png",
+            "renders/motion-engines/hyperframes/slide/strip.png"
+          ],
+          "render_s": 10.1,
+          "limits": "Per-word inline-blocks reorder Latin runs unless grouped (fixed in shared/captions.js); plaintext bidi broke «PR ادغام‌شده».",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Per-word inline-blocks reorder Latin runs unless grouped (fixed in shared/captions.js); plaintext bidi broke «PR ادغام‌شده»."
+        },
+        "remotion": {
+          "id": "type.bidi-mixed",
+          "status": "proven",
+          "how": "dir=rtl containers; the Latin run «Claude Code» stays in place inside the Persian pill and the captions; the slide counter is forced dir=ltr",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/formats-slides.png",
+            "renders/motion-engines/remotion/puppet-shots.png"
+          ],
+          "limits": "The 1 / 4 counter flipped on the first try (bidi): every numeric/LTR fragment needs an explicit dir",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Hook",
+            "command": "bun packages/motion/remotion/catalog.ts render Hook <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "The 1 / 4 counter flipped on the first try (bidi): every numeric/LTR fragment needs an explicit dir"
+        }
+      }
+    },
+    {
+      "id": "type.arabic",
+      "family": "typography",
+      "name": "Arabic localisation",
+      "use": "AR versions of the same spec",
+      "probe": "same template renders an AR row without layout changes",
+      "tier": "short",
+      "workflows": [
+        "localise"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "type.arabic",
+          "status": "proven",
+          "how": "hook template `lang` enum (fa/ar/en) sets dir; Vazirmatn covers Arabic (ة، ك، إلى) — same template, no layout change",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/localise/strip.png",
+            "renders/motion-engines/hyperframes/localise/ep02-hook-ar.mp4"
+          ],
+          "render_s": 7.7,
+          "limits": "Arabic copy was written by the agent, not reviewed by a native speaker.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Arabic copy was written by the agent, not reviewed by a native speaker."
+        },
+        "remotion": {
+          "id": "type.arabic",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No AR row rendered. The mechanism is the same as FA (Chrome shaping, dir=rtl), but not probed",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No AR row rendered. The mechanism is the same as FA (Chrome shaping, dir=rtl), but not probed"
+        }
+      }
+    },
+    {
+      "id": "type.candy-gradient",
+      "family": "typography",
+      "name": "Candy gradient + glow wash",
+      "use": "brand headline look (site global.css)",
+      "probe": "animated candy-gradient headline over glow wash matches the site look",
+      "tier": "short",
+      "workflows": [
+        "brand-type",
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "type.candy-gradient",
+          "status": "proven",
+          "how": "brand.css .candy = site candy gradient with background-clip:text, background-position tweened; .wash = four blurred radial gradients",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+            "renders/motion-engines/hyperframes/multiformat/landscape/ep02-hook.mp4"
+          ],
+          "render_s": 7.7,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "type.candy-gradient",
+          "status": "proven",
+          "how": "background-clip:text with the site's CANDY_CSS (frame.ts) over the radial glow wash (brand.ts mirrors tokens.css)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/hook-strip.png",
+            "renders/motion-engines/remotion/formats-slides.png"
+          ],
+          "render_s": 2.5,
+          "limits": "Wash and chip values are a hand copy of apps/web tokens.css until a generator exists",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Hook",
+            "command": "bun packages/motion/remotion/catalog.ts render Hook <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Wash and chip values are a hand copy of apps/web tokens.css until a generator exists"
+        }
+      }
+    },
+    {
+      "id": "type.font-axes",
+      "family": "typography",
+      "name": "Variable-font axis animation",
+      "use": "Fraunces weight/softness motion",
+      "probe": "Fraunces wght/SOFT axis animates over time",
+      "tier": "short",
+      "workflows": [
+        "brand-type"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "type.font-axes",
+          "status": "untested",
+          "how": "CSS font-variation-settings is tweenable by GSAP; not probed",
+          "evidence": [],
+          "limits": "Fraunces woff2 axes (wght/SOFT) not verified.",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Fraunces woff2 axes (wght/SOFT) not verified."
+        },
+        "remotion": {
+          "id": "type.font-axes",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "Fraunces is loaded as a variable font but no wght/SOFT axis animation was rendered (would be font-variation-settings driven by frame)",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Fraunces is loaded as a variable font but no wght/SOFT axis animation was rendered (would be font-variation-settings driven by frame)"
+        }
+      }
+    },
+    {
+      "id": "title.kinetic-hook",
+      "family": "titles",
+      "name": "Kinetic hook",
+      "use": "Shorts first 3 s",
+      "probe": "per-word or per-glyph entrance on the EP02 hook text",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot",
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "title.kinetic-hook",
+          "status": "partial",
+          "how": "hook template: pill drops in, candy title pops with back.out overshoot and a gradient pan; long titles auto-fit (shrink to 62%, then wrap) after document.fonts.ready",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+            "renders/motion-engines/hyperframes/batch/strip.png"
+          ],
+          "render_s": 7.7,
+          "limits": "Whole-title entrance, not per-word/per-glyph (the probe's bar); per-word would reuse the captions span approach.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Whole-title entrance, not per-word/per-glyph (the probe's bar); per-word would reuse the captions span approach."
+        },
+        "remotion": {
+          "id": "title.kinetic-hook",
+          "status": "partial",
+          "how": "Hook.tsx: pill fades and rises, title spring-pops (overshoot) in candy; 3 EP rows via props",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/hook.mp4",
+            "renders/motion-engines/remotion/hook-strip.png"
+          ],
+          "render_s": 2.5,
+          "limits": "Whole-title entrance, not per-word or per-glyph as the probe asks; per-word is a template change, not done",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Hook",
+            "command": "bun packages/motion/remotion/catalog.ts render Hook <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Whole-title entrance, not per-word or per-glyph as the probe asks; per-word is a template change, not done"
+        }
+      }
+    },
+    {
+      "id": "title.end-card",
+      "family": "titles",
+      "name": "End card / CTA",
+      "use": "Shorts and long-form outro",
+      "probe": "end card with handle, CTA and logo from data",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot",
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "title.end-card",
+          "status": "partial",
+          "how": "episode end card: «قسمت بعد · ۳» pill + candy title + handle from row text",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+            "renders/motion-engines/hyperframes/episode/strip.png"
+          ],
+          "render_s": 31.9,
+          "limits": "No logo asset; CTA is text only.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "episode",
+            "command": "bun packages/motion/hyperframes/render.ts episode packages/motion/hyperframes/rows/episode.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "No logo asset; CTA is text only."
+        },
+        "remotion": {
+          "id": "title.end-card",
+          "status": "partial",
+          "how": "EndCard in Extras.tsx: 'next episode' pill + candy title from props, inside Episode",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/episode.mp4",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "limits": "Has no handle, CTA or logo from data; only the next-episode title",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Episode",
+            "command": "bun packages/motion/remotion/catalog.ts render Episode <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Has no handle, CTA or logo from data; only the next-episode title"
+        }
+      }
+    },
+    {
+      "id": "title.lower-third",
+      "family": "titles",
+      "name": "Lower third",
+      "use": "speaker/source labels",
+      "probe": "lower third from data, exported with alpha",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot",
+        "overlay"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "title.lower-third",
+          "status": "proven",
+          "how": "overlay template (transparent page) → --format webm (VP9 alpha) and mov (ProRes 4444); runner re-tags both bt709 losslessly; composited over EP02 base.mp4 to prove alpha",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/overlay/lower-third.webm",
+            "renders/motion-engines/hyperframes/overlay/lower-third.mov",
+            "renders/motion-engines/hyperframes/overlay/strip.png"
+          ],
+          "render_s": 8.4,
+          "limits": "MOV is 27 MB for 5 s vs 186 KB WebM.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "overlay",
+            "command": "bun packages/motion/hyperframes/render.ts overlay packages/motion/hyperframes/rows/overlay.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "MOV is 27 MB for 5 s vs 186 KB WebM."
+        },
+        "remotion": {
+          "id": "title.lower-third",
+          "status": "proven",
+          "how": "LowerThird composition, name/role from props, exported ProRes 4444 + VP9 alpha; composited over blue to verify",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/lowerthird.mov",
+            "renders/motion-engines/remotion/lowerthird.webm",
+            "renders/motion-engines/remotion/alpha-check.png"
+          ],
+          "render_s": 3.1,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "LowerThird",
+            "command": "bun packages/motion/remotion/catalog.ts render LowerThird <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": ""
+        }
+      }
+    },
+    {
+      "id": "cap.word-karaoke",
+      "family": "captions",
+      "name": "Word-level karaoke captions",
+      "use": "every Short / Reel",
+      "probe": "whisper word timings drive per-word highlight on the EP02 voice",
+      "tier": "short",
+      "workflows": [
+        "captions",
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "cap.word-karaoke",
+          "status": "proven",
+          "how": "whisper-cli -ml 1 -sow word timings, script words aligned by character fraction → words[] row → shared/captions.js: per-word tl.set className on/done + scale pop, voice.wav as a clip",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/captions/ep02-captions.mp4",
+            "renders/motion-engines/hyperframes/captions/strip.png"
+          ],
+          "render_s": 10.1,
+          "limits": "A zero-height clip container is culled (renders nothing, no error) — #cap needs an explicit height.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "captions",
+            "command": "bun packages/motion/hyperframes/render.ts captions packages/motion/hyperframes/rows/captions.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "A zero-height clip container is culled (renders nothing, no error) — #cap needs an explicit height."
+        },
+        "remotion": {
+          "id": "cap.word-karaoke",
+          "status": "proven",
+          "how": "whisper-cli word timings re-spelled onto the script (27/27) → Caption[] JSON → @remotion/captions createTikTokStyleCaptions; active word gold, spoken paper, upcoming dimmed; voice plays under it",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/captions.mp4",
+            "renders/motion-engines/remotion/cap-loop.png"
+          ],
+          "render_s": 6.9,
+          "limits": "Timing accuracy is whisper's (synced by eye, not measured against ground truth)",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Captions",
+            "command": "bun packages/motion/remotion/catalog.ts render Captions <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Timing accuracy is whisper's (synced by eye, not measured against ground truth)"
+        }
+      }
+    },
+    {
+      "id": "cap.paging",
+      "family": "captions",
+      "name": "RTL line breaking + paging",
+      "use": "long captions",
+      "probe": "captions page by phrase without orphaned words in RTL",
+      "tier": "short",
+      "workflows": [
+        "captions"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "cap.paging",
+          "status": "proven",
+          "how": "shared/captions.js paginate: ≤5 words, break after . ؟ ! ؛ ، :, fold one-word pages into the previous page (unit-tested)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/captions/strip.png",
+            "renders/motion-engines/hyperframes/longform/strip.png"
+          ],
+          "render_s": 10.1,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "captions",
+            "command": "bun packages/motion/hyperframes/render.ts captions packages/motion/hyperframes/rows/captions.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "cap.paging",
+          "status": "partial",
+          "how": "createTikTokStyleCaptions pages by combineTokensWithinMilliseconds (combineMs prop)",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/captions.mp4"
+          ],
+          "render_s": 6.9,
+          "limits": "Pages by time, not by phrase; orphan words possible; no RTL-aware line-break rule",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Captions",
+            "command": "bun packages/motion/remotion/catalog.ts render Captions <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Pages by time, not by phrase; orphan words possible; no RTL-aware line-break rule"
+        }
+      }
+    },
+    {
+      "id": "cap.emphasis",
+      "family": "captions",
+      "name": "Keyword emphasis",
+      "use": "stress key terms",
+      "probe": "data-marked keywords get colour/scale emphasis",
+      "tier": "short",
+      "workflows": [
+        "captions"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "cap.emphasis",
+          "status": "partial",
+          "how": "current word turns gold and pops (scale 1.12→1); data-marked keywords not implemented",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/captions/strip.png"
+          ],
+          "render_s": 10.1,
+          "limits": "Keyword emphasis from data would need a words[].em flag; trivial to add.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "captions",
+            "command": "bun packages/motion/hyperframes/render.ts captions packages/motion/hyperframes/rows/captions.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Keyword emphasis from data would need a words[].em flag; trivial to add."
+        },
+        "remotion": {
+          "id": "cap.emphasis",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No data-marked keyword emphasis rendered",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No data-marked keyword emphasis rendered"
+        }
+      }
+    },
+    {
+      "id": "viz.path-draw",
+      "family": "diagrams",
+      "name": "SVG path draw-on",
+      "use": "Claude Code series loops",
+      "probe": "SVG stroke draws on in sync with voice",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "viz.path-draw",
+          "status": "proven",
+          "how": "diagram template: SVG circle arc stroke-dashoffset draw-on, gold pulse on a rotating arm lights each node as it passes",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/diagram/ep02-loop.mp4",
+            "renders/motion-engines/hyperframes/diagram/strip.png"
+          ],
+          "render_s": 10,
+          "limits": "Draw-on is timed to the template, not to voice timings in this demo.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "diagram",
+            "command": "bun packages/motion/hyperframes/render.ts diagram packages/motion/hyperframes/rows/diagram.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Draw-on is timed to the template, not to voice timings in this demo."
+        },
+        "remotion": {
+          "id": "viz.path-draw",
+          "status": "partial",
+          "how": "Loop.tsx: @remotion/paths evolvePath draws the edges; a gold pulse follows getPointAtLength",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/loop.mp4",
+            "renders/motion-engines/remotion/cap-loop.png"
+          ],
+          "render_s": 5.1,
+          "limits": "Draw-on is frame-timed, not synced to the voice track",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Loop",
+            "command": "bun packages/motion/remotion/catalog.ts render Loop <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Draw-on is frame-timed, not synced to the voice track"
+        }
+      }
+    },
+    {
+      "id": "viz.flow-diagram",
+      "family": "diagrams",
+      "name": "Flow diagram from JSON",
+      "use": "systems explainers",
+      "probe": "nodes+edges from JSON animate in order; FA labels",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "viz.flow-diagram",
+          "status": "partial",
+          "how": "diagram template: the agentic loop (3 nodes + center + exit + repeat label) from a row; FA caption",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/diagram/hold.png",
+            "renders/motion-engines/hyperframes/diagram/ep02-loop.mp4"
+          ],
+          "render_s": 10,
+          "limits": "Fixed ring topology (exactly 3 nodes); arbitrary nodes+edges from JSON would need a layout pass (or D2-generated SVG).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "diagram",
+            "command": "bun packages/motion/hyperframes/render.ts diagram packages/motion/hyperframes/rows/diagram.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Fixed ring topology (exactly 3 nodes); arbitrary nodes+edges from JSON would need a layout pass (or D2-generated SVG)."
+        },
+        "remotion": {
+          "id": "viz.flow-diagram",
+          "status": "partial",
+          "how": "Loop.tsx: node labels from props (Zod), edges + pulse animate in order",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/loop.mp4"
+          ],
+          "render_s": 5.1,
+          "limits": "Node positions are hand-coded for this one graph shape; arbitrary nodes+edges from JSON needs a layout step (dagre/elk); labels are English",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Loop",
+            "command": "bun packages/motion/remotion/catalog.ts render Loop <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Node positions are hand-coded for this one graph shape; arbitrary nodes+edges from JSON needs a layout step (dagre/elk); labels are English"
+        }
+      }
+    },
+    {
+      "id": "viz.external-svg",
+      "family": "diagrams",
+      "name": "Animate an imported SVG (D2/Figma)",
+      "use": "diagrams-as-code (D2)",
+      "probe": "an SVG produced by another tool is animated element by element",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "viz.external-svg",
+          "status": "untested",
+          "how": "not probed; an SVG asset could be inlined with DOMParser + importNode (no innerHTML) and animated per element",
+          "evidence": [],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "not probed"
+        },
+        "remotion": {
+          "id": "viz.external-svg",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No imported D2/Figma SVG was animated",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No imported D2/Figma SVG was animated"
+        }
+      }
+    },
+    {
+      "id": "viz.chart",
+      "family": "diagrams",
+      "name": "Animated chart",
+      "use": "GEO series, case-study metrics",
+      "probe": "bar/line chart grows from data rows with Persian digits",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "viz.chart",
+          "status": "proven",
+          "how": "chart template: rows[] → candy bars grow (scaleX), RTL labels, Persian digits; real repo facts (327 issues, 124 merged PRs, 43 specs, 17 decisions, 7 plans)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/chart/mytodo-24-days.mp4",
+            "renders/motion-engines/hyperframes/chart/strip.png"
+          ],
+          "render_s": 4.1,
+          "limits": "Horizontal bars only.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "chart",
+            "command": "bun packages/motion/hyperframes/render.ts chart packages/motion/hyperframes/rows/chart.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Horizontal bars only."
+        },
+        "remotion": {
+          "id": "viz.chart",
+          "status": "partial",
+          "how": "Chart.tsx: spring-grown bars in chip gradients from props/chart.json (live repo numbers)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/chart.mp4"
+          ],
+          "render_s": 3.2,
+          "limits": "Digits are Latin, not Persian (toLocaleString('fa-IR') not applied); hand-rolled bars, no axes/scales",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Chart",
+            "command": "bun packages/motion/remotion/catalog.ts render Chart <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Digits are Latin, not Persian (toLocaleString('fa-IR') not applied); hand-rolled bars, no axes/scales"
+        }
+      }
+    },
+    {
+      "id": "viz.counter",
+      "family": "diagrams",
+      "name": "Number counter",
+      "use": "metrics callouts",
+      "probe": "counter animates to a value with Persian digits and units",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "viz.counter",
+          "status": "proven",
+          "how": "GSAP tween on a plain object with onUpdate → toLocaleString('fa-IR'), so seeking lands on the exact number",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/chart/strip.png"
+          ],
+          "render_s": 4.1,
+          "limits": "No units suffix in the demo.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "chart",
+            "command": "bun packages/motion/hyperframes/render.ts chart packages/motion/hyperframes/rows/chart.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "No units suffix in the demo."
+        },
+        "remotion": {
+          "id": "viz.counter",
+          "status": "partial",
+          "how": "Chart.tsx counters animate to each value in mono gold",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/chart.mp4"
+          ],
+          "render_s": 3.2,
+          "limits": "Latin digits, no units; not a standalone component",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Chart",
+            "command": "bun packages/motion/remotion/catalog.ts render Chart <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Latin digits, no units; not a standalone component"
+        }
+      }
+    },
+    {
+      "id": "code.terminal-typing",
+      "family": "code",
+      "name": "Terminal typing",
+      "use": "Claude Code series",
+      "probe": "terminal types commands and streams output at a scripted pace",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "code.terminal-typing",
+          "status": "proven",
+          "how": "terminal template: per-character tl.set of the typed command, blinking cursor, phase-tagged lines from rows, GATHER/ACTION/VERIFY pills light per phase",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/terminal/ep02-terminal.mp4",
+            "renders/motion-engines/hyperframes/terminal/strip.png"
+          ],
+          "render_s": 9.9,
+          "limits": "⏺ glyph falls back to ● (not in JetBrains Mono).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "terminal",
+            "command": "bun packages/motion/hyperframes/render.ts terminal packages/motion/hyperframes/rows/terminal.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "⏺ glyph falls back to ● (not in JetBrains Mono)."
+        },
+        "remotion": {
+          "id": "code.terminal-typing",
+          "status": "proven",
+          "how": "Terminal.tsx: per-character typing (1.5 frames/char), blinking cursor, phase-tagged output lines at scripted frames",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/terminal.mp4",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "render_s": 4.6,
+          "limits": "A reconstructed demo; must be labelled as such",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Terminal",
+            "command": "bun packages/motion/remotion/catalog.ts render Terminal <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "A reconstructed demo; must be labelled as such"
+        }
+      }
+    },
+    {
+      "id": "code.syntax-highlight",
+      "family": "code",
+      "name": "Syntax highlight + diff",
+      "use": "code explainers",
+      "probe": "highlighted code with line focus and an animated diff",
+      "tier": "short",
+      "workflows": [
+        "technical-viz"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "code.syntax-highlight",
+          "status": "proven",
+          "how": "codediff template adapted from catalog block code-diff: LCS line diff, deletions collapse (coral) then additions expand (teal); a small reviewed tokenizer colours keywords/strings/numbers in brand tokens",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/codediff/ep02-diff.mp4",
+            "renders/motion-engines/hyperframes/codediff/strip.png"
+          ],
+          "render_s": 14.6,
+          "limits": "Regex tokenizer, not Shiki (the block bakes Shiki tokens at author time); no line focus/scroll.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "codediff",
+            "command": "bun packages/motion/hyperframes/render.ts codediff packages/motion/hyperframes/rows/codediff.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Regex tokenizer, not Shiki (the block bakes Shiki tokens at author time); no line focus/scroll."
+        },
+        "remotion": {
+          "id": "code.syntax-highlight",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No highlighted code or animated diff rendered",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No highlighted code or animated diff rendered"
+        }
+      }
+    },
+    {
+      "id": "code.screen-zoom",
+      "family": "code",
+      "name": "Zoom/pan on a screen recording",
+      "use": "owner records whole screen, Claude reframes",
+      "probe": "16:9 screen recording reframed to 9:16 with keyframed zoom on a region from data",
+      "tier": "short",
+      "workflows": [
+        "repurpose-recording",
+        "short-assembly",
+        "multi-format"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "code.screen-zoom",
+          "status": "partial",
+          "how": "mechanism shown separately: <video> embed (episode) + GSAP transforms; not combined into a keyframed 16:9→9:16 reframe",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+          ],
+          "limits": "Not probed end to end; no 16:9 screen recording in the EP02 assets.",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Not probed end to end; no 16:9 screen recording in the EP02 assets."
+        },
+        "remotion": {
+          "id": "code.screen-zoom",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No keyframed zoom/reframe of a screen recording rendered (OffthreadVideo + transform would be the route)",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No keyframed zoom/reframe of a screen recording rendered (OffthreadVideo + transform would be the route)"
+        }
+      }
+    },
+    {
+      "id": "comp.voice-sync",
+      "family": "composition",
+      "name": "Voice-timed composition",
+      "use": "full Shorts",
+      "probe": "beats start on timings taken from the voice track",
+      "tier": "short",
+      "workflows": [
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "comp.voice-sync",
+          "status": "proven",
+          "how": "EP02 cut list taken from whisper timings (production record), captions from word timings, puppet mouth from the voice envelope",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+            "renders/motion-engines/hyperframes/episode/strip.png",
+            "renders/motion-engines/hyperframes/puppet/strip.png"
+          ],
+          "render_s": 31.9,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "episode",
+            "command": "bun packages/motion/hyperframes/render.ts episode packages/motion/hyperframes/rows/episode.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "comp.voice-sync",
+          "status": "partial",
+          "how": "Captions are timed from whisper word timings; the puppet mouth reads the voice amplitude (visualizeAudio) per frame",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/captions.mp4",
+            "renders/motion-engines/remotion/puppet-shots.png"
+          ],
+          "limits": "Scene/beat starts in Episode are hand-entered frame counts, not derived from the voice timeline",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Captions",
+            "command": "bun packages/motion/remotion/catalog.ts render Captions <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Scene/beat starts in Episode are hand-entered frame counts, not derived from the voice timeline"
+        }
+      }
+    },
+    {
+      "id": "comp.music-ducking",
+      "family": "composition",
+      "name": "Music bed + ducking",
+      "use": "full Shorts",
+      "probe": "music ducks under voice, levels from data",
+      "tier": "short",
+      "workflows": [
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "comp.music-ducking",
+          "status": "proven",
+          "how": "music.wav clip at data-volume 0.10 under the voice; a GSAP tween on the <audio> volume reaches the offline mix (measured −8.8 dB vs source after the voice, i.e. ramping toward 0.45)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+          ],
+          "render_s": 31.9,
+          "limits": "Keyframed volume, not sidechain; lint warns data-volume is overridden by the tween.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "episode",
+            "command": "bun packages/motion/hyperframes/render.ts episode packages/motion/hyperframes/rows/episode.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Keyframed volume, not sidechain; lint warns data-volume is overridden by the tween."
+        },
+        "remotion": {
+          "id": "comp.music-ducking",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No music bed; Remotion's <Audio volume={f => …}> would be the mechanism",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No music bed; Remotion's <Audio volume={f => …}> would be the mechanism"
+        }
+      }
+    },
+    {
+      "id": "comp.video-embed",
+      "family": "composition",
+      "name": "Embed video clips",
+      "use": "screen recordings, Blender renders",
+      "probe": "an mp4 plays frame-accurately inside the composition",
+      "tier": "short",
+      "workflows": [
+        "short-assembly",
+        "repurpose-recording"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "comp.video-embed",
+          "status": "proven",
+          "how": "<video class=clip> with data-media-start (Blender loop plays 0.5–8.0 s, never stretched) and the VHS demo at 1×; held frames as <img> stills",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+            "renders/motion-engines/hyperframes/episode/strip.png"
+          ],
+          "render_s": 31.9,
+          "limits": "Video clip timing MUST be static HTML: timing set from script renders blank video (and was 4× slower).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "episode",
+            "command": "bun packages/motion/hyperframes/render.ts episode packages/motion/hyperframes/rows/episode.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Video clip timing MUST be static HTML: timing set from script renders blank video (and was 4× slower)."
+        },
+        "remotion": {
+          "id": "comp.video-embed",
+          "status": "proven",
+          "how": "OffthreadVideo of the Blender EP02 loop render and the EP02 terminal demo inside Episode",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/episode.mp4",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "render_s": 20.3,
+          "limits": "Frame accuracy judged visually, not by frame hash against the source",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Episode",
+            "command": "bun packages/motion/remotion/catalog.ts render Episode <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Frame accuracy judged visually, not by frame hash against the source"
+        }
+      }
+    },
+    {
+      "id": "comp.alpha-out",
+      "family": "composition",
+      "name": "Alpha output",
+      "use": "overlays for Resolve",
+      "probe": "ProRes 4444 or WebM with real alpha opens in Resolve/ffmpeg",
+      "tier": "short",
+      "workflows": [
+        "overlay"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "comp.alpha-out",
+          "status": "proven",
+          "how": "--format mov (ProRes 4444 yuva444p12le) and webm (VP9, ALPHA_MODE=1); catalog.ts re-tags both bt709 by stream copy; composited over EP02 footage",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/overlay/strip.png",
+            "renders/motion-engines/hyperframes/overlay/lower-third.mov",
+            "renders/motion-engines/hyperframes/overlay/lower-third.webm"
+          ],
+          "render_s": 8.4,
+          "limits": "HyperFrames leaves alpha encodes untagged; the runner fixes that.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "overlay",
+            "command": "bun packages/motion/hyperframes/render.ts overlay packages/motion/hyperframes/rows/overlay.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "HyperFrames leaves alpha encodes untagged; the runner fixes that."
+        },
+        "remotion": {
+          "id": "comp.alpha-out",
+          "status": "proven",
+          "how": "Shared OUTPUTS presets: ProRes 4444 yuva444p10le (out: yuva444p12le, bt709) and VP9 yuva420p (alpha_mode=1)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/lowerthird.mov",
+            "renders/motion-engines/remotion/lowerthird.webm",
+            "renders/motion-engines/remotion/alpha-check.png"
+          ],
+          "render_s": 3.1,
+          "limits": "Opened in ffmpeg only (Resolve not touched in this pass). VP9 alpha is 5× slower (15.8 s vs 3.1 s)",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "LowerThird",
+            "command": "bun packages/motion/remotion/catalog.ts render LowerThird <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Opened in ffmpeg only (Resolve not touched in this pass). VP9 alpha is 5× slower (15.8 s vs 3.1 s)"
+        }
+      }
+    },
+    {
+      "id": "comp.episode",
+      "family": "composition",
+      "name": "Full episode assembly",
+      "use": "a complete Short",
+      "probe": "voice + video + overlays + captions + music in one render",
+      "tier": "short",
+      "workflows": [
+        "short-assembly"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "comp.episode",
+          "status": "proven",
+          "how": "episode template: EP02 rebuilt from real assets — voice, Blender loop, VHS demo, music bed, stills, hook/chips/takeaway/end card, 116-word karaoke captions; 45.6 s",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+            "renders/motion-engines/hyperframes/episode/strip.png"
+          ],
+          "render_s": 31.9,
+          "limits": "Cut list is template constants (only __DURATION__ may be runner-written and video timing must be static), so a new episode's cuts = a reviewed template edit, not row data. Hard cuts only.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "episode",
+            "command": "bun packages/motion/hyperframes/render.ts episode packages/motion/hyperframes/rows/episode.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Cut list is template constants (only __DURATION__ may be runner-written and video timing must be static), so a new episode's cuts = a reviewed template edit, not row data. Hard cuts only."
+        },
+        "remotion": {
+          "id": "comp.episode",
+          "status": "partial",
+          "how": "Episode: TransitionSeries of hook → Blender loop footage → demo footage → end card, with the EP02 voice",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/episode.mp4",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "render_s": 20.3,
+          "limits": "No captions layer and no music inside this assembly (captions exist as a separate composition)",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Episode",
+            "command": "bun packages/motion/remotion/catalog.ts render Episode <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "No captions layer and no music inside this assembly (captions exist as a separate composition)"
+        }
+      }
+    },
+    {
+      "id": "fmt.multi-aspect",
+      "family": "formats",
+      "name": "Multi-aspect from one spec",
+      "use": "Reels, YouTube, LinkedIn",
+      "probe": "one spec renders 9:16, 1:1 and 16:9 with a layout per aspect",
+      "tier": "short",
+      "workflows": [
+        "multi-format"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fmt.multi-aspect",
+          "status": "proven",
+          "how": "one row, three static aspect files (hook/index|square|landscape.html) sharing CSS in vw/vh units; .landscape class re-centres; --resolution portrait-4k renders 2160×3840 by DPR",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/multiformat/strip.png",
+            "renders/motion-engines/hyperframes/multiformat/ep02-hook-4k.mp4"
+          ],
+          "render_s": 4.7,
+          "limits": "Sizes can't be runner-written, so each aspect is a separate reviewed file.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Sizes can't be runner-written, so each aspect is a separate reviewed file."
+        },
+        "remotion": {
+          "id": "fmt.multi-aspect",
+          "status": "partial",
+          "how": "HookFormat: calculateMetadata maps props.format to 1080×1920 / 1080×1080 / 1920×1080",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/format-story.mp4",
+            "renders/motion-engines/remotion/format-square.mp4",
+            "renders/motion-engines/remotion/format-wide.mp4",
+            "renders/motion-engines/remotion/formats-slides.png"
+          ],
+          "render_s": 2.9,
+          "limits": "Proportional scaling, not a layout per aspect",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "HookFormat",
+            "command": "bun packages/motion/remotion/catalog.ts render HookFormat <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Proportional scaling, not a layout per aspect"
+        }
+      }
+    },
+    {
+      "id": "fmt.stills",
+      "family": "formats",
+      "name": "Stills / thumbnails",
+      "use": "thumbnails, covers",
+      "probe": "a PNG frame at 1280x720 from the same template",
+      "tier": "short",
+      "workflows": [
+        "stills"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fmt.stills",
+          "status": "proven",
+          "how": "landscape hook → --format png-sequence --fps 1 → frame scaled to 1280×720",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/thumb/ep02-hook-1280x720.png"
+          ],
+          "render_s": 4,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "fmt.stills",
+          "status": "proven",
+          "how": "renderStill of HookFormat (wide) at scale 2/3 → 1280×720 PNG",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/thumb-1280x720.png"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "HookFormat",
+            "command": "bun packages/motion/remotion/catalog.ts render HookFormat <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": ""
+        }
+      }
+    },
+    {
+      "id": "fmt.carousel-pdf",
+      "family": "formats",
+      "name": "Carousel / deck (PNG set or PDF)",
+      "use": "Instagram / LinkedIn carousels",
+      "probe": "N slides from data exported as PNGs or one PDF",
+      "tier": "short",
+      "workflows": [
+        "stills"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fmt.carousel-pdf",
+          "status": "proven",
+          "how": "slide template at 1080×1350: 5 EP02 carousel slides from rows, png-sequence --fps 1, ~1.2 s each on a quiet machine",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/slide/strip.png",
+            "renders/motion-engines/hyperframes/slide/ep02-s1.png"
+          ],
+          "render_s": 1.2,
+          "limits": "PNG set only; PDF assembly not done.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "slide",
+            "command": "bun packages/motion/hyperframes/render.ts slide packages/motion/hyperframes/rows/slide.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "PNG set only; PDF assembly not done."
+        },
+        "remotion": {
+          "id": "fmt.carousel-pdf",
+          "status": "partial",
+          "how": "<Still id=Slide> × 4 from props via renderStill",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/slide-1.png",
+            "renders/motion-engines/remotion/slide-2.png",
+            "renders/motion-engines/remotion/slide-3.png",
+            "renders/motion-engines/remotion/slide-4.png",
+            "renders/motion-engines/remotion/formats-slides.png"
+          ],
+          "render_s": 0.8,
+          "limits": "PNG set only; no PDF assembly",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Slide",
+            "command": "bun packages/motion/remotion/catalog.ts render Slide <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "PNG set only; no PDF assembly"
+        }
+      }
+    },
+    {
+      "id": "fmt.gif-webp",
+      "family": "formats",
+      "name": "GIF / animated WebP",
+      "use": "README, socials",
+      "probe": "short loop exported as GIF or animated WebP",
+      "tier": "short",
+      "workflows": [
+        "stills"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fmt.gif-webp",
+          "status": "proven",
+          "how": "--format gif --fps 15 of the hook",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/gif/ep02-hook.gif"
+          ],
+          "render_s": 14.8,
+          "limits": "1.2 MB for 3 s at 1080×1920; animated WebP not offered.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "1.2 MB for 3 s at 1080×1920; animated WebP not offered."
+        },
+        "remotion": {
+          "id": "fmt.gif-webp",
+          "status": "proven",
+          "how": "Shared OUTPUTS gif preset (every 2nd frame, scale 0.5) on the Lottie probe",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/lottie.gif"
+          ],
+          "render_s": 2.2,
+          "limits": "GIF only; animated WebP not tried",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "LottieProbe",
+            "command": "bun packages/motion/remotion/catalog.ts render LottieProbe <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "GIF only; animated WebP not tried"
+        }
+      }
+    },
+    {
+      "id": "fx.transitions",
+      "family": "polish",
+      "name": "Transitions",
+      "use": "scene changes",
+      "probe": "at least two transition types between scenes",
+      "tier": "short",
+      "workflows": [
+        "short-assembly",
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fx.transitions",
+          "status": "untested",
+          "how": "not probed; the catalog ships shader transitions (flash-through-white, cross-warp-morph, chromatic-radial-split, domain-warp-dissolve) and --page-side-compositing renders them",
+          "evidence": [],
+          "limits": "Episode uses hard cuts.",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Episode uses hard cuts."
+        },
+        "remotion": {
+          "id": "fx.transitions",
+          "status": "proven",
+          "how": "@remotion/transitions slide(from-bottom) and fade() with linearTiming in Episode",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/episode.mp4",
+            "renders/motion-engines/remotion/episode-strip.png"
+          ],
+          "render_s": 20.3,
+          "limits": "Transition overlap shortens total duration; duration maths must account for it",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Episode",
+            "command": "bun packages/motion/remotion/catalog.ts render Episode <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Transition overlap shortens total duration; duration maths must account for it"
+        }
+      }
+    },
+    {
+      "id": "fx.lottie",
+      "family": "polish",
+      "name": "Lottie",
+      "use": "icon motion",
+      "probe": "a Lottie JSON plays frame-accurately",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fx.lottie",
+          "status": "untested",
+          "how": "runtime has a seek-driven Lottie adapter (window.lottie registered animations); not probed (lottie-web not vendored)",
+          "evidence": [],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "not probed"
+        },
+        "remotion": {
+          "id": "fx.lottie",
+          "status": "proven",
+          "how": "@remotion/lottie (lottie-web 5.12.2), frame-driven",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/lottie.mp4",
+            "renders/motion-engines/remotion/lottie.gif"
+          ],
+          "render_s": 1.5,
+          "limits": "Hand-written minimal Lottie, not a real After Effects export",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "LottieProbe",
+            "command": "bun packages/motion/remotion/catalog.ts render LottieProbe <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Hand-written minimal Lottie, not a real After Effects export"
+        }
+      }
+    },
+    {
+      "id": "fx.three",
+      "family": "polish",
+      "name": "Three.js / 3D",
+      "use": "premium polish without Blender",
+      "probe": "a Three.js scene renders deterministically",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fx.three",
+          "status": "proven",
+          "how": "three 0.186.1 vendored (module + core); runtime dispatches hf-seek {time} and the scene renders as a pure function of time; aspect-fit camera",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/orbit3d/ep02-orbit.mp4",
+            "renders/motion-engines/hyperframes/orbit3d/strip.png",
+            "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+          ],
+          "render_s": 4.4,
+          "limits": "window.THREE must be set; framemd5 identical 180/180 frames.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "orbit3d",
+            "command": "bun packages/motion/hyperframes/render.ts orbit3d packages/motion/hyperframes/rows/orbit3d.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "window.THREE must be set; framemd5 identical 180/180 frames."
+        },
+        "remotion": {
+          "id": "fx.three",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "@remotion/three not probed",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "@remotion/three not probed"
+        }
+      }
+    },
+    {
+      "id": "fx.shader",
+      "family": "polish",
+      "name": "Shaders / GLSL",
+      "use": "glow, noise, backgrounds",
+      "probe": "a fragment shader background renders deterministically",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fx.shader",
+          "status": "partial",
+          "how": "WebGL renders deterministically (Three probe); no custom fragment-shader background probed",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/orbit3d/ep02-orbit.mp4"
+          ],
+          "render_s": 4.4,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "orbit3d",
+            "command": "bun packages/motion/hyperframes/render.ts orbit3d packages/motion/hyperframes/rows/orbit3d.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "partial: WebGL renders deterministically (Three probe); no custom fragment-shader background probed"
+        },
+        "remotion": {
+          "id": "fx.shader",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No GLSL background probed",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No GLSL background probed"
+        }
+      }
+    },
+    {
+      "id": "fx.particles",
+      "family": "polish",
+      "name": "Particles",
+      "use": "accents",
+      "probe": "a seeded particle system renders identically on two runs",
+      "tier": "short",
+      "workflows": [
+        "graphic-shot"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "fx.particles",
+          "status": "partial",
+          "how": "procedural 24-dot field driven by time in the long-form probe: 5,400/5,400 frames identical across two renders",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/longform/strip.png"
+          ],
+          "render_s": 124.7,
+          "limits": "Not a seeded particle system with emitters.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "longform",
+            "command": "bun packages/motion/hyperframes/render.ts longform packages/motion/hyperframes/rows/longform.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Not a seeded particle system with emitters."
+        },
+        "remotion": {
+          "id": "fx.particles",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No seeded particle system probed",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No seeded particle system probed"
+        }
+      }
+    },
+    {
+      "id": "char.puppet",
+      "family": "characters",
+      "name": "Persistent 2D character",
+      "use": "host/mascot across episodes",
+      "probe": "the same SVG character with poses from data in several shots",
+      "tier": "scene",
+      "workflows": [
+        "character"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "char.puppet",
+          "status": "proven",
+          "how": "puppet template: one reviewed SVG character (head, hair, blinking eyes, brows, scarf, two-segment arm rig) with pose (neutral/point/think) and backdrop from 3 rows → 3 consistent shots",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/puppet/strip.png",
+            "renders/motion-engines/hyperframes/puppet/poses.png"
+          ],
+          "render_s": 4.5,
+          "limits": "GSAP svgOrigin is root-SVG space — nested joints need SVG transform attributes.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "puppet",
+            "command": "bun packages/motion/hyperframes/render.ts puppet packages/motion/hyperframes/rows/puppet.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "GSAP svgOrigin is root-SVG space — nested joints need SVG transform attributes."
+        },
+        "remotion": {
+          "id": "char.puppet",
+          "status": "proven",
+          "how": "Puppet.tsx: one SVG character (head, hair, blinking eyes, scarf, arm) with pose/chip/caption/audio offset from 3 JSON rows; face-crop SSIM 0.999 across the 3 shots",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/puppet-1.mp4",
+            "renders/motion-engines/remotion/puppet-2.mp4",
+            "renders/motion-engines/remotion/puppet-3.mp4",
+            "renders/motion-engines/remotion/puppet-shots.png"
+          ],
+          "render_s": 4,
+          "limits": "Placeholder-grade art; 3 poses are arm rotations; no acting. Needed one layout fix (hand hidden behind head)",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Puppet",
+            "command": "bun packages/motion/remotion/catalog.ts render Puppet <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Placeholder-grade art; 3 poses are arm rotations; no acting. Needed one layout fix (hand hidden behind head)"
+        }
+      }
+    },
+    {
+      "id": "char.lip-sync",
+      "family": "characters",
+      "name": "Mouth driven by voice",
+      "use": "talking character",
+      "probe": "mouth shapes follow voice amplitude or visemes",
+      "tier": "scene",
+      "workflows": [
+        "character"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "char.lip-sync",
+          "status": "proven",
+          "how": "puppet-prep.ts cuts each shot's voice and computes a per-frame RMS envelope (0–9 digit string, unit-tested); the mouth ellipse follows it with neighbour smoothing; blinks on a fixed schedule",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/puppet/puppet-1.mp4",
+            "renders/motion-engines/hyperframes/puppet/strip.png"
+          ],
+          "render_s": 4.5,
+          "limits": "Amplitude flap, not visemes.",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "puppet",
+            "command": "bun packages/motion/hyperframes/render.ts puppet packages/motion/hyperframes/rows/puppet.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Amplitude flap, not visemes."
+        },
+        "remotion": {
+          "id": "char.lip-sync",
+          "status": "proven",
+          "how": "@remotion/media-utils useAudioData + visualizeAudio: low-band amplitude → mouth ellipse height, per frame",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/puppet-1.mp4",
+            "renders/motion-engines/remotion/puppet-shots.png"
+          ],
+          "render_s": 4,
+          "limits": "Amplitude flap, not visemes",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Puppet",
+            "command": "bun packages/motion/remotion/catalog.ts render Puppet <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Amplitude flap, not visemes"
+        }
+      }
+    },
+    {
+      "id": "char.asset-library",
+      "family": "characters",
+      "name": "Reusable asset library",
+      "use": "consistent world across episodes",
+      "probe": "assets referenced by id from a shared library, not copied per episode",
+      "tier": "pilot",
+      "workflows": [
+        "character"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "char.asset-library",
+          "status": "partial",
+          "how": "the character lives in one template file used by every row; not referenced by id from a shared library",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/puppet/strip.png"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "puppet",
+            "command": "bun packages/motion/hyperframes/render.ts puppet packages/motion/hyperframes/rows/puppet.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "partial: the character lives in one template file used by every row; not referenced by id from a shared library"
+        },
+        "remotion": {
+          "id": "char.asset-library",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "The puppet is one component; no shared asset library referenced by id",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "The puppet is one component; no shared asset library referenced by id"
+        }
+      }
+    },
+    {
+      "id": "prod.batch",
+      "family": "production",
+      "name": "Batch: N videos from N rows",
+      "use": "series",
+      "probe": "three rows produce three different renders in one command",
+      "tier": "short",
+      "workflows": [
+        "batch-series"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.batch",
+          "status": "proven",
+          "how": "native `hyperframes render --batch rows.json -o out-{index}.mp4 --json` (3 hooks, 10 s wall, manifest.json) and catalog render.ts looping rows",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/batch/strip.png",
+            "renders/motion-engines/hyperframes/batch/manifest.json"
+          ],
+          "render_s": 3.3,
+          "limits": "Native batch skips our Zod layer unless rows are validated first (catalog.ts does).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Native batch skips our Zod layer unless rows are validated first (catalog.ts does)."
+        },
+        "remotion": {
+          "id": "prod.batch",
+          "status": "proven",
+          "how": "One command (`catalog.ts demos batch`) renders Hook × props/hook-ep01..03.json over one bundle",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/hook-ep01.mp4",
+            "renders/motion-engines/remotion/hook-ep02.mp4",
+            "renders/motion-engines/remotion/hook-ep03.mp4"
+          ],
+          "render_s": 2.8,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "cli",
+            "ref": null,
+            "command": "bun packages/motion/remotion/catalog.ts demos batch"
+          },
+          "invocable": true,
+          "limitation": ""
+        }
+      }
+    },
+    {
+      "id": "prod.localise",
+      "family": "production",
+      "name": "FA/EN/AR from one spec",
+      "use": "localisation",
+      "probe": "one spec with three languages renders three versions",
+      "tier": "short",
+      "workflows": [
+        "localise",
+        "batch-series"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.localise",
+          "status": "proven",
+          "how": "3 rows (fa/ar/en) through one hook template",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/localise/strip.png"
+          ],
+          "render_s": 7.7,
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "hook",
+            "command": "bun packages/motion/hyperframes/render.ts hook packages/motion/hyperframes/rows/hook.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "prod.localise",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "FA only; the Hook schema has dir rtl|ltr but no EN/AR version was rendered",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "FA only; the Hook schema has dir rtl|ltr but no EN/AR version was rendered"
+        }
+      }
+    },
+    {
+      "id": "prod.long-3m",
+      "family": "production",
+      "name": "3-minute scene",
+      "use": "long-form",
+      "probe": "a 3-minute composition renders without memory growth",
+      "tier": "scene",
+      "workflows": [
+        "long-form"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.long-3m",
+          "status": "proven",
+          "how": "longform probe: 180 s, every frame moving, EP02 captions+voice looped 4×: 124.7 s render (0.69 s/s) at load avg ~20; peak RSS ~780 MB, same as the 60 s run",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/longform/long-180.mp4",
+            "renders/motion-engines/hyperframes/longform/strip.png"
+          ],
+          "render_s": 124.7,
+          "limits": "Voice clips are static HTML (4 cover ≤182.4 s).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "longform",
+            "command": "bun packages/motion/hyperframes/render.ts longform packages/motion/hyperframes/rows/longform.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Voice clips are static HTML (4 cover ≤182.4 s)."
+        },
+        "remotion": {
+          "id": "prod.long-3m",
+          "status": "partial",
+          "how": "Long: 9 Episodes in <Series> (5,886 frames, footage + voice), calculateMetadata sets duration",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/long-3m.mp4",
+            "renders/motion-engines/remotion/long-3m-strip.png"
+          ],
+          "render_s": 366,
+          "limits": "Peak RSS ~0.95 GB (time -l; the CLI process, Chrome helpers may be excluded); memory growth over time not sampled. 366 s via renderMedia under load avg 31 (sibling renders); 188 s on the CLI path earlier = 57 s per finished minute. A/V durations within 3 ms",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Long",
+            "command": "bun packages/motion/remotion/catalog.ts render Long <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Peak RSS ~0.95 GB (time -l; the CLI process, Chrome helpers may be excluded); memory growth over time not sampled. 366 s via renderMedia under load avg 31 (sibling renders); 188 s on the CLI path earlier = 57 s per finished minute. A/V durations within 3 ms"
+        }
+      }
+    },
+    {
+      "id": "prod.long-30m",
+      "family": "production",
+      "name": "30-minute film",
+      "use": "long-form film ambition",
+      "probe": "a 30-minute render or a measured extrapolation from chunks",
+      "tier": "film",
+      "workflows": [
+        "long-form"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.long-30m",
+          "status": "partial",
+          "how": "extrapolation from measured runs: 0.69–0.78 s/s (graphics) and 0.70 s/s (45.6 s episode with video) → ~21–25 min per 30 min of output; memory flat from 60 s to 180 s",
+          "effort": "L",
+          "evidence": [
+            "renders/motion-engines/hyperframes/longform/long-180.mp4"
+          ],
+          "limits": "Not rendered; a 30-min single HTML file would be impractical to author (sub-compositions needed).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "longform",
+            "command": "bun packages/motion/hyperframes/render.ts longform packages/motion/hyperframes/rows/longform.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Not rendered; a 30-min single HTML file would be impractical to author (sub-compositions needed)."
+        },
+        "remotion": {
+          "id": "prod.long-30m",
+          "status": "partial",
+          "how": "Measured extrapolation: 57–112 s per finished minute (3.3-min probe, light vs loaded machine) → ~30–55 min for 30 min on one machine",
+          "effort": "L",
+          "evidence": [
+            "renders/motion-engines/remotion/long-3m.mp4"
+          ],
+          "limits": "Not rendered; plan is scene-sized compositions rendered independently + ffmpeg concat. Per-minute cost grew with composition size",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Long",
+            "command": "bun packages/motion/remotion/catalog.ts render Long <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Not rendered; plan is scene-sized compositions rendered independently + ffmpeg concat. Per-minute cost grew with composition size"
+        }
+      }
+    },
+    {
+      "id": "prod.parallel",
+      "family": "production",
+      "name": "Chunked / parallel render",
+      "use": "long-form speed",
+      "probe": "a render split into chunks, concatenated, and still deterministic",
+      "tier": "pilot",
+      "workflows": [
+        "long-form"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.parallel",
+          "status": "partial",
+          "how": "-w workers parallelise frames inside one render (default auto, ~256 MB Chrome each)",
+          "effort": "M",
+          "evidence": [],
+          "limits": "No frame-range flag: chunking needs segment compositions + ffmpeg concat (not built).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "longform",
+            "command": "bun packages/motion/hyperframes/render.ts longform packages/motion/hyperframes/rows/longform.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "No frame-range flag: chunking needs segment compositions + ffmpeg concat (not built)."
+        },
+        "remotion": {
+          "id": "prod.parallel",
+          "status": "partial",
+          "how": "3 frameRange chunks rendered concurrently (concurrency 4 each), ffmpeg concat -c copy: 5,886 frames, correct order",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/remotion/long-3m.mp4"
+          ],
+          "render_s": 217,
+          "limits": "Chunked output is not frame-identical to the single render (PSNR avg 36 dB, min 20, lossy re-encode at chunk GOPs); audio after concat 63 ms longer than video; on one machine it was slower than one render with concurrency 7 (217 s vs 188 s). Value is across machines, not tested",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Long",
+            "command": "bun packages/motion/remotion/catalog.ts render Long <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Chunked output is not frame-identical to the single render (PSNR avg 36 dB, min 20, lossy re-encode at chunk GOPs); audio after concat 63 ms longer than video; on one machine it was slower than one render with concurrency 7 (217 s vs 188 s). Value is across machines, not tested"
+        }
+      }
+    },
+    {
+      "id": "prod.determinism",
+      "family": "production",
+      "name": "Deterministic output",
+      "use": "content-addressed identity (d-006)",
+      "probe": "two renders of the same input have identical framemd5",
+      "tier": "short",
+      "workflows": [
+        "ops",
+        "agent-pipeline"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.determinism",
+          "status": "proven",
+          "how": "two renders, ffmpeg framemd5: hook 90/90, puppet 152/152, orbit3d (WebGL) 180/180, captions 360/360, long-form 5,400/5,400 identical on 0.8.137",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "prod.determinism",
+          "status": "proven",
+          "how": "Every animation is a pure function of the frame; two renders through the shared renderMedia (yuv420p/bt709) give identical framemd5: Hook 90/90, Loop 270/270",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/hook.mp4",
+            "renders/motion-engines/remotion/loop.mp4"
+          ],
+          "render_s": 2.5,
+          "limits": "Not proven for footage-heavy compositions or across machines/Chrome versions",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Not proven for footage-heavy compositions or across machines/Chrome versions"
+        }
+      }
+    },
+    {
+      "id": "prod.speed",
+      "family": "production",
+      "name": "Render speed",
+      "use": "throughput",
+      "probe": "measured seconds per output second at 1080x1920",
+      "tier": "short",
+      "workflows": [
+        "ops"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "prod.speed",
+          "status": "proven",
+          "how": "quiet machine: 3 s hook 7.7 s cold / 2.7–3.4 s warm in batch; 12 s captions 10 s; 45.6 s episode 31.9 s; stills 1.2 s. Loaded (avg 20–33): 2–8× slower",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+          ],
+          "limits": "Times vary heavily with machine load.",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Times vary heavily with machine load."
+        },
+        "remotion": {
+          "id": "prod.speed",
+          "status": "proven",
+          "how": "Wall seconds through catalog.ts (one bundle): 3 s hook 2.5 s; 12.3 s captions 6.9 s; 21.8 s episode 13.1–20.3 s; 3.3 min 188–366 s (load-dependent). --concurrency saturates near 8 of 14 cores (Episode 32/21/19/22 s at 2/4/8/12)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/timings.tsv"
+          ],
+          "limits": "Machine was shared with a parallel HyperFrames session during the final re-render (load avg ~31); treat the upper numbers as contended",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Machine was shared with a parallel HyperFrames session during the final re-render (load avg ~31); treat the upper numbers as contended"
+        }
+      }
+    },
+    {
+      "id": "int.headless-cli",
+      "family": "integration",
+      "name": "Headless CLI / API",
+      "use": "eve tools, no human",
+      "probe": "render from a script with no GUI open",
+      "tier": "short",
+      "workflows": [
+        "agent-pipeline"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.headless-cli",
+          "status": "proven",
+          "how": "bun packages/motion/hyperframes/render.ts <template> <rows.json> <outDir> [aspect] [container]; no GUI",
+          "effort": "S",
+          "evidence": [
+            "packages/motion/hyperframes/render.ts"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "cli",
+            "ref": null,
+            "command": "bun packages/motion/hyperframes/render.ts <template> <rows.json> <outDir>"
+          },
+          "invocable": true,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "int.headless-cli",
+          "status": "proven",
+          "how": "bun packages/motion/remotion/catalog.ts render|still|demos: @remotion/bundler + @remotion/renderer, no GUI",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/timings.tsv"
+          ],
+          "limits": "First render downloads Chrome Headless Shell (93.5 MB) once",
+          "cost": "local",
+          "invoke": {
+            "kind": "cli",
+            "ref": null,
+            "command": "bun packages/motion/remotion/catalog.ts render <CompositionId> <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "First render downloads Chrome Headless Shell (93.5 MB) once"
+        }
+      }
+    },
+    {
+      "id": "int.schema-input",
+      "family": "integration",
+      "name": "Schema-validated input",
+      "use": "model supplies data, reviewed templates render",
+      "probe": "invalid data is rejected before rendering",
+      "tier": "short",
+      "workflows": [
+        "agent-pipeline"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.schema-input",
+          "status": "proven",
+          "how": "strict Zod schema per template (catalog.ts) + HyperFrames --strict-variables against data-composition-variables; text only via textContent; run.test.ts guards every template",
+          "effort": "S",
+          "evidence": [
+            "packages/motion/hyperframes/catalog.test.ts",
+            "packages/motion/run.test.ts"
+          ],
+          "limits": "Enum options must be {value,label} objects or strict mode fails.",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Enum options must be {value,label} objects or strict mode fails."
+        },
+        "remotion": {
+          "id": "int.schema-input",
+          "status": "proven",
+          "how": "Strict Zod schema per composition (comps/registry.ts) validated in catalog.ts before rendering; tests prove bad enum/over-long text/unknown key are rejected",
+          "effort": "S",
+          "evidence": [
+            "packages/motion/remotion/catalog.test.ts"
+          ],
+          "limits": "Remotion's own CLI does NOT validate --props against <Composition schema> (verified 2026-10-06: all three bad inputs rendered, exit 0). The gate must be ours",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Remotion's own CLI does NOT validate --props against <Composition schema> (verified 2026-10-06: all three bad inputs rendered, exit 0). The gate must be ours"
+        }
+      }
+    },
+    {
+      "id": "int.media-contract",
+      "family": "integration",
+      "name": "Fits the media contract (d-006)",
+      "use": "content_assets rows",
+      "probe": "outputs[] and identity can be produced around a render",
+      "tier": "short",
+      "workflows": [
+        "agent-pipeline"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.media-contract",
+          "status": "partial",
+          "how": "native batch writes manifest.json (output path, render ms, variables per row); identity/outputs[] rows not built",
+          "effort": "M",
+          "evidence": [
+            "renders/motion-engines/hyperframes/batch/manifest.json"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "partial: native batch writes manifest.json (output path, render ms, variables per row); identity/outputs[] rows not built"
+        },
+        "remotion": {
+          "id": "int.media-contract",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "No content_assets outputs[]/identity produced around a render in this pass",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "No content_assets outputs[]/identity produced around a render in this pass"
+        }
+      }
+    },
+    {
+      "id": "int.resolve-handoff",
+      "family": "integration",
+      "name": "Resolve hand-off",
+      "use": "human finishing seat (d-009)",
+      "probe": "render + OTIO/EDL or alpha layers import into Resolve",
+      "tier": "short",
+      "workflows": [
+        "overlay"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.resolve-handoff",
+          "status": "partial",
+          "how": "ProRes 4444 alpha layer, bt709-tagged, verified in ffmpeg compositing",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/overlay/lower-third.mov"
+          ],
+          "render_s": 8.4,
+          "limits": "Not opened in Resolve (out of scope for this session).",
+          "cost": "local",
+          "invoke": {
+            "kind": "template",
+            "ref": "overlay",
+            "command": "bun packages/motion/hyperframes/render.ts overlay packages/motion/hyperframes/rows/overlay.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "Not opened in Resolve (out of scope for this session)."
+        },
+        "remotion": {
+          "id": "int.resolve-handoff",
+          "status": "partial",
+          "how": "ProRes 4444 alpha layer produced (bt709, yuva444p12le)",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/lowerthird.mov",
+            "renders/motion-engines/remotion/alpha-check.png"
+          ],
+          "render_s": 3.1,
+          "limits": "Import into Resolve not tested (Resolve off-limits for this pass); no OTIO/EDL",
+          "cost": "local",
+          "invoke": {
+            "kind": "composition",
+            "ref": "LowerThird",
+            "command": "bun packages/motion/remotion/catalog.ts render LowerThird <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Import into Resolve not tested (Resolve off-limits for this pass); no OTIO/EDL"
+        }
+      }
+    },
+    {
+      "id": "int.ai-assets",
+      "family": "integration",
+      "name": "Ingest AI-generated assets",
+      "use": "AvalAI images / video / TTS",
+      "probe": "a generated image or clip is placed by the template from data",
+      "tier": "short",
+      "workflows": [
+        "agent-pipeline",
+        "character"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.ai-assets",
+          "status": "partial",
+          "how": "AI TTS voice (Gemini Algenib) placed from data in captions, puppet and episode; generated images/clips not probed",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+          ],
+          "render_s": 31.9,
+          "limits": "",
+          "cost": "paid",
+          "invoke": {
+            "kind": "template",
+            "ref": "puppet",
+            "command": "bun packages/motion/hyperframes/render.ts puppet packages/motion/hyperframes/rows/puppet.json <outDir>"
+          },
+          "invocable": true,
+          "limitation": "partial: AI TTS voice (Gemini Algenib) placed from data in captions, puppet and episode; generated images/clips not probed"
+        },
+        "remotion": {
+          "id": "int.ai-assets",
+          "status": "partial",
+          "how": "AI TTS voice (Gemini Algenib, EP02) placed and played from data in Captions, Episode and Puppet",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/episode.mp4",
+            "renders/motion-engines/remotion/puppet-1.mp4"
+          ],
+          "limits": "Only TTS; no generated image or video clip placed",
+          "cost": "paid",
+          "invoke": {
+            "kind": "composition",
+            "ref": "Captions",
+            "command": "bun packages/motion/remotion/catalog.ts render Captions <out> [props.json]"
+          },
+          "invocable": true,
+          "limitation": "Only TTS; no generated image or video clip placed"
+        }
+      }
+    },
+    {
+      "id": "int.agent-authoring",
+      "family": "integration",
+      "name": "Agent authoring support",
+      "use": "Claude writes new templates",
+      "probe": "official skills/docs/lint let an agent write a new template that passes",
+      "tier": "short",
+      "workflows": [
+        "agent-edit",
+        "agent-pipeline"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.agent-authoring",
+          "status": "partial",
+          "how": "`hyperframes lint` / `check` gate templates (0 errors across all demos after two fixes); `hyperframes skills` installs agent skills into each AI tool's global dirs",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/hyperframes/lint-summary.txt"
+          ],
+          "limits": "This session didn't install the skills: d-014 (6) wants one versioned skills/ dir. A global install (~/.claude/skills, ~/.agents/skills) appeared at 13:18 from an unidentified source.",
+          "cost": "local",
+          "invoke": {
+            "kind": "cli",
+            "ref": null,
+            "command": "pnpm --filter @reelwright/motion exec hyperframes check <dir> --json"
+          },
+          "invocable": true,
+          "limitation": "This session didn't install the skills: d-014 (6) wants one versioned skills/ dir. A global install (~/.claude/skills, ~/.agents/skills) appeared at 13:18 from an unidentified source."
+        },
+        "remotion": {
+          "id": "int.agent-authoring",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "Official skills exist (remotion-dev/skills, `bunx skills add remotion-dev/skills`) but were not installed: third-party instructions need review before entering skills/ (d-014 §6). HyperFrames is ahead here: a reason to revisit d-018. HyperFrames' agent-oriented docs + lint are partially proven",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Official skills exist (remotion-dev/skills, `bunx skills add remotion-dev/skills`) but were not installed: third-party instructions need review before entering skills/ (d-014 §6). HyperFrames is ahead here: a reason to revisit d-018. HyperFrames' agent-oriented docs + lint are partially proven"
+        }
+      }
+    },
+    {
+      "id": "int.preview",
+      "family": "integration",
+      "name": "Human preview / studio",
+      "use": "owner review gate",
+      "probe": "a live preview with editable props",
+      "tier": "short",
+      "workflows": [
+        "agent-edit"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "int.preview",
+          "status": "untested",
+          "how": "`hyperframes preview` studio (HyperFrames.app present); not probed",
+          "evidence": [],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "cli",
+            "ref": null,
+            "command": "pnpm --filter @reelwright/motion exec hyperframes preview <dir> --background --no-open"
+          },
+          "invocable": false,
+          "limitation": "not probed"
+        },
+        "remotion": {
+          "id": "int.preview",
+          "status": "untested",
+          "how": "",
+          "evidence": [],
+          "limits": "Remotion Studio (`pnpm --filter @reelwright/motion studio`) with schema-driven props controls exists but was not launched in this pass",
+          "cost": "local",
+          "invoke": {
+            "kind": "none",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Remotion Studio (`pnpm --filter @reelwright/motion studio`) with schema-driven props controls exists but was not launched in this pass"
+        }
+      }
+    },
+    {
+      "id": "ops.license",
+      "family": "ops",
+      "name": "Licence fit",
+      "use": "commercial use by the owner",
+      "probe": "licence terms recorded with source link",
+      "tier": "short",
+      "workflows": [
+        "ops"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "ops.license",
+          "status": "proven",
+          "how": "Apache-2.0 (github.com/heygen-com/hyperframes LICENSE); catalog blocks Apache-2.0 too",
+          "effort": "S",
+          "evidence": [
+            "packages/motion/node_modules/hyperframes/package.json"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "ops.license",
+          "status": "partial",
+          "how": "LICENSE.md (node_modules/remotion/LICENSE.md, https://www.remotion.dev/license): free for an individual, a for-profit with ≤3 employees, non-profits, evaluation; Company License otherwise",
+          "effort": "S",
+          "evidence": [],
+          "limits": "HyperFrames is ahead here: a reason to revisit d-018. HyperFrames is Apache 2.0. Remotion is source-available: a 4th employee needs a Company License, and selling a Remotion-derived tool is disallowed; terms change in 5.0. Fine for the owner today",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "HyperFrames is ahead here: a reason to revisit d-018. HyperFrames is Apache 2.0. Remotion is source-available: a 4th employee needs a Company License, and selling a Remotion-derived tool is disallowed; terms change in 5.0. Fine for the owner today"
+        }
+      }
+    },
+    {
+      "id": "ops.pinned",
+      "family": "ops",
+      "name": "Pinned, reproducible install",
+      "use": "rebuildable on any machine",
+      "probe": "exact versions pinned; fresh install renders",
+      "tier": "short",
+      "workflows": [
+        "ops"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "ops.pinned",
+          "status": "proven",
+          "how": "hyperframes 0.8.137, gsap 3.15.0, three 0.186.1 exact in packages/motion/package.json; all demos re-rendered on these pins",
+          "effort": "S",
+          "evidence": [
+            "packages/motion/package.json"
+          ],
+          "limits": "",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": ""
+        },
+        "remotion": {
+          "id": "ops.pinned",
+          "status": "proven",
+          "how": "remotion, @remotion/* 4.0.533 exact in packages/motion/package.json; this worktree's first render downloaded Chrome Headless Shell and rendered from a fresh install",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/timings.tsv"
+          ],
+          "limits": "Needs network once for the Chrome Headless Shell download",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Needs network once for the Chrome Headless Shell download"
+        }
+      }
+    },
+    {
+      "id": "ops.offline",
+      "family": "ops",
+      "name": "Offline / no CDN",
+      "use": "reliability",
+      "probe": "renders with network off; fonts and libs vendored",
+      "tier": "short",
+      "workflows": [
+        "ops"
+      ],
+      "engines": {
+        "hyperframes": {
+          "id": "ops.offline",
+          "status": "partial",
+          "how": "fonts, GSAP and Three vendored per project, no CDN in templates (guarded by run.test.ts); telemetry off via HYPERFRAMES_NO_TELEMETRY",
+          "effort": "S",
+          "evidence": [],
+          "limits": "Network-off render not tested; `snapshot` calls Gemini vision by default when GEMINI_API_KEY is set (--describe false); `add` fetches blocks from GitHub.",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Network-off render not tested; `snapshot` calls Gemini vision by default when GEMINI_API_KEY is set (--describe false); `add` fetches blocks from GitHub."
+        },
+        "remotion": {
+          "id": "ops.offline",
+          "status": "partial",
+          "how": "Fonts vendored (packages/carousel/fonts), media staged locally, no CDN references in comps",
+          "effort": "S",
+          "evidence": [
+            "renders/motion-engines/remotion/timings.tsv"
+          ],
+          "limits": "Not rendered with network off; Chrome Headless Shell download needs network once",
+          "cost": "local",
+          "invoke": {
+            "kind": "property",
+            "ref": null,
+            "command": null
+          },
+          "invocable": false,
+          "limitation": "Not rendered with network off; Chrome Headless Shell download needs network once"
+        }
+      }
+    }
+  ]
+}

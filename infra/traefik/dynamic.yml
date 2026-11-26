@@ -1,0 +1,29 @@
+# Static routes for the host-side pnpm dev servers (`just dev`). These aren't Docker
+# containers, so Traefik's Docker-label discovery can't see them — this file provider
+# entry is the equivalent wiring, pointed at the host via host.docker.internal.
+#
+# If either dev server isn't running, its route 502s cleanly rather than hanging —
+# that's intended: no assumption that `just dev` is always up alongside `just up`.
+http:
+  routers:
+    web:
+      # mytodo.localhost is the one platform (#185); web.mytodo.localhost stays as an alias.
+      rule: "Host(`mytodo.localhost`) || Host(`web.mytodo.localhost`)"
+      entryPoints:
+        - web
+      service: web
+    agent:
+      rule: "Host(`agent.mytodo.localhost`)"
+      entryPoints:
+        - web
+      service: agent
+
+  services:
+    web:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:47913"
+    agent:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:2000"

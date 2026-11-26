@@ -1,0 +1,15 @@
+{
+  "name": "@reelwright/carousel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./client.ts",
+    "./spec": "./spec.ts"
+  },
+  "dependencies": {
+    "@reelwright/media": "workspace:^",
+    "playwright-core": "1.63.0",
+    "zod": "4.5.4"
+  }
+}

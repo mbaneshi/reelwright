@@ -1,0 +1,4 @@
+[tools]
+# Matches package.json's "engines": { "node": "24.x" } — apps/agent's `eve dev`
+# hard-requires Node >=24 and refuses to start on anything older.
+node = "24"

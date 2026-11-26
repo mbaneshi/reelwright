@@ -1,0 +1,4 @@
+[{ "name": "mytodo-24-days", "title": "۲۴ روز ساختن در ملأ عام", "rows": [
+  { "label": "issue", "value": 327 }, { "label": "PR ادغام‌شده", "value": 124 }, { "label": "spec", "value": 43 },
+  { "label": "تصمیمِ قفل‌شده", "value": 17 }, { "label": "plan", "value": 7 } ],
+  "source": "mytodo · از ۲۲ شهریور تا ۱۴ مهر ۱۴۰۵ · gh + ledger.jsonl" }]

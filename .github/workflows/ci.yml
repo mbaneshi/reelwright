@@ -1,0 +1,89 @@
+# CI test gate (#292, P0.5): `just test` on every PR to dev and every push to dev.
+#
+# DB-gated suites run against a throwaway Postgres service — the same supabase/postgres image as the
+# live stack (the migrations use Supabase roles like `authenticated`, which a plain postgres image
+# lacks) — migrated from scratch with packages/db/migrate.ts, the one way schema reaches a database.
+#
+# Machine-dependent suites skip here with their stated reasons (see scripts/test): Blender (not
+# installed), Chrome rendering (carousel looks for MYTODO_CHROME or the macOS app), Resolve docs
+# (RR_DOCS=1) and Resolve live (RR_LIVE=1). ffmpeg and luajit are installed so the suites that only
+# need those run for real.
+name: ci
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: supabase/postgres:17.6.1.136
+        env:
+          POSTGRES_PASSWORD: ci-throwaway
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -h localhost"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://postgres:ci-throwaway@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4 # version from package.json's packageManager (pnpm@9.15.0)
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just
+
+      - name: System tools (zsh for the justfile, ffmpeg, luajit)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh ffmpeg luajit postgresql-client >/dev/null
+
+      - run: pnpm install --frozen-lockfile
+
+      # supabase/postgres runs its init scripts, then restarts once; wait until the roles the
+      # migrations grant to exist and the server answers three times in a row.
+      - name: Wait for the test database
+        run: |
+          ok=0
+          for i in $(seq 1 90); do
+            if psql "$TEST_DATABASE_URL" -Atc "select 1 from pg_roles where rolname = 'authenticated'" 2>/dev/null | grep -q 1; then
+              ok=$((ok + 1)); [ "$ok" -ge 3 ] && exit 0
+            else
+              ok=0
+            fi
+            sleep 2
+          done
+          echo "test database never became ready" >&2
+          exit 1
+
+      - name: Migrate the test database
+        run: ADMIN_DATABASE_URL="$TEST_DATABASE_URL" bun packages/db/migrate.ts
+
+      - name: just test
+        run: just test

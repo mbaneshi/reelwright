@@ -1,0 +1,127 @@
+/*
+ * The mbaneshi.ir look (d-013), ported from the site's global.css. Every value is a --brand-* or
+ * --ds-* variable generated into tokens.css from tokens.json — no colour is typed here. Gradients
+ * appear only where the brand rules allow them: chips, candy titles, the background wash and ring
+ * card edges. Motion (candy drift, ring spin, chip lift) stops under prefers-reduced-motion.
+ */
+@layer components {
+  /* The page ground: neutral ink with a soft, fixed wash of the palette hues. */
+  .brand-wash {
+    background-color: var(--brand-ink);
+    background-image: var(--brand-wash);
+    background-attachment: fixed;
+  }
+  @media (max-width: 640px) {
+    .brand-wash { background-attachment: scroll; } /* iOS fixed-background bug */
+  }
+
+  /* Title moments: Fraunces filled with the candy gradient. Page h1s only. */
+  .text-candy,
+  main h1 {
+    font-family: var(--font-heading);
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    letter-spacing: -0.015em;
+    background: var(--brand-candy);
+    background-size: var(--brand-candy-size);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 0.08em; /* keep descenders inside the clip box */
+  }
+  /* Page titles are short words: size the clip box to the text and show the whole spectrum
+     (a full-width box or the hero's 200% drift would leave "Home" in the first, orange slice). */
+  main h1 {
+    width: fit-content;
+    max-width: 100%;
+    background-size: 100% 100%;
+  }
+  @supports not (background-clip: text) {
+    .text-candy, main h1 { color: var(--brand-text); -webkit-text-fill-color: currentColor; background: none; }
+  }
+
+  /* The Resolve tab: a chip gradient + sheen and drop. Set --chip / --chip-text / --chip-text-shadow
+     from a --brand-chip-<hue>* set (lib/sections.ts chipStyle does). */
+  .brand-chip {
+    background: var(--chip, var(--brand-chip-intro));
+    border-radius: var(--brand-chip3d-radius);
+    color: var(--chip-text, var(--brand-chip3d-color));
+    font-weight: var(--brand-chip3d-weight);
+    letter-spacing: var(--brand-chip3d-tracking);
+    text-shadow: var(--chip-text-shadow, var(--brand-chip3d-text-shadow));
+    box-shadow: var(--brand-chip3d-shadow);
+    transition: filter 200ms cubic-bezier(.25,.46,.45,.94), transform 200ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .brand-chip:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+  /* Gold pill eyebrow: the intro chip gradient, ink text, the gold glow. */
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    background: var(--brand-chip-intro);
+    color: var(--brand-ink);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    box-shadow: var(--brand-pill-glow);
+  }
+
+  /* Gradient-edge card: flat ink2 fill; the 1px border lights up along the top (media → colour →
+     intro) and bottom (fairlight → edit → fusion) edges; a conic ring spins in on hover. */
+  .card-ring {
+    position: relative;
+    border-radius: var(--brand-ring-radius);
+    background: var(--card-fill, var(--brand-ink2));
+    isolation: isolate;
+  }
+  .card-ring::before,
+  .card-ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    mask-composite: exclude;
+  }
+  .card-ring::before {
+    padding: 1px;
+    background:
+      linear-gradient(to bottom, transparent 0%, var(--brand-divider) 34%, var(--brand-divider) 66%, transparent 100%),
+      var(--brand-ring-top) top / 100% 50% no-repeat,
+      var(--brand-ring-bottom) bottom / 100% 50% no-repeat;
+    opacity: var(--brand-ring-opacity);
+    transition: opacity 200ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .card-ring::after {
+    padding: 1.5px;
+    background: conic-gradient(from var(--ring-angle, 0deg), var(--brand-ring-conic));
+    opacity: 0;
+    transition: opacity 250ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .card-ring:hover::before { opacity: 0; }
+  .card-ring:hover::after { opacity: 1; }
+  .card-ring:hover { transform: translateY(-1px); transition: transform 200ms cubic-bezier(.25,.46,.45,.94); }
+}
+
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-candy { animation: candy-drift var(--brand-candy-drift) ease-in-out infinite alternate; }
+  .card-ring:hover::after { animation: ring-spin var(--brand-ring-spin) linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-chip { transition: none; }
+  .brand-chip:hover, .card-ring:hover { transform: none; }
+}
+@keyframes candy-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes ring-spin { to { --ring-angle: 360deg; } }

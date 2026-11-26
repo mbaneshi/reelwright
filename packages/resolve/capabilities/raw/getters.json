@@ -1,0 +1,1444 @@
+{
+ "Resolve": {
+  "GetBurnInPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetCurrentKeyboardPreset": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "DaVinci Resolve"
+   }
+  },
+  "GetCurrentPage": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "edit"
+   }
+  },
+  "GetCurrentProject": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetCurrentTimeline": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetFairlightPresets": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetGallery": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetKeyboardPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 6,
+    "sample": [
+     "DaVinci Resolve",
+     "Adobe Premiere Pro",
+     "Apple Final Cut Pro X",
+     "Avid Media Composer",
+     "Pro Tools"
+    ],
+    "type": "table"
+   }
+  },
+  "GetKeyframeMode": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetLayoutPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetMediaPool": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetMediaStorage": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetProductName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "DaVinci Resolve"
+   }
+  },
+  "GetProjectManager": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetUserPreferencesPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetVersion": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 6,
+    "sample": [
+     21,
+     1,
+     0,
+     17,
+     ""
+    ],
+    "type": "table"
+   }
+  },
+  "GetVersionString": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "21.1.0.17"
+   }
+  },
+  "IsStudio": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": false
+   }
+  }
+ },
+ "ProjectManager": {
+  "GetCurrentDatabase": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "DbName": "Local Database",
+     "DbType": "Disk"
+    },
+    "type": "table"
+   }
+  },
+  "GetCurrentFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": ""
+   }
+  },
+  "GetCurrentProject": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetDatabaseList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     {
+      "DbName": "Local Database",
+      "DbType": "Disk"
+     }
+    ],
+    "type": "table"
+   }
+  },
+  "GetFolderListInCurrentFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetProjectAttributesInCurrentFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 19,
+    "type": "table"
+   }
+  },
+  "GetProjectLastModifiedTime": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetProjectListInCurrentFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 20,
+    "type": "table"
+   }
+  }
+ },
+ "Project": {
+  "GetAudioRenderCodecs": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": {
+     "Linear PCM": "lpcm"
+    },
+    "type": "table"
+   }
+  },
+  "GetAudioRenderFormats": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 7,
+    "sample": {
+     "FLAC": "flac",
+     "MP3": "mp3",
+     "MP4": "mp4",
+     "MXF OP-Atom": "mxf",
+     "MXF OP1A (IMF)": "imf",
+     "QuickTime": "mov",
+     "Wave": "wav"
+    },
+    "type": "table"
+   }
+  },
+  "GetColorGroupsList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  },
+  "GetCurrentRenderFormatAndCodec": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "codec": "H264",
+     "format": "mov"
+    },
+    "type": "table"
+   }
+  },
+  "GetCurrentRenderMode": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 1
+   }
+  },
+  "GetCurrentTimeline": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetGallery": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetMediaPool": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "rr-scratch-107"
+   }
+  },
+  "GetProjectSettingsPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 4,
+    "sample": [
+     {
+      "Height": 1920,
+      "Name": "Current Project",
+      "Width": 1080
+     },
+     {
+      "Height": 1080,
+      "Name": "System Config",
+      "Width": 1920
+     },
+     {
+      "Height": 1080,
+      "Name": "guest default config",
+      "Width": 1920
+     }
+    ],
+    "type": "table"
+   }
+  },
+  "GetQuickExportRenderPresets": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 10,
+    "sample": [
+     "H.264 Master",
+     "HyperDeck",
+     "H.265 Master",
+     "ProRes 422 HQ",
+     "YouTube",
+     "Vimeo",
+     "TikTok",
+     "Presentations",
+     "Dropbox"
+    ],
+    "type": "table"
+   }
+  },
+  "GetRenderCodecs": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 3,
+    "sample": {
+     "H.264": "H264",
+     "H.265": "H265",
+     "YUV 422 10-bit": "APVYUV422_10"
+    },
+    "type": "table"
+   }
+  },
+  "GetRenderFormats": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 22,
+    "type": "table"
+   }
+  },
+  "GetRenderJobList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetRenderJobStatus": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetRenderPresetList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 25,
+    "type": "table"
+   }
+  },
+  "GetRenderResolutions": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 20,
+    "type": "table"
+   }
+  },
+  "GetSettings": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 158,
+    "type": "table"
+   }
+  },
+  "GetTimelineByIndex": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetTimelineCount": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 1
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "d560c413-6afe-4aeb-8450-a2f88f8eee2a"
+   }
+  },
+  "IsRenderingInProgress": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": false
+   }
+  }
+ },
+ "MediaPool": {
+  "GetClipMatteList": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetCurrentFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetRootFolder": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetSelectedClips": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  },
+  "GetTimelineMatteList": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "929c1a9c-84c9-4e39-aa62-08dd507d739a"
+   }
+  }
+ },
+ "MediaPoolItem": {
+  "GetAudioMapping": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{\"1\":{\"channel_idx\":[1],\"mute\":false,\"type\":\"mono\"}}}"
+   }
+  },
+  "GetClipColor": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": ""
+   }
+  },
+  "GetClipProperty": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 263,
+    "type": "table"
+   }
+  },
+  "GetFlagList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetMarkInOut": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "audio": {},
+     "video": {}
+    },
+    "type": "table"
+   }
+  },
+  "GetMarkerByCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkerCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkers": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetMediaId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "48b983e4-b828-4616-b538-b7fb235cd26c"
+   }
+  },
+  "GetMetadata": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "clip-a-1080x1920-30p-6s.mov"
+   }
+  },
+  "GetThirdPartyMetadata": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetTimeline": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "b498ee16-6552-40ef-bbda-2e20266220eb"
+   }
+  }
+ },
+ "Timeline": {
+  "GetCurrentClipThumbnailImage": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetCurrentTimecode": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "01:00:00:00"
+   }
+  },
+  "GetCurrentVideoItem": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetEndFrame": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 108300
+   }
+  },
+  "GetIsTrackEnabled": {
+   "args": 2,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": true
+   }
+  },
+  "GetIsTrackLocked": {
+   "args": 2,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": false
+   }
+  },
+  "GetItemListInTrack": {
+   "args": 2,
+   "ok": true,
+   "result": {
+    "n": 3,
+    "sample": [
+     "<userdata>",
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  },
+  "GetMarkInOut": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "audio": {},
+     "video": {}
+    },
+    "type": "table"
+   }
+  },
+  "GetMarkerByCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkerCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkers": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetMediaPoolItem": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "probe-main"
+   }
+  },
+  "GetNodeGraph": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetNormalizeAudioModes": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 15,
+    "type": "table"
+   }
+  },
+  "GetOutputBlanking": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 4,
+    "sample": {
+     "Bottom": 1920,
+     "Left": 0,
+     "Right": 1080,
+     "Top": 0
+    },
+    "type": "table"
+   }
+  },
+  "GetSelectedClips": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetSettings": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 158,
+    "type": "table"
+   }
+  },
+  "GetStartFrame": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 108000
+   }
+  },
+  "GetStartTimecode": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "01:00:00:00"
+   }
+  },
+  "GetTrackCount": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 1
+   }
+  },
+  "GetTrackName": {
+   "args": 2,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "Video 1"
+   }
+  },
+  "GetTrackSubType": {
+   "args": 2,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "stereo"
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "936ae04b-3bdc-4d4c-93d5-10b560807736"
+   }
+  }
+ },
+ "TimelineItem": {
+  "GetClipColor": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": ""
+   }
+  },
+  "GetClipEnabled": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": true
+   }
+  },
+  "GetColorGroup": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetCurrentVersion": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "versionName": "Version 1",
+     "versionType": 0
+    },
+    "type": "table"
+   }
+  },
+  "GetDuration": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 180
+   }
+  },
+  "GetEnd": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 108180
+   }
+  },
+  "GetFades": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "FadeIn": 0,
+     "FadeOut": 0
+    },
+    "type": "table"
+   }
+  },
+  "GetFlagList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetFusionCompByIndex": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetFusionCompByName": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetFusionCompCount": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetFusionCompNameList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetIsColorOutputCacheEnabled": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetIsFusionOutputCacheEnabled": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": -1
+   }
+  },
+  "GetLeftOffset": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetLinkedItems": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  },
+  "GetMarkerByCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkerCustomData": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetMarkers": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetMediaPoolItem": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "clip-a-1080x1920-30p-6s.mov"
+   }
+  },
+  "GetNodeGraph": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetOutputBlanking": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 0,
+    "sample": {},
+    "type": "table"
+   }
+  },
+  "GetProperties": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 32,
+    "type": "table"
+   }
+  },
+  "GetRightOffset": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetSelectedTakeIndex": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetSourceAudioChannelMapping": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{}}"
+   }
+  },
+  "GetSourceEndFrame": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 179
+   }
+  },
+  "GetSourceEndTime": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 6
+   }
+  },
+  "GetSourceStartFrame": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetSourceStartTime": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetSpeed": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "Percentage": 100,
+     "PitchCorrection": true
+    },
+    "type": "table"
+   }
+  },
+  "GetStart": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 108000
+   }
+  },
+  "GetStereoConvergenceValues": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": {
+     "0": 0
+    },
+    "type": "table"
+   }
+  },
+  "GetStereoLeftFloatingWindowParams": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": {
+     "0": {
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "top": 0
+     }
+    },
+    "type": "table"
+   }
+  },
+  "GetStereoRightFloatingWindowParams": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": {
+     "0": {
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "top": 0
+     }
+    },
+    "type": "table"
+   }
+  },
+  "GetTakeByIndex": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetTakesCount": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 0
+   }
+  },
+  "GetTrackTypeAndIndex": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 3,
+    "sample": [
+     "video",
+     1
+    ],
+    "type": "table"
+   }
+  },
+  "GetType": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "video"
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "b8856e3a-08d1-4f3d-abeb-64beb2578ee3"
+   }
+  },
+  "GetUseTimelineForOutputBlanking": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": true
+   }
+  },
+  "GetVersionNameList": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "Version 1"
+    ],
+    "type": "table"
+   }
+  },
+  "GetVoiceIsolationState": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  }
+ },
+ "ColorGroup": {
+  "GetClipsInTimeline": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "probe-group"
+   }
+  },
+  "GetPostClipNodeGraph": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetPreClipNodeGraph": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  }
+ },
+ "Folder": {
+  "GetClipList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetIsFolderStale": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "boolean",
+    "value": false
+   }
+  },
+  "GetName": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "Master"
+   }
+  },
+  "GetSubFolderList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  },
+  "GetUniqueId": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "f367423a-cc2d-4c4a-8b7a-082b6841c093"
+   }
+  }
+ },
+ "Gallery": {
+  "GetAlbumName": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": "Stills 1"
+   }
+  },
+  "GetCurrentStillAlbum": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "userdata"
+   }
+  },
+  "GetGalleryPowerGradeAlbums": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetGalleryStillAlbums": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "<userdata>"
+    ],
+    "type": "table"
+   }
+  }
+ },
+ "GalleryStillAlbum": {
+  "GetLabel": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  },
+  "GetStills": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  }
+ },
+ "Graph": {
+  "GetLUT": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": ""
+   }
+  },
+  "GetNodeCacheMode": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": -1
+   }
+  },
+  "GetNodeLabel": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "string",
+    "value": ""
+   }
+  },
+  "GetNumNodes": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "type": "number",
+    "value": 1
+   }
+  },
+  "GetToolsInNode": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "type": "nil"
+   }
+  }
+ },
+ "MediaStorage": {
+  "GetCloneStatus": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": {
+     "CompletionPercentage": 100,
+     "JobStatus": "Complete"
+    },
+    "type": "table"
+   }
+  },
+  "GetFileList": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  },
+  "GetMountedVolumeList": {
+   "args": 0,
+   "ok": true,
+   "result": {
+    "n": 2,
+    "sample": [
+     "~/Documents/My Story"
+    ],
+    "type": "table"
+   }
+  },
+  "GetSubFolderList": {
+   "args": 1,
+   "ok": true,
+   "result": {
+    "n": 1,
+    "sample": [],
+    "type": "table"
+   }
+  }
+ }
+}

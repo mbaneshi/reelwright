@@ -1,0 +1,191 @@
+[
+ {
+  "text": "یک",
+  "startMs": 0,
+  "endMs": 240,
+  "timestampMs": 120,
+  "confidence": null
+ },
+ {
+  "text": " جمله",
+  "startMs": 240,
+  "endMs": 490,
+  "timestampMs": 365,
+  "confidence": null
+ },
+ {
+  "text": " به",
+  "startMs": 490,
+  "endMs": 660,
+  "timestampMs": 575,
+  "confidence": null
+ },
+ {
+  "text": " Claude",
+  "startMs": 660,
+  "endMs": 990,
+  "timestampMs": 825,
+  "confidence": null
+ },
+ {
+  "text": " Code",
+  "startMs": 990,
+  "endMs": 1240,
+  "timestampMs": 1115,
+  "confidence": null
+ },
+ {
+  "text": " می‌دی؛",
+  "startMs": 1240,
+  "endMs": 1660,
+  "timestampMs": 1450,
+  "confidence": null
+ },
+ {
+  "text": " پشتش",
+  "startMs": 1660,
+  "endMs": 2160,
+  "timestampMs": 1910,
+  "confidence": null
+ },
+ {
+  "text": " چند",
+  "startMs": 2160,
+  "endMs": 2430,
+  "timestampMs": 2295,
+  "confidence": null
+ },
+ {
+  "text": " قدم",
+  "startMs": 2430,
+  "endMs": 2780,
+  "timestampMs": 2605,
+  "confidence": null
+ },
+ {
+  "text": " اتفاق",
+  "startMs": 2780,
+  "endMs": 3310,
+  "timestampMs": 3045,
+  "confidence": null
+ },
+ {
+  "text": " می‌افته؟",
+  "startMs": 3310,
+  "endMs": 3980,
+  "timestampMs": 3645,
+  "confidence": null
+ },
+ {
+  "text": " مستندات",
+  "startMs": 3980,
+  "endMs": 4680,
+  "timestampMs": 4330,
+  "confidence": null
+ },
+ {
+  "text": " اسمش",
+  "startMs": 4680,
+  "endMs": 5100,
+  "timestampMs": 4890,
+  "confidence": null
+ },
+ {
+  "text": " رو",
+  "startMs": 5100,
+  "endMs": 5280,
+  "timestampMs": 5190,
+  "confidence": null
+ },
+ {
+  "text": " گذاشته",
+  "startMs": 5280,
+  "endMs": 5890,
+  "timestampMs": 5585,
+  "confidence": null
+ },
+ {
+  "text": " حلقهٔ",
+  "startMs": 5890,
+  "endMs": 6300,
+  "timestampMs": 6095,
+  "confidence": null
+ },
+ {
+  "text": " agentic:",
+  "startMs": 6300,
+  "endMs": 7000,
+  "timestampMs": 6650,
+  "confidence": null
+ },
+ {
+  "text": " سه",
+  "startMs": 7000,
+  "endMs": 7340,
+  "timestampMs": 7170,
+  "confidence": null
+ },
+ {
+  "text": " مرحله.",
+  "startMs": 7340,
+  "endMs": 8200,
+  "timestampMs": 7770,
+  "confidence": null
+ },
+ {
+  "text": " جمع",
+  "startMs": 8200,
+  "endMs": 8480,
+  "timestampMs": 8340,
+  "confidence": null
+ },
+ {
+  "text": " کردن",
+  "startMs": 8480,
+  "endMs": 8840,
+  "timestampMs": 8660,
+  "confidence": null
+ },
+ {
+  "text": " context،",
+  "startMs": 8840,
+  "endMs": 9540,
+  "timestampMs": 9190,
+  "confidence": null
+ },
+ {
+  "text": " انجام",
+  "startMs": 9540,
+  "endMs": 10210,
+  "timestampMs": 9875,
+  "confidence": null
+ },
+ {
+  "text": " کار،",
+  "startMs": 10210,
+  "endMs": 10640,
+  "timestampMs": 10425,
+  "confidence": null
+ },
+ {
+  "text": " و",
+  "startMs": 10640,
+  "endMs": 10920,
+  "timestampMs": 10780,
+  "confidence": null
+ },
+ {
+  "text": " بررسی",
+  "startMs": 10920,
+  "endMs": 11590,
+  "timestampMs": 11255,
+  "confidence": null
+ },
+ {
+  "text": " نتیجه.",
+  "startMs": 11590,
+  "endMs": 12300,
+  "timestampMs": 11945,
+  "confidence": null
+ }
+]

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"command","type":"string","label":"Command typed at the prompt","default":"claude"},
+  {"id":"badge","type":"string","label":"Persian badge","default":"دمو"},
+  {"id":"lines","type":"string","label":"Lines JSON [{phase,text,hold}]","default":"[]"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #win { position: absolute; left: 5%; right: 5%; top: 24%; height: 50%; border-radius: calc(var(--u) * 28); background: #121212;
+         border: calc(var(--u) * 2) solid rgba(242,240,234,.12); box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 120) rgba(0,0,0,.6); overflow: hidden; }
+  #bar { height: calc(var(--u) * 64); display: flex; align-items: center; gap: calc(var(--u) * 14); padding: 0 calc(var(--u) * 28); background: #1c1c1c; }
+  #bar i { width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%; display: block; }
+  #body { padding: calc(var(--u) * 36) calc(var(--u) * 40); font-family: var(--mono); font-size: calc(var(--u) * 34); line-height: 1.75; color: var(--paper); direction: ltr; }
+  .ln { white-space: pre; opacity: 0; }
+  .tag { font-weight: 700; margin-right: .6em; }
+  .gather { color: var(--blue); } .action { color: var(--gold); } .verify { color: var(--teal); }
+  .fail { color: var(--coral); } .pass { color: var(--teal); }
+  .dot { color: var(--gold); margin-right: .5em; }
+  #cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em; background: var(--gold); margin-left: .1em; }
+  #badge { position: absolute; top: 17%; right: 5%; height: calc(var(--u) * 70); font-family: var(--fa); font-size: calc(var(--u) * 32); }
+  #phase { position: absolute; left: 5%; right: 5%; top: 78%; height: 8%; display: flex; justify-content: center; gap: calc(var(--u) * 20); font-family: var(--ui); font-weight: 800; font-size: calc(var(--u) * 30); letter-spacing: .08em; }
+  #phase span { padding: calc(var(--u) * 14) calc(var(--u) * 26); height: fit-content; border-radius: 999px; border: calc(var(--u) * 3) solid rgba(242,240,234,.15); color: rgba(242,240,234,.4); }
+  #phase span.on { color: var(--ink); background: var(--c); border-color: var(--c); box-shadow: 0 0 calc(var(--u) * 30) var(--c); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <div id="badge" class="pill clip" dir="rtl" data-start="0" data-duration="14" data-track-index="2"></div>
+  <div id="win" class="clip" data-start="0" data-duration="14" data-track-index="1">
+    <div id="bar"><i style="background:#E47A5B"></i><i style="background:#E5B53B"></i><i style="background:#6CC5B2"></i></div>
+    <div id="body"><div id="prompt"><span style="color:var(--teal)">❯ </span><span id="typed"></span><span id="cursor"></span></div></div>
+  </div>
+  <div id="phase" class="clip" data-start="0" data-duration="14" data-track-index="3">
+    <span id="p-gather" style="--c:var(--blue)">GATHER</span><span id="p-action" style="--c:var(--gold)">ACTION</span><span id="p-verify" style="--c:var(--teal)">VERIFY</span>
+  </div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const lines = JSON.parse(v.lines);
+  const $ = (id) => document.getElementById(id);
+  $("badge").textContent = v.badge;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#win", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+  tl.fromTo("#badge", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.2);
+  // Typing: one character per 45 ms, each a timeline set so any seek lands on the right text.
+  const cmd = v.command; let t = 0.7;
+  for (let i = 1; i <= cmd.length; i++) tl.set($("typed"), { textContent: cmd.slice(0, i) }, t + i * 0.045);
+  t += cmd.length * 0.045 + 0.5;
+  // Cursor blinks until the command is submitted, then disappears.
+  for (let b = 0; b < t; b += 0.5) tl.set($("cursor"), { opacity: Math.round(b / 0.5) % 2 ? 0 : 1 }, b);
+  tl.set($("cursor"), { opacity: 0 }, t);
+  const tagged = { gather: "[gather]", action: "[action]", verify: "[verify]" };
+  let lastPhase = null;
+  lines.forEach((l) => {
+    const el = document.createElement("div"); el.className = "ln";
+    if (tagged[l.phase]) {
+      const tag = document.createElement("span"); tag.className = "tag " + l.phase; tag.textContent = tagged[l.phase];
+      const dot = document.createElement("span"); dot.className = "dot"; dot.textContent = "⏺";
+      const txt = document.createElement("span"); txt.textContent = l.text;
+      el.append(tag, dot, txt);
+    } else { el.classList.add(l.phase); el.textContent = "  " + l.text; }
+    $("body").appendChild(el);
+    tl.fromTo(el, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, t);
+    if (tagged[l.phase] && l.phase !== lastPhase) {
+      if (lastPhase) tl.set("#p-" + lastPhase, { className: "" }, t);
+      tl.set("#p-" + l.phase, { className: "on" }, t);
+      lastPhase = l.phase;
+    }
+    t += l.hold;
+  });
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

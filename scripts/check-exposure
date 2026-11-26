@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Host-side exposure check (#325, P1.0): nothing mytodo runs may answer on a non-loopback address.
+#
+#   scripts/check-exposure        # exit 0 = PASS, 1 = something is reachable off-host
+#
+# Probes every port mytodo owns on each of this host's LAN and tailnet IPv4 addresses, and checks
+# that `tailscale serve` maps none of them. The CI guard (apps/web/src/loopback.test.ts) checks the
+# config files; this checks the running machine, so it also catches a container or service started
+# outside the repo's config. Run at every P1 milestone gate and nightly (infra/launchd/db-backup.sh).
+set -uo pipefail
+
+PORTS=(47913 2000 5432 6543 8000 8088)
+# On macOS `tailscale` is usually a shell alias for the app binary, invisible to a bash script, so
+# resolve it explicitly. A missing CLI is a FAIL, not a skip: an unchecked serve is how :47913 and
+# :8000 stayed on the tailnet.
+TS="${TAILSCALE_BIN:-$(command -v tailscale || true)}"
+[ -z "$TS" ] && [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ] && TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+fail=0
+log() { echo "$(date -u +%FT%TZ) check-exposure: $*"; }
+
+addrs=()
+while read -r a; do [ -n "$a" ] && addrs+=("$a"); done < <(
+  ifconfig 2>/dev/null | awk '/inet /{print $2}' | grep -vE '^127\.' | sort -u
+)
+[ -n "$TS" ] && ts="$("$TS" ip -4 2>/dev/null || true)" && [ -n "$ts" ] \
+  && [[ ! " ${addrs[*]} " =~ " $ts " ]] && addrs+=("$ts")
+[ ${#addrs[@]} -gt 0 ] || { log "no non-loopback addresses found (offline?) — nothing to probe"; }
+
+for a in "${addrs[@]}"; do
+  for p in "${PORTS[@]}"; do
+    if nc -z -G 2 "$a" "$p" >/dev/null 2>&1; then
+      log "FAIL $a:$p is reachable"; fail=1
+    fi
+  done
+done
+
+if [ -z "$TS" ]; then
+  log "FAIL tailscale CLI not found — cannot verify serve mappings (set TAILSCALE_BIN)"; fail=1
+else
+  serve="$("$TS" serve status 2>/dev/null || true)"
+  for p in "${PORTS[@]}"; do
+    if grep -qE "(:$p \\(tailnet|127\\.0\\.0\\.1:$p([^0-9]|$))" <<<"$serve"; then
+      log "FAIL tailscale serve maps port $p"; fail=1
+    fi
+  done
+fi
+
+if [ "$fail" = 0 ]; then
+  log "PASS: ports ${PORTS[*]} unreachable on ${addrs[*]:-<none>}; no tailscale serve mapping"
+fi
+exit "$fail"

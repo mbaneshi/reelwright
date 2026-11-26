@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"seconds","type":"number","label":"Length","default":45.6},
+  {"id":"hook","type":"string","label":"Hook","default":"قلاب"},
+  {"id":"chips","type":"string","label":"Chips line","default":"a ← b ← c"},
+  {"id":"takeaway","type":"string","label":"Takeaway","default":"نتیجه"},
+  {"id":"quote","type":"string","label":"Source quote (EN)","default":"quote"},
+  {"id":"endcard","type":"string","label":"End card","default":"قسمت بعد"},
+  {"id":"badge","type":"string","label":"Demo badge","default":"دمو"},
+  {"id":"words","type":"string","label":"Caption words JSON [{w,s,e}]","default":"[]"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<script src="captions.js"></script>
+<style>
+  /* EP02 rebuilt from its real assets (#323): voice.wav, loop.mp4 (Blender), demo.mp4 (VHS), music.wav,
+     stills task.png / last.png / demo-last.png. The cut list is fixed in this template; media never time-stretches. */
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .blurbg { filter: blur(calc(var(--u) * 40)) brightness(.55); transform: scale(1.1); }
+  /* The loop sits at 84% with a feathered edge so captions clear REPEAT and DONE. */
+  .framed { position: absolute; left: 8%; top: 2%; width: 84%; height: 84%; object-fit: cover;
+            -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 78%, transparent 100%); }
+  .band { position: absolute; left: 6%; right: 6%; top: 5%; height: 15%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 22); direction: rtl; }
+  .title { font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 96); line-height: 1.25; white-space: nowrap; }
+  .chip-row { font-family: var(--fa); font-weight: 800; font-size: calc(var(--u) * 54); color: var(--paper); white-space: nowrap; direction: rtl; }
+  .src { font-family: var(--ui); font-size: calc(var(--u) * 26); color: rgba(242,240,234,.6); direction: ltr; }
+  #badge { position: absolute; top: 3%; right: 5%; height: calc(var(--u) * 70); font-family: var(--fa); font-size: calc(var(--u) * 32); }
+  #take { top: 2%; height: 19%; }
+  #take .title { font-size: calc(var(--u) * 120); }
+  #quote { font-family: var(--display); font-style: italic; font-size: calc(var(--u) * 44); color: var(--gold-hi); direction: ltr; }
+  #end { top: 26%; height: 30%; gap: calc(var(--u) * 40); }
+  #cap { position: absolute; left: 6%; right: 12%; top: 71%; height: 11%; text-align: center; font-family: var(--fa); font-weight: 800;
+         font-size: calc(var(--u) * 62); line-height: 1.5; direction: rtl; }
+  .page { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }
+  .ltr { display: inline-flex; direction: ltr; }
+  .w { display: inline-block; margin: 0 .14em; color: var(--paper); opacity: .6; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+  .w.on { color: var(--gold); opacity: 1; }
+  .w.done { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+  <!-- Track 0–2: pictures. -->
+  <img id="bgA" class="full blurbg clip" src="task.png" data-start="0" data-duration="30.38" data-track-index="0">
+  <img id="taskStill" class="framed clip" src="task.png" data-start="0" data-duration="4.5" data-track-index="1">
+  <video id="loopV" class="framed clip" src="loop.mp4" data-start="4.5" data-duration="7.5" data-media-start="0.5" muted playsinline data-track-index="1"></video>
+  <img id="lastStill" class="framed clip" src="last.png" data-start="12.0" data-duration="2.7" data-track-index="1">
+  <video id="demoV" class="full clip" src="demo.mp4" data-start="14.7" data-duration="14.32" muted playsinline data-track-index="1"></video>
+  <img id="demoStill" class="full clip" src="demo-last.png" data-start="29.02" data-duration="1.36" data-track-index="1">
+  <img id="bgB" class="full blurbg clip" src="last.png" data-start="30.38" data-duration="9.08" data-track-index="0">
+  <img id="takeStill" class="framed clip" src="last.png" data-start="30.38" data-duration="9.08" data-track-index="1">
+  <div id="endBg" class="wash clip" data-start="39.46" data-duration="6.14" data-track-index="0"></div>
+  <!-- Track 3: overlays. -->
+  <div id="hookBand" class="band clip" data-start="0" data-duration="4.5" data-track-index="3"><div id="hook" class="title candy"></div></div>
+  <div id="chipBand" class="band clip" data-start="4.5" data-duration="10.2" data-track-index="3"><div id="chips" class="chip-row"></div><div class="src">How Claude Code works · code.claude.com/docs</div></div>
+  <div id="badge" class="pill clip" dir="rtl" data-start="14.7" data-duration="15.68" data-track-index="3"></div>
+  <div id="take" class="band clip" data-start="30.38" data-duration="9.08" data-track-index="3"><div id="takeaway" class="title candy"></div><div id="quote"></div></div>
+  <div id="end" class="band clip" data-start="39.46" data-duration="6.14" data-track-index="3"><div class="pill" style="font-family:var(--fa);font-size:calc(var(--u)*34)">قسمت بعد · ۳</div><div id="endcard" class="title candy"></div><div class="src">mbaneshi.ir</div></div>
+  <div id="cap" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="4"></div>
+  <audio id="vo" class="clip" src="voice.wav" data-start="0" data-duration="__DURATION__" data-volume="1"></audio>
+  <audio id="music" class="clip" src="music.wav" data-start="0" data-duration="__DURATION__" data-volume="0.10"></audio>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  // EP02 cut list (from the production record, 4-exports/README.md). These constants also appear as
+  // static clip timing above; they are reviewed template code, not row data.
+  const T = __DURATION__, c = { loopPlay: 4.5, loopHold: 12.0, demo: 14.7, takeaway: 30.38, end: 39.46 }, words = JSON.parse(v.words);
+  const $ = (id) => document.getElementById(id);
+  // Clip timing is static HTML matching `c`:
+  // the Blender loop never stretches (first frame held through the hook, plays 0.5–8.0 s, last
+  // frame held); the demo plays at 1×, then holds its last frame.
+  $("hook").textContent = v.hook; $("chips").textContent = v.chips; $("badge").textContent = v.badge;
+  $("takeaway").textContent = v.takeaway; $("quote").textContent = "“" + v.quote + "”"; $("endcard").textContent = v.endcard;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#hook", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.1);
+  tl.fromTo("#chips", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, c.loopPlay + 0.14);
+  tl.fromTo("#badge", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, c.demo + 0.1);
+  tl.fromTo("#takeaway", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, c.takeaway + 0.1);
+  tl.fromTo("#quote", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, c.takeaway + 5.9);
+  tl.fromTo("#end .pill", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.45 }, c.end + 0.1);
+  tl.fromTo("#endcard", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, c.end + 0.3);
+  HFCaptions.mount(tl, $("cap"), words);
+  // Music ducking probe: the bed sits at 0.10 under the voice and rises to 0.45 once the voice ends.
+  const voiceEnd = words[words.length - 1].e;
+  tl.fromTo("#music", { volume: 0.10 }, { volume: 0.45, duration: 0.8, ease: "power1.inOut", immediateRender: false }, voiceEnd + 0.1);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

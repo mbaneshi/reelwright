@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"title","type":"string","label":"Title","default":"عنوان"},
+  {"id":"rows","type":"string","label":"Rows JSON [{label,value}]","default":"[{\"label\":\"a\",\"value\":1},{\"label\":\"b\",\"value\":2}]"},
+  {"id":"source","type":"string","label":"Source line","default":"منبع"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #panel { position: absolute; left: 7%; right: 7%; top: 18%; bottom: 18%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 34); direction: rtl; }
+  #title { font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 78); line-height: 1.3; margin-bottom: calc(var(--u) * 30); }
+  .row { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: calc(var(--u) * 24); }
+  .label { font-family: var(--fa); font-weight: 700; font-size: calc(var(--u) * 36); color: var(--paper); direction: rtl; text-align: right; }
+  .track { position: relative; height: calc(var(--u) * 64); border-radius: 999px; background: rgba(242,240,234,.06); }
+  .bar { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--candy); background-size: 200% 100%; transform-origin: right center; }
+  .num { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--fa); font-weight: 800; font-size: calc(var(--u) * 40); color: var(--paper); white-space: nowrap; }
+  #source { font-family: var(--fa); font-size: calc(var(--u) * 26); color: rgba(242,240,234,.55); margin-top: calc(var(--u) * 30); direction: rtl; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <div id="panel" class="clip" data-start="0" data-duration="7" data-track-index="1">
+    <div id="title" class="candy"></div>
+    <div id="rows"></div>
+    <div id="source"></div>
+  </div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const rows = JSON.parse(v.rows);
+  const max = Math.max(...rows.map((r) => r.value));
+  const fa = (n) => Math.round(n).toLocaleString("fa-IR");
+  document.getElementById("title").textContent = v.title;
+  document.getElementById("source").textContent = v.source;
+  const host = document.getElementById("rows");
+  host.style.display = "flex"; host.style.flexDirection = "column"; host.style.gap = "calc(var(--u) * 30)";
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+  rows.forEach((r, i) => {
+    const row = document.createElement("div"); row.className = "row";
+    const label = document.createElement("div"); label.className = "label"; label.textContent = r.label;
+    const track = document.createElement("div"); track.className = "track";
+    const bar = document.createElement("div"); bar.className = "bar";
+    const pct = Math.max(0.04, r.value / max);
+    bar.style.width = pct * 100 + "%";
+    const num = document.createElement("div"); num.className = "num"; num.textContent = fa(0);
+    // The number rides just past the end of its bar (left of it, in RTL).
+    num.style.right = `calc(${pct * 100}% + calc(var(--u) * 18))`;
+    if (pct > 0.8) { num.style.right = "auto"; num.style.left = "calc(var(--u) * 22)"; num.style.color = "var(--ink)"; }
+    track.append(bar, num); row.append(label, track); host.appendChild(row);
+    const t = 0.7 + i * 0.28, counter = { n: 0 };
+    tl.fromTo(row, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, t);
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power3.out" }, t + 0.1);
+    tl.fromTo(counter, { n: 0 }, { n: r.value, duration: 1.4, ease: "power3.out", onUpdate: () => { num.textContent = fa(counter.n); } }, t + 0.1);
+  });
+  tl.fromTo("#source", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.6);
+  tl.fromTo(".bar", { backgroundPosition: "0% 0%" }, { backgroundPosition: "100% 0%", duration: 4, ease: "none", immediateRender: false }, 3);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

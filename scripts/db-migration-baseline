@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Baseline drizzle's migration tracking on a DB whose migrations were applied by hand (#290, P0.2).
+#
+#   scripts/db-migration-baseline verify <last-idx>   # build a scratch DB from migrations 0..last-idx,
+#                                                     # diff its schema with live; exit 1 on any diff
+#   scripts/db-migration-baseline apply  <last-idx>   # verify again, then record 0..last-idx as applied
+#
+# Why: `drizzle.__drizzle_migrations` exists but is empty, so the migrator would replay from 0000
+# (CREATE SCHEMA "tasks" → fails, or worse, half-applies). drizzle-orm's migrator only reads the newest
+# row's created_at and applies every journal entry whose `when` is greater (pg-core/dialect.js), so the
+# baseline is one row per applied entry with hash = sha256(file) and created_at = journal `when`,
+# exactly what the migrator itself would have written.
+#
+# Safety: `apply` refuses unless (a) the tracking table is empty, (b) the schema diff is empty, and
+# (c) a verified backup newer than 60 minutes exists (scripts/db-backup). It prints the rollback SQL
+# and saves it next to the backup.
+set -euo pipefail
+source "$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/lib/data-root.sh"
+
+mode="${1:-}"; last="${2:-}"
+[[ "$mode" =~ ^(verify|apply)$ && "$last" =~ ^[0-9]+$ ]] || { echo "usage: $0 verify|apply <last-idx>" >&2; exit 2; }
+
+REPO="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+MIG="$REPO/packages/db/migrations"
+LIVE="${DB_CONTAINER:-supabase-db}"
+BACKUPS="${BACKUP_ROOT:-$REELWRIGHT_DATA_DIR/backups/db}"
+SCHEMAS=(-n public -n tasks -n chat -n content)
+work="$(mktemp -d)"; name="mytodo-migcheck-$$"
+cleanup() { docker rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$work"; }
+trap cleanup EXIT
+
+# Journal entries 0..last as "idx<TAB>tag<TAB>when".
+python3 - "$MIG/meta/_journal.json" "$last" > "$work/entries.tsv" <<'PY'
+import json, sys
+j = json.load(open(sys.argv[1])); last = int(sys.argv[2])
+es = [e for e in j["entries"] if e["idx"] <= last]
+assert [e["idx"] for e in es] == list(range(last + 1)), "journal indices are not contiguous"
+for e in es: print(f'{e["idx"]}\t{e["tag"]}\t{e["when"]}')
+PY
+
+echo "== build scratch DB from migrations 0..$last"
+image="$(docker inspect "$LIVE" --format '{{.Config.Image}}')"
+docker run -d --name "$name" -e POSTGRES_PASSWORD="$(openssl rand -hex 16)" "$image" >/dev/null
+for _ in $(seq 1 60); do docker exec "$name" pg_isready -U postgres -h localhost -q 2>/dev/null && break; sleep 2; done
+sleep 3
+while IFS=$'\t' read -r idx tag when; do
+  docker exec -i "$name" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < "$MIG/$tag.sql" >/dev/null \
+    || { echo "migration $tag failed on a fresh DB" >&2; exit 1; }
+done < "$work/entries.tsv"
+
+echo "== diff schema (public, tasks, chat, content) live vs migrations"
+norm() { grep -vE '^--|^SET |^SELECT pg_catalog.set_config|^\\(un)?restrict ' | sed '/^$/d'; }
+docker exec "$LIVE" pg_dump -U supabase_admin -d postgres --schema-only "${SCHEMAS[@]}" | norm > "$work/live.sql"
+docker exec "$name" pg_dump -U supabase_admin -d postgres --schema-only "${SCHEMAS[@]}" | norm > "$work/mig.sql"
+if ! diff "$work/live.sql" "$work/mig.sql"; then
+  echo "SCHEMA DIFFERS — not baselining. Explain every line above first." >&2; exit 1
+fi
+echo "schema identical ($(wc -l < "$work/live.sql" | tr -d ' ') lines)"
+
+[ "$mode" = verify ] && exit 0
+
+echo "== preconditions for apply"
+n="$(docker exec "$LIVE" psql -U supabase_admin -d postgres -Atc 'select count(*) from drizzle.__drizzle_migrations')"
+[ "$n" = 0 ] || { echo "tracking table already has $n rows — refusing" >&2; exit 1; }
+latest="$(cat "$BACKUPS/LATEST")"
+age=$(( $(date +%s) - $(stat -f %m "$latest/SHA256SUMS") ))
+[ "$age" -lt 3600 ] || { echo "latest backup is ${age}s old — run scripts/db-backup first" >&2; exit 1; }
+(cd "$latest" && shasum -a 256 -c SHA256SUMS >/dev/null) || { echo "latest backup fails its checksums" >&2; exit 1; }
+echo "tracking table empty; backup $latest is ${age}s old and verified"
+
+{
+  echo "begin;"
+  while IFS=$'\t' read -r idx tag when; do
+    hash="$(shasum -a 256 "$MIG/$tag.sql" | cut -d' ' -f1)"
+    echo "insert into drizzle.__drizzle_migrations (hash, created_at) values ('$hash', $when); -- $tag"
+  done < "$work/entries.tsv"
+  echo "commit;"
+} > "$work/baseline.sql"
+whens="$(cut -f3 "$work/entries.tsv" | paste -sd, -)"
+echo "delete from drizzle.__drizzle_migrations where created_at in ($whens);" > "$latest/baseline-rollback.sql"
+cp "$work/baseline.sql" "$latest/baseline-applied.sql"
+
+docker exec -i "$LIVE" psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < "$work/baseline.sql"
+echo "== baselined: $(docker exec "$LIVE" psql -U supabase_admin -d postgres -Atc 'select count(*) from drizzle.__drizzle_migrations') rows"
+echo "rollback SQL: $latest/baseline-rollback.sql"

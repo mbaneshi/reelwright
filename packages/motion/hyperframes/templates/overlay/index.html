@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"title","type":"string","label":"Name / title","default":"عنوان"},
+  {"id":"subtitle","type":"string","label":"Subtitle","default":"زیرعنوان"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  /* Transparent: no page background, no wash. Render with --format webm or mov to keep alpha. */
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: transparent; --u: calc(min(100vw, 100vh) / 1080); }
+  #lt { position: absolute; right: 6%; bottom: 20%; width: 70%; height: 16%; direction: rtl; }
+  #plate { position: absolute; inset: 0; border-radius: calc(var(--u) * 36); background: rgba(26,26,26,.82);
+           border: calc(var(--u) * 2) solid rgba(242,240,234,.14); box-shadow: 0 calc(var(--u) * 20) calc(var(--u) * 60) rgba(0,0,0,.45); transform-origin: right center; opacity: 0; }
+  #accent { position: absolute; right: 0; top: 18%; bottom: 18%; width: calc(var(--u) * 10); border-radius: 999px; background: var(--candy); }
+  #title { position: absolute; right: 7%; top: 16%; font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 66); white-space: nowrap; }
+  #sub { position: absolute; right: 7%; bottom: 16%; font-family: var(--fa); font-weight: 600; font-size: calc(var(--u) * 32); color: var(--paper); opacity: .85; white-space: nowrap; direction: rtl; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+  <div id="lt" class="clip" data-start="0" data-duration="5" data-track-index="1">
+    <div id="plate"></div><div id="accent"></div>
+    <div id="title" class="candy"></div><div id="sub"></div>
+  </div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  document.getElementById("title").textContent = v.title;
+  document.getElementById("sub").textContent = v.subtitle;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#plate", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.2);
+  tl.fromTo("#accent", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.out" }, 0.45);
+  tl.fromTo("#title", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.55);
+  tl.fromTo("#sub", { opacity: 0, x: 30 }, { opacity: 0.85, x: 0, duration: 0.45, ease: "power2.out" }, 0.75);
+  tl.to(["#title", "#sub", "#accent"], { opacity: 0, duration: 0.3 }, 4.2);
+  tl.to("#plate", { scaleX: 0, opacity: 0, duration: 0.4, ease: "power2.in" }, 4.4);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

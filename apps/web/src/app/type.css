@@ -1,0 +1,16 @@
+/* Geist-style type scale, named by use + px size (spec §4.2). Mono variants are for metadata only. */
+@utility text-heading-32 { font-family: var(--font-heading); font-size: 2rem; line-height: 2.5rem; font-weight: 600; }
+@utility text-heading-24 { font-family: var(--font-heading); font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+@utility text-heading-20 { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.625rem; font-weight: 600; }
+@utility text-heading-16 { font-family: var(--font-heading); font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+@utility text-label-14 { font-size: 0.875rem; line-height: 1.25rem; }
+@utility text-label-13 { font-size: 0.8125rem; line-height: 1rem; }
+@utility text-label-12 { font-size: 0.75rem; line-height: 1rem; }
+@utility text-label-13-mono { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1rem; }
+@utility text-label-12-mono { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; }
+@utility text-copy-16 { font-size: 1rem; line-height: 1.5rem; }
+@utility text-copy-14 { font-size: 0.875rem; line-height: 1.375rem; }
+@utility text-copy-13 { font-size: 0.8125rem; line-height: 1.25rem; }
+@utility text-copy-13-mono { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.25rem; }
+@utility text-button-14 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+@utility text-button-12 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }

@@ -1,0 +1,1 @@
+[{ "name": "ep02-loop", "nodes": ["GATHER CONTEXT", "TAKE ACTION", "VERIFY RESULTS"], "center": "TASK", "exit": "DONE", "repeat": "REPEAT", "caption": "جمع کن، عمل کن، بررسی کن" }]

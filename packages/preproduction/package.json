@@ -1,0 +1,16 @@
+{
+  "name": "@reelwright/preproduction",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@reelwright/db": "workspace:^",
+    "@reelwright/media": "workspace:^",
+    "@reelwright/models": "workspace:^",
+    "drizzle-orm": "^0.36.0",
+    "zod": "4.5.4"
+  }
+}

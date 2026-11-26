@@ -1,0 +1,1 @@
+ALTER TABLE "content"."obs_templates" ALTER COLUMN "source_overrides" SET DEFAULT '[]'::jsonb;

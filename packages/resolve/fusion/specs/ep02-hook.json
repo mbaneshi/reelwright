@@ -1,0 +1,88 @@
+{
+  "version": 0,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 90
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "kind": "background",
+      "color": "ink",
+      "motion": [
+        {
+          "preset": "stagger",
+          "of": [
+            "pill",
+            "title"
+          ],
+          "step_frames": 8,
+          "then": {
+            "preset": "scale_pop",
+            "from_frame": 0,
+            "to_frame": 18,
+            "from": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "pill",
+      "kind": "rect",
+      "center": [
+        0.5,
+        0.905
+      ],
+      "size": [
+        0.58,
+        0.05
+      ],
+      "radius": 1,
+      "color": "gold",
+      "glow": 0.5,
+      "label": {
+        "text": "Claude Code از صفر تا agent · قسمت ۲",
+        "font": {
+          "family": "Vazirmatn",
+          "style": "Bold"
+        },
+        "size": 0.065,
+        "color": "ink"
+      },
+      "motion": [
+        {
+          "preset": "fade",
+          "from_frame": 0,
+          "to_frame": 12
+        },
+        {
+          "preset": "rise",
+          "from_frame": 0,
+          "to_frame": 12,
+          "distance": 0.02
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "text": "یک جمله، چند قدم؟",
+      "font": {
+        "family": "Vazirmatn",
+        "style": "ExtraBold"
+      },
+      "size": 0.16,
+      "center": [
+        0.5,
+        0.8
+      ],
+      "color": "candy",
+      "box": [
+        0.7,
+        0.075
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "failed": {
+    "hardChecksFail": true,
+    "hardErrorsInclude": [
+      "slide 0: states a number but has no factIds",
+      "slide 5: en body is 33 words (max 30)",
+      "slide 5: fa body is 40 words (max 30)",
+      "slide 5: states a number but has no factIds",
+      "en hashtags: 11",
+      "fa hashtags: 10"
+    ],
+    "critic": { "verdict": "revise", "maxScore": { "hook": 2 } }
+  },
+  "fresh": { "hardChecksFail": false, "critic": { "verdict": "pass" } }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@reelwright/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./client.ts",
+    "./admin": "./admin.ts",
+    "./identity": "./identity/index.ts",
+    "./testing": "./testing.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.36.0",
+    "postgres": "^3.4.4",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.28.0"
+  }
+}

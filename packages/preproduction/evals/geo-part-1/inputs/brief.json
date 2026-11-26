@@ -1,0 +1,28 @@
+{
+  "cta": "Follow the series: GEO from zero (6 parts, weekly) / «GEO از صفر» را دنبال کنید. Before Part 2, try the self-check template: ask ChatGPT and Perplexity 5 questions your customers actually ask, run each one 2–3 times (answers change between runs), and note whether you're named, linked, or absent. End with this open loop: 'Next: how do AI engines choose whom to cite? (Part 2)' / «قسمت بعد: موتورهای هوش مصنوعی چه کسی را برای ارجاع انتخاب می‌کنند؟ (قسمت ۲)»",
+  "tone": "Calm, clear, myth-busting, and practical. Use plain-language explanation built on a before/after contrast (ten blue links → one answer with a few citations). No 'SEO is dead' alarmism and no hype. Every number comes with its source, date, and context, so the post earns credibility instead of borrowing fear. It should feel like a confident teacher opening a series. The Persian version should be natural and idiomatic, not a literal translation.",
+  "formats": [
+    "carousel",
+    "post"
+  ],
+  "message": "People increasingly get an answer, not a list. Being cited in that answer is the new visibility.",
+  "audience": "Creators, marketers, and small-business owners (English- and Persian-speaking) who learned SEO-era thinking ('rank on page one, win the click') and still judge their search visibility by ranking position and traffic. They haven't yet updated their mental model for Google AI Overviews/AI Mode, ChatGPT search, and Perplexity.",
+  "brandRules": [
+    "No text inside AI-generated images. Every word, number, label, and logo-like element is added by templates.",
+    "Bilingual EN + FA. Produce both versions, with RTL-correct Persian layout in templates and Persian numerals where appropriate.",
+    "Factual claims come only from the research facts (f1–f8). Cite the source and date for each number used.",
+    "Name the series and part in the hook area and in the caption: 'GEO from zero — Part 1/6: Search changed: from 10 links to one answer' / «GEO از صفر — قسمت 1 از ۶».",
+    "Single takeaway only: people increasingly get an answer, not a list; being cited in that answer is the new visibility. Every slide or frame must serve it.",
+    "Lead with the ranked-vs-cited split (Seer Q3 2025: cited brands got 35% higher organic CTR, 0.70% vs 0.52%; f5), not just the click drop.",
+    "If using click-drop numbers, give exact context. Ahrefs: position-1 CTR about 7.3% (Dec 2023) vs about 1.6% (Dec 2025) when an AI Overview appears, from 300k keywords (f3). Pew: 8% vs 15% clicks, 900 U.S. adults, March 2025 (f1). Do not mix the dates of the 34.5% and 58% Ahrefs studies.",
+    "Frame the 1% in-summary click rate (Pew, f2) as 'a citation works more like brand exposure than a traffic source'. This seeds the measurement thread: count appearances, not just visits.",
+    "Note that CTR also fell 41% on queries without AI Overviews (Seer, f4) to justify checking several engines (ChatGPT, Perplexity), not just Google.",
+    "Measurement thread for Part 1: invite viewers to ask ChatGPT and Perplexity 5 questions their customers ask and note whether they appear (named / linked / absent). Stress that one run isn't enough because answers vary.",
+    "Never claim personal results or data the creator has not produced. Present the self-check as a method or template, not as creator findings.",
+    "If the Princeton GEO '40%' figure is mentioned at all, state it correctly: a controlled-simulator lab benchmark (10,000 queries), not live ChatGPT or Google results (f8). Otherwise leave it for a later part.",
+    "Any Persian-specific claim (e.g., Persian queries drawing on a smaller source pool) must be framed as a hypothesis for viewers to test, not as fact.",
+    "Do not use the Chegg or Penske Media lawsuits; they are unverified in this research.",
+    "User counts (f6, f7) may appear only with a 'so what' for small businesses, never as a standalone list.",
+    "Avoid already-posted clichés: 'SEO is dead / Google is dying', generic GEO-vs-SEO tables, 'top 10 GEO tactics' listicles, and zero-click explainers with no next step."
+  ]
+}

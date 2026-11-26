@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Adapted from the HyperFrames catalog block `code-diff` (registry hyperframes:block, Apache-2.0,
+     installed with `hyperframes add code-diff`, sha256 aff96dad…b201). Kept: its LCS line diff and
+     collapse/expand timing. Changed for #323: GSAP vendored (the block loads it from a CDN); author-time
+     Shiki tokens replaced by row data + a small reviewed tokenizer; HTML-string gutter replaced by DOM building;
+     brand tokens instead of github-dark; portrait 1080×1920 with a Persian title. -->
+<html lang="fa" data-composition-variables='[
+  {"id":"title","type":"string","label":"Persian title","default":"عنوان"},
+  {"id":"file","type":"string","label":"File name","default":"file.ts"},
+  {"id":"before","type":"string","label":"Lines before (JSON array)","default":"[\"a\"]"},
+  {"id":"after","type":"string","label":"Lines after (JSON array)","default":"[\"b\"]"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #title { position: absolute; left: 6%; right: 6%; top: 14%; height: 9%; display: flex; align-items: center; justify-content: center;
+           font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 84); }
+  #editor { position: absolute; left: 3%; right: 3%; top: 30%; height: 30%; border-radius: calc(var(--u) * 26); background: #121212;
+            border: calc(var(--u) * 2) solid rgba(242,240,234,.12); box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 120) rgba(0,0,0,.6); overflow: hidden; }
+  .titlebar { height: calc(var(--u) * 64); display: flex; align-items: center; gap: calc(var(--u) * 14); padding: 0 calc(var(--u) * 26); background: #1c1c1c;
+              font-family: var(--mono); font-size: calc(var(--u) * 26); color: rgba(242,240,234,.55); }
+  .titlebar i { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; display: block; }
+  .titlebar b { color: var(--gold); font-weight: 600; margin-left: calc(var(--u) * 14); }
+  #surface { position: relative; padding: calc(var(--u) * 30) calc(var(--u) * 18); font-family: var(--mono); font-size: calc(var(--u) * 23); color: var(--paper); direction: ltr; }
+  .diff-line { display: block; line-height: calc(var(--u) * 46); height: calc(var(--u) * 46); white-space: pre; overflow: hidden; padding-left: calc(var(--u) * 12); }
+  .diff-sign { display: inline-block; width: calc(var(--u) * 26); color: rgba(242,240,234,.25); }
+  .diff-del { background: rgba(228,122,91,.14); box-shadow: inset calc(var(--u) * 4) 0 var(--coral); }
+  .diff-add { background: rgba(108,197,178,.14); box-shadow: inset calc(var(--u) * 4) 0 var(--teal); }
+  .diff-del .diff-sign { color: var(--coral); } .diff-add .diff-sign { color: var(--teal); }
+  .k { color: var(--gold); } .s { color: var(--teal); } .n { color: var(--coral); } .c { color: rgba(242,240,234,.4); } .p { color: var(--paper); }
+  #legend { position: absolute; left: 6%; right: 6%; top: 63%; height: 5%; display: flex; justify-content: center; gap: calc(var(--u) * 24); direction: rtl;
+            font-family: var(--fa); font-weight: 700; font-size: calc(var(--u) * 34); }
+  #legend span { padding: calc(var(--u) * 10) calc(var(--u) * 26); border-radius: 999px; height: fit-content; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <div id="title" class="candy fa clip" dir="rtl" data-start="0" data-duration="6" data-track-index="2"></div>
+  <div id="editor" class="clip" data-start="0" data-duration="6" data-track-index="1">
+    <div class="titlebar"><i style="background:#E47A5B"></i><i style="background:#E5B53B"></i><i style="background:#6CC5B2"></i><b id="file"></b></div>
+    <div id="surface"></div>
+  </div>
+  <div id="legend" class="clip" data-start="0" data-duration="6" data-track-index="3">
+    <span style="background:rgba(228,122,91,.18);color:var(--coral)">− حذف</span><span style="background:rgba(108,197,178,.18);color:var(--teal)">+ اضافه</span>
+  </div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const $ = (id) => document.getElementById(id);
+  $("title").textContent = v.title; $("file").textContent = v.file;
+  const u = Math.min(+$("root").dataset.width, +$("root").dataset.height) / 1080, LH = 46 * u;
+
+  // Tokenizer (reviewed): keywords, strings, numbers, comments; everything else plain. Output is
+  // {text, cls} pieces that become textContent spans — row text never becomes markup.
+  const KW = /^(export|function|const|let|var|return|if|else|throw|new|import|from|await|async|for|of|in|type|interface)\b/;
+  function tokenize(line) {
+    const out = []; let s = line;
+    while (s.length) {
+      let m;
+      if ((m = s.match(/^\/\/.*/))) out.push({ t: m[0], c: "c" });
+      else if ((m = s.match(/^("[^"]*"|'[^']*'|`[^`]*`)/))) out.push({ t: m[0], c: "s" });
+      else if ((m = s.match(/^\d+(\.\d+)?/))) out.push({ t: m[0], c: "n" });
+      else if ((m = s.match(KW))) out.push({ t: m[0], c: "k" });
+      else if ((m = s.match(/^[A-Za-z_$][\w$]*/))) out.push({ t: m[0], c: "p" });
+      else m = [s[0]], out.push({ t: s[0], c: "p" });
+      s = s.slice(m[0].length);
+    }
+    return out;
+  }
+
+  // LCS line diff (from the block).
+  function lineDiff(a, b) {
+    const n = a.length, m = b.length, dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const ops = []; let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { ops.push({ type: "same", line: b[j] }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) ops.push({ type: "del", line: a[i++] });
+      else ops.push({ type: "add", line: b[j++] });
+    }
+    while (i < n) ops.push({ type: "del", line: a[i++] });
+    while (j < m) ops.push({ type: "add", line: b[j++] });
+    return ops;
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+  tl.fromTo("#editor", { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0);
+  const ops = lineDiff(JSON.parse(v.before), JSON.parse(v.after)), dels = [], adds = [];
+  for (const op of ops) {
+    const ln = document.createElement("div");
+    ln.className = "diff-line" + (op.type === "del" ? " diff-del" : op.type === "add" ? " diff-add" : "");
+    const sign = document.createElement("span"); sign.className = "diff-sign"; sign.textContent = op.type === "del" ? "-" : op.type === "add" ? "+" : " ";
+    ln.appendChild(sign);
+    for (const tok of tokenize(op.line)) { const s = document.createElement("span"); s.className = tok.c; s.textContent = tok.t; ln.appendChild(s); }
+    $("surface").appendChild(ln);
+    if (op.type === "del") dels.push(ln); if (op.type === "add") adds.push(ln);
+  }
+  // Timing from the block: removed lines collapse, then added lines expand, staggered.
+  const DEL = 0.55, ADD = 0.6, atDel = 0.45 + 0.45 + 0.6, atAdd = atDel + DEL + 0.25;
+  dels.forEach((el, k) => tl.fromTo(el, { height: LH, opacity: 1 }, { height: 0, opacity: 0, duration: DEL, ease: "power2.inOut" }, atDel + k * 0.08));
+  adds.forEach((el, k) => tl.fromTo(el, { height: 0, opacity: 0 }, { height: LH, opacity: 1, duration: ADD, ease: "power2.out" }, atAdd + k * 0.12));
+  tl.fromTo("#legend", { opacity: 0 }, { opacity: 1, duration: 0.4 }, atDel);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

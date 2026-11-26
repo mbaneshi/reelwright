@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"words","type":"string","label":"Words JSON [{w,s,e}]","default":"[]"},
+  {"id":"audio","type":"string","label":"Voice file","default":"voice.wav"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<script src="captions.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #cap { position: absolute; left: 6%; right: 14%; bottom: 22%; height: 20%; text-align: center; font-family: var(--fa); font-weight: 800;
+         font-size: calc(min(100vw, 100vh) * 0.068); line-height: 1.5; direction: rtl; }
+  .page { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }
+  .ltr { display: inline-flex; direction: ltr; }
+  .w { display: inline-block; margin: 0 .14em; color: var(--paper); opacity: .55; }
+  .w.on { color: var(--gold); opacity: 1; }
+  .w.done { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+  <div class="wash"></div>
+  <!-- #cap needs an explicit height: a zero-height clip is culled by the renderer. -->
+  <div id="cap" class="clip" data-start="0" data-duration="12" data-track-index="1"></div>
+  <audio id="vo" class="clip" src="voice.wav" data-start="0" data-duration="12" data-volume="1"></audio>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const words = JSON.parse(v.words);
+  const tl = gsap.timeline({ paused: true });
+  HFCaptions.mount(tl, document.getElementById("cap"), words);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

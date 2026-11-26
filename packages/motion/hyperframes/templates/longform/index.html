@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Long-form load probe (#323 ambition ladder). Every frame changes (orbit, gradient pan, timecode,
+     progress) so HyperFrames' static-frame dedup can't flatter the timing; EP02 captions and voice
+     loop every 45.6 s. Voice clips are static HTML (media timing can't be set from script); four
+     cover up to 182.4 s. -->
+<html lang="fa" data-composition-variables='[
+  {"id":"seconds","type":"number","label":"Length","default":180},
+  {"id":"words","type":"string","label":"Caption words JSON [{w,s,e}]","default":"[]"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<script src="captions.js"></script>
+<style>
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #field { position: absolute; inset: 0; }
+  .dot { position: absolute; left: 50%; top: 40%; width: calc(var(--u) * 40); height: calc(var(--u) * 40); margin: calc(var(--u) * -20); border-radius: 50%; }
+  #tc { position: absolute; left: 6%; right: 6%; top: 8%; height: 6%; display: flex; justify-content: center; align-items: center; font-family: var(--mono); font-size: calc(var(--u) * 54); color: var(--gold); }
+  #bar { position: absolute; left: 6%; right: 6%; top: 88%; height: calc(var(--u) * 10); border-radius: 999px; background: rgba(242,240,234,.1); overflow: hidden; }
+  #fill { position: absolute; inset: 0; background: var(--candy); transform-origin: left center; }
+  #cap { position: absolute; left: 6%; right: 12%; top: 66%; height: 12%; text-align: center; font-family: var(--fa); font-weight: 800; font-size: calc(var(--u) * 62); line-height: 1.5; direction: rtl; }
+  .page { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }
+  .ltr { display: inline-flex; direction: ltr; }
+  .w { display: inline-block; margin: 0 .14em; color: var(--paper); opacity: .6; }
+  .w.on { color: var(--gold); opacity: 1; } .w.done { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+  <div class="wash clip" data-start="0" data-duration="__DURATION__" data-track-index="0" id="wash"></div>
+  <div id="field" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1"></div>
+  <div id="tc" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="2"></div>
+  <div id="bar" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="2"><div id="fill"></div></div>
+  <div id="cap" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="3"></div>
+  <audio id="vo0" class="clip" src="voice.wav" data-start="0" data-duration="45.6" data-volume="1"></audio>
+  <audio id="vo1" class="clip" src="voice.wav" data-start="45.6" data-duration="45.6" data-volume="1"></audio>
+  <audio id="vo2" class="clip" src="voice.wav" data-start="91.2" data-duration="45.6" data-volume="1"></audio>
+  <audio id="vo3" class="clip" src="voice.wav" data-start="136.8" data-duration="45.6" data-volume="1"></audio>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const T = __DURATION__, LOOP = 45.6, words = JSON.parse(v.words);
+  const u = Math.min(+document.getElementById("root").dataset.width, +document.getElementById("root").dataset.height) / 1080;
+  const tones = ["#F2C95A", "#E47A5B", "#C97FB6", "#A48BCE", "#6BA2DA", "#6CC5B2"], dots = [];
+  for (let i = 0; i < 24; i++) { const d = document.createElement("div"); d.className = "dot"; d.style.background = tones[i % 6]; document.getElementById("field").appendChild(d); dots.push(d); }
+  const tl = gsap.timeline({ paused: true });
+  for (let k = 0; k * LOOP < T; k++) HFCaptions.mount(tl, document.getElementById("cap"), words.filter((w) => k * LOOP + w.e < T), { offset: k * LOOP });
+  const clock = { t: 0 }, tc = document.getElementById("tc");
+  tl.fromTo(clock, { t: 0 }, { t: T, duration: T, ease: "none", onUpdate: () => {
+    const t = clock.t;
+    dots.forEach((d, i) => { const a = t * (0.4 + (i % 4) * 0.12) + i * 0.7, r = (180 + (i % 5) * 60) * u; d.style.transform = `translate(${(Math.cos(a) * r).toFixed(2)}px, ${(Math.sin(a) * r * 0.8).toFixed(2)}px) scale(${(0.6 + 0.4 * Math.sin(t * 1.7 + i)).toFixed(3)})`; });
+    const s = Math.floor(t), f = Math.floor((t - s) * 30);
+    tc.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}:${String(f).padStart(2, "0")}`;
+  } }, 0);
+  tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: T, ease: "none" }, 0);
+  tl.fromTo("#wash", { x: 0 }, { x: 0, duration: T, ease: "none", onUpdate: function () { document.getElementById("wash").style.transform = `translate(${(Math.sin(this.time() * 0.3) * 60 * u).toFixed(2)}px, 0)`; } }, 0);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

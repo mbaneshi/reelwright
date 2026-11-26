@@ -1,0 +1,12 @@
+{
+  "name": "@reelwright/obs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./client.ts"
+  },
+  "dependencies": {
+    "obs-websocket-js": "^5.0.8"
+  }
+}

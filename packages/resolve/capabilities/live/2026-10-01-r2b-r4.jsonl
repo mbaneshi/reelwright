@@ -1,0 +1,44 @@
+{"t":"2026-10-01T10:03:00.660Z","case":"r0_1_env","phase":"sent","timeout_s":30}
+{"t":"2026-10-01T10:03:00.731Z","case":"r0_1_env","phase":"reply","ok":true,"ms":11,"error":null,"result":{"is_scratch":true,"jit":"LuaJIT 2.1.1785558812","lua":"Lua 5.1","page":"edit","product":"DaVinci Resolve","project":"rr-scratch-107","studio":false,"timeline":"r3-audio","timeline_count":3,"version":"21.1.0.17"}}
+{"t":"2026-10-01T10:03:59.091Z","case":"r2b_00_select","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.349Z","case":"r2b_00_select","phase":"reply","ok":true,"ms":174,"error":null,"result":{"before":"r3-audio","comps":1,"current":"r2-fusion","set":true,"tools":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text"]}}
+{"t":"2026-10-01T10:03:59.396Z","case":"r2b_01_key_create","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.444Z","case":"r2b_01_key_create","phase":"reply","ok":true,"ms":7,"error":null,"result":{"after":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey"],"animated_before":false,"before":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text"]}}
+{"t":"2026-10-01T10:03:59.471Z","case":"r2b_02_key_modifier","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.539Z","case":"r2b_02_key_modifier","phase":"reply","ok":true,"ms":4,"error":null,"result":{"connected_to":"BezierSpline","returned":true}}
+{"t":"2026-10-01T10:03:59.566Z","case":"r2b_03_key_set","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.608Z","case":"r2b_03_key_set","phase":"reply","ok":true,"ms":2,"error":null,"result":{}}
+{"t":"2026-10-01T10:03:59.633Z","case":"r2b_04_key_read","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.701Z","case":"r2b_04_key_read","phase":"reply","ok":true,"ms":2,"error":null,"result":{"input_keyframes":[1,2],"tool_keyframes":[0,179.9999],"v0":0.1,"v15":0.5,"v30":0.9}}
+{"t":"2026-10-01T10:03:59.727Z","case":"r2b_05_del_create","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.770Z","case":"r2b_05_del_create","phase":"reply","ok":true,"ms":12,"error":null,"result":{"after":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bDel","R2bKey","R2bKeyTopLeftRed"],"before":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed"],"exists":true}}
+{"t":"2026-10-01T10:03:59.795Z","case":"r2b_06_del_delete","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.836Z","case":"r2b_06_del_delete","phase":"reply","ok":true,"ms":9,"error":null,"result":{"after":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed"],"before":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bDel","R2bKey","R2bKeyTopLeftRed"],"exists":false}}
+{"t":"2026-10-01T10:03:59.862Z","case":"r2b_07_del_verify","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:03:59.958Z","case":"r2b_07_del_verify","phase":"reply","ok":true,"ms":5,"error":null,"result":{"exists":false,"tools":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed"]}}
+{"t":"2026-10-01T10:03:59.987Z","case":"r2b_08_undo_mutate","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:00.082Z","case":"r2b_08_undo_mutate","phase":"reply","ok":true,"ms":17,"error":null,"result":{"after":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed","R2bUndo"],"before":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed"],"exists":true}}
+{"t":"2026-10-01T10:04:00.110Z","case":"r2b_09_undo_undo","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:00.205Z","case":"r2b_09_undo_undo","phase":"reply","ok":true,"ms":13,"error":null,"result":{"after":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed"],"before":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed","R2bUndo"],"bg_red":0.25,"exists":false}}
+{"t":"2026-10-01T10:04:00.232Z","case":"r2b_10_setting_save","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:00.328Z","case":"r2b_10_setting_save","phase":"reply","ok":true,"ms":17,"error":null,"result":{"exists":true,"green":0.6,"path":"~/Movies/resolve-capability-fixtures/exports/r2b-fixture.setting","returned":true,"tools":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed","R2bSet"]}}
+{"t":"2026-10-01T10:04:00.354Z","case":"r2b_11_setting_loadinto","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:00.450Z","case":"r2b_11_setting_loadinto","phase":"reply","ok":true,"ms":22,"error":null,"result":{"green_after":0.6,"green_before":0,"name_after":"R2bLoad","returned":true,"tools":["MediaIn1","MediaOut1","R2Bg","R2Merge","R2Text","R2bKey","R2bKeyTopLeftRed","R2bLoad","R2bSet"]}}
+{"t":"2026-10-01T10:04:12.408Z","case":"r2b_12_textplus_wire","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:12.451Z","case":"r2b_12_textplus_wire","phase":"reply","ok":true,"ms":17,"error":null,"result":{"returned":{"bg":true,"fg":true,"out":true},"size":0.2,"text":"R2B TEXT","wiring":{"bg":"R2Merge","fg":"R2Text","mediaout":"R2TextMerge"}}}
+{"t":"2026-10-01T10:04:20.595Z","case":"r4b_frame","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:21.211Z","case":"r4b_frame","phase":"reply","ok":true,"ms":574,"error":null,"result":{"exists":true,"exported":true,"moved":true,"page_after":"edit","page_before":"edit","path":"~/Movies/resolve-capability-fixtures/exports/r4b-frame.png","playhead":"01:00:00:10","target":"01:00:00:10"}}
+{"t":"2026-10-01T10:04:31.171Z","case":"r4a_00_select","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:31.398Z","case":"r4a_00_select","phase":"reply","ok":true,"ms":153,"error":null,"result":{"current":"r3-audio","end":108180,"item":"clip-a-1080x1920-30p-6s.mov","page":"edit","set":true,"start":108000,"tl_start":108000,"volume":-4.1000000000000005}}
+{"t":"2026-10-01T10:04:31.440Z","case":"r4a_01_normalize","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:31.489Z","case":"r4a_01_normalize","phase":"reply","ok":true,"ms":4,"error":null,"result":{"after":14.700000000000001,"before":-4.1000000000000005,"returned":true}}
+{"t":"2026-10-01T10:04:31.515Z","case":"r4a_02_format","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:31.821Z","case":"r4a_02_format","phase":"reply","ok":true,"ms":213,"error":null,"result":{"after":{"codec":"H264","format":"mp4"},"before":{"codec":"H264","format":"mov"},"page_after":"deliver","page_before":"edit","returned":true}}
+{"t":"2026-10-01T10:04:31.861Z","case":"r4a_03_job","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:32.064Z","case":"r4a_03_job","phase":"reply","ok":true,"ms":150,"error":null,"result":{"job":{"AudioBitDepth":32,"AudioCodec":"aac","AudioSampleRate":48000,"ClipStartFrame":1,"EncodingProfile":"Auto","ExportAlpha":false,"FormatHeight":1920,"FormatWidth":1080,"FrameRate":"30","IsExportAudio":true,"IsExportVideo":true,"JobId":"1e1fe2f5-0a73-44f3-9631-c5bb10c8bf17","MarkIn":108000,"MarkOut":108089,"MultiPassEncode":false,"NetworkOptimization":false,"OutputFilename":"r4a-audio.mp4","PixelAspectRatio":1,"PresetName":"Custom","RenderJobName":"Job 1","RenderMode":"Single clip","TargetDir":"~/Movies/resolve-capability-fixtures/renders","TimelineName":"r3-audio","TimelineStartTimecode":"01:00:00:00","VideoCodec":"H.264","VideoFormat":"MP4"},"job_id":"1e1fe2f5-0a73-44f3-9631-c5bb10c8bf17","page":"deliver","settings_returned":true}}
+{"t":"2026-10-01T10:04:32.107Z","case":"r4a_04_start","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:32.341Z","case":"r4a_04_start","phase":"reply","ok":true,"ms":170,"error":null,"result":{"in_progress":true,"job_id":"1e1fe2f5-0a73-44f3-9631-c5bb10c8bf17","returned":true}}
+{"t":"2026-10-01T10:04:40.014Z","case":"r4a_05_status","phase":"sent","timeout_s":30}
+{"t":"2026-10-01T10:04:40.082Z","case":"r4a_05_status","phase":"reply","ok":true,"ms":4,"error":null,"result":{"file":"~/Movies/resolve-capability-fixtures/renders/r4a-audio.mp4","in_progress":false,"page":"deliver","status":{"CompletionPercentage":100,"JobStatus":"Complete","TimeTakenToRenderInMs":1284}}}
+{"t":"2026-10-01T10:04:47.539Z","case":"r4a_06_cleanup","phase":"sent","timeout_s":60}
+{"t":"2026-10-01T10:04:47.686Z","case":"r4a_06_cleanup","phase":"reply","ok":true,"ms":77,"error":null,"result":{"deleted":true,"jobs_left":0,"page_after":"edit","page_before":"deliver"}}

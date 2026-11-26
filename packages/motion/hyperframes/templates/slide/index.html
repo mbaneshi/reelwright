@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"eyebrow","type":"string","label":"Eyebrow","default":"سری"},
+  {"id":"title","type":"string","label":"Title","default":"عنوان"},
+  {"id":"body","type":"string","label":"Body","default":"متن"},
+  {"id":"index","type":"number","label":"Slide number","default":1},
+  {"id":"total","type":"number","label":"Slide count","default":5}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1350">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  /* A 4:5 carousel still (1080×1350): one 1 s hold rendered as a png-sequence at --fps 1. */
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); --u: calc(min(100vw, 100vh) / 1080); }
+  #card { position: absolute; inset: 7%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 44); direction: rtl; }
+  #eyebrow { align-self: flex-start; font-family: var(--fa); font-size: calc(var(--u) * 32); }
+  #title { font-family: var(--fa); font-weight: 900; font-size: calc(var(--u) * 112); line-height: 1.25; }
+  #body { font-family: var(--fa); font-weight: 500; font-size: calc(var(--u) * 46); line-height: 1.75; color: var(--paper); opacity: .9; }
+  #foot { position: absolute; left: 7%; right: 7%; bottom: 6%; display: flex; justify-content: space-between; align-items: center; direction: rtl; }
+  #dots { display: flex; gap: calc(var(--u) * 14); }
+  #dots i { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 999px; background: rgba(242,240,234,.2); display: block; }
+  #dots i.on { width: calc(var(--u) * 54); background: var(--gold); }
+  #brand { font-family: var(--ui); font-weight: 700; font-size: calc(var(--u) * 28); color: rgba(242,240,234,.6); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1350">
+  <div class="wash"></div>
+  <div id="card" class="clip" data-start="0" data-duration="1" data-track-index="1">
+    <div id="eyebrow" class="pill"></div><div id="title" class="candy"></div><div id="body"></div>
+  </div>
+  <div id="foot" class="clip" data-start="0" data-duration="1" data-track-index="2"><div id="dots"></div><div id="brand">mbaneshi.ir</div></div>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  document.getElementById("eyebrow").textContent = v.eyebrow;
+  document.getElementById("title").textContent = v.title;
+  document.getElementById("body").textContent = v.body;
+  const dots = document.getElementById("dots");
+  for (let i = 1; i <= v.total; i++) { const d = document.createElement("i"); if (i === v.index) d.className = "on"; dots.appendChild(d); }
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#card", { opacity: 1 }, 0);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

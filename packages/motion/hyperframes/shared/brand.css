@@ -1,0 +1,30 @@
+/* mbaneshi brand for HyperFrames templates (#323). Tokens v3 values; the real look comes from
+   mbaneshi-ir-site/src/styles/global.css (candy text, glow wash, brand chip, gold pill).
+   Static recipes only: every motion is a GSAP tween on the paused timeline (determinism). */
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --ink: #1A1A1A; --ink-2: #2A2A2A; --ink-3: #3A3A3A; --paper: #F2F0EA; --mist: #B8B8B8;
+  --gold: #E5B53B; --gold-hi: #F2C95A; --coral: #E47A5B; --pink: #C97FB6; --purple: #A48BCE; --blue: #6BA2DA; --teal: #6CC5B2;
+  --candy: linear-gradient(100deg, #F2C95A 0%, #E47A5B 22%, #C97FB6 45%, #A48BCE 62%, #6BA2DA 80%, #6CC5B2 100%);
+  --fa: "Vazirmatn", "Inter", sans-serif; --ui: "Inter", "Vazirmatn", sans-serif; --display: "Fraunces", serif; --mono: "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.candy { background: var(--candy); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+.wash { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(38rem 22rem at 20% 30%, rgba(228,122,91,.28), transparent 65%),
+    radial-gradient(34rem 22rem at 70% 20%, rgba(107,162,218,.28), transparent 65%),
+    radial-gradient(30rem 20rem at 55% 85%, rgba(201,127,182,.22), transparent 65%),
+    radial-gradient(28rem 18rem at 90% 70%, rgba(108,197,178,.22), transparent 65%);
+  filter: blur(24px); }
+.pill { display: inline-flex; align-items: center; gap: .4em; border-radius: 999px; padding: .35em 1em;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--ink); font-weight: 800;
+  box-shadow: 0 0 28px rgba(229,181,59,.45), inset 0 1px 0 rgba(255,255,255,.45); }
+.chip { border-radius: 10px; padding: .45em .9em; color: #fff; font-weight: 800; letter-spacing: .02em;
+  box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+.card { background: var(--ink-2); border-radius: 18px; border: 1px solid rgba(229,181,59,.35); }
+.fa { font-family: var(--fa); direction: rtl; unicode-bidi: plaintext; }
+.mono { font-family: var(--mono); direction: ltr; }

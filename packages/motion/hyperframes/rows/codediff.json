@@ -1,0 +1,20 @@
+[
+ {
+  "name": "ep02-diff",
+  "title": "اصلاح، بعد دوباره تست",
+  "file": "src/cart/pricing.ts",
+  "before": [
+   "export function applyDiscount(total: number, pct: number) {",
+   "  const off = total * pct;",
+   "  return total - off;",
+   "}"
+  ],
+  "after": [
+   "export function applyDiscount(total: number, pct: number) {",
+   "  if (pct < 0 || pct > 1) throw new RangeError(\"pct\");",
+   "  const off = Math.round(total * pct * 100) / 100;",
+   "  return total - off;",
+   "}"
+  ]
+ }
+]

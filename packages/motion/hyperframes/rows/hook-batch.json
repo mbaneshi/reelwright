@@ -1,0 +1,5 @@
+[
+ { "name": "ep01-hook", "title": "جواب می‌دهد یا کار می‌کند؟", "label": "Claude Code از صفر تا agent · قسمت ۱", "accent": "coral" },
+ { "name": "ep02-hook", "title": "یک جمله، چند قدم؟", "label": "Claude Code از صفر تا agent · قسمت ۲", "accent": "gold" },
+ { "name": "ep03-hook", "title": "context چطور پر می‌شود؟", "label": "Claude Code از صفر تا agent · قسمت ۳", "accent": "teal" }
+]

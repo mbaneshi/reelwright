@@ -1,0 +1,427 @@
+[
+ {
+  "apis": [
+   "MediaPool.AddSubFolder",
+   "Folder.GetName",
+   "MediaPool.DeleteFolders"
+  ],
+  "executed": true,
+  "id": "bins.add_rename_delete",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "delete": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.SetCurrentFolder",
+   "MediaPool.GetCurrentFolder"
+  ],
+  "executed": true,
+  "id": "bins.current_folder",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.MoveClips",
+   "MediaPool.MoveFolders"
+  ],
+  "executed": true,
+  "id": "bins.move_clips_and_folders",
+  "kind": "reversible",
+  "returned": {
+   "move_clips": true,
+   "move_folders": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportMedia"
+  ],
+  "executed": true,
+  "id": "import.canonical_dict_form",
+  "kind": "reversible",
+  "note": "README canonical [{FilePath=...}] form",
+  "returned": 0,
+  "verified": false
+ },
+ {
+  "apis": [
+   "MediaPool.ImportMedia"
+  ],
+  "executed": true,
+  "id": "import.deprecated_paths_form",
+  "kind": "reversible",
+  "note": "deprecated list-of-paths form",
+  "returned": 1,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaStorage.AddItemListToMediaPool"
+  ],
+  "executed": true,
+  "id": "import.media_storage_dict",
+  "kind": "reversible",
+  "returned": 1,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportMedia"
+  ],
+  "executed": true,
+  "id": "import.image_sequence_range",
+  "kind": "reversible",
+  "note": "dict form with StartIndex/EndIndex",
+  "returned": 0,
+  "verified": false
+ },
+ {
+  "apis": [
+   "MediaStorage.GetMountedVolumeList",
+   "MediaStorage.GetSubFolderList",
+   "MediaStorage.GetFileList"
+  ],
+  "executed": true,
+  "id": "storage.browse",
+  "kind": "read-only",
+  "note": "paths outside Media Storage volumes list as empty",
+  "returned": {
+   "files": 1,
+   "outside_volume": 0,
+   "subfolders": 4,
+   "volumes": 1
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetMetadata",
+   "MediaPoolItem.GetMetadata"
+  ],
+  "executed": true,
+  "id": "clip.metadata_canonical",
+  "kind": "reversible",
+  "note": "keys=2",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetMetadata",
+   "MediaPoolItem.GetMetadata"
+  ],
+  "executed": true,
+  "id": "clip.metadata_deprecated",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetThirdPartyMetadata",
+   "MediaPoolItem.GetThirdPartyMetadata"
+  ],
+  "executed": true,
+  "id": "clip.third_party_metadata",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetClipProperty",
+   "MediaPoolItem.GetClipProperty"
+  ],
+  "executed": true,
+  "id": "clip.clip_property",
+  "kind": "reversible",
+  "note": "GetClipProperty() keys=263",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetClipColor",
+   "MediaPoolItem.GetClipColor",
+   "MediaPoolItem.ClearClipColor"
+  ],
+  "executed": true,
+  "id": "clip.color",
+  "kind": "reversible",
+  "returned": {
+   "clear": true,
+   "set": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.AddFlag",
+   "MediaPoolItem.GetFlagList",
+   "MediaPoolItem.ClearFlags"
+  ],
+  "executed": true,
+  "id": "clip.flags",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "clear": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.AddMarker",
+   "MediaPoolItem.GetMarkers",
+   "MediaPoolItem.UpdateMarkerCustomData",
+   "MediaPoolItem.GetMarkerCustomData",
+   "MediaPoolItem.DeleteMarkerAtFrame",
+   "MediaPoolItem.DeleteMarkersByColor"
+  ],
+  "executed": true,
+  "id": "clip.markers",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "del": true,
+   "del_all": true,
+   "update": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetMarkInOut",
+   "MediaPoolItem.GetMarkInOut",
+   "MediaPoolItem.ClearMarkInOut"
+  ],
+  "executed": true,
+  "id": "clip.mark_in_out",
+  "kind": "reversible",
+  "returned": {
+   "clear": true,
+   "got": {
+    "audio": {
+     "in": 10,
+     "out": 40
+    },
+    "video": {
+     "in": 10,
+     "out": 40
+    }
+   },
+   "set": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.SetName",
+   "MediaPoolItem.GetName"
+  ],
+  "cleanup": true,
+  "executed": true,
+  "id": "clip.name",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.GetAudioMapping",
+   "MediaPoolItem.SetAudioMapping"
+  ],
+  "executed": true,
+  "id": "clip.audio_mapping_21_1",
+  "kind": "reversible",
+  "note": "{\"embedded_audio_channels\":1,\"linked_audio\":{},\"track_mapping\":{\"1\":{\"channel_idx\":[1],\"mute\":false,\"type\":\"mono\"}}}",
+  "returned": {
+   "set": true,
+   "type": "string"
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.LinkProxyMedia",
+   "MediaPoolItem.UnlinkProxyMedia"
+  ],
+  "executed": true,
+  "id": "clip.proxy_link",
+  "kind": "reversible",
+  "note": "proxy path=~/Movies/resolve-capability-fixtures/proxy/clip-a-1080x1920-30p-6s.mov",
+  "returned": {
+   "link": true,
+   "unlink": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.ReplaceClip"
+  ],
+  "executed": true,
+  "id": "clip.replace",
+  "kind": "reversible",
+  "note": "~/Movies/resolve-capability-fixtures/clip-a-copy-1080x1920-30p-6s.mov",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPoolItem.GetUniqueId",
+   "MediaPool.SetSelectedClip",
+   "MediaPool.GetSelectedClips"
+  ],
+  "executed": true,
+  "id": "clip.unique_id_and_select",
+  "kind": "reversible",
+  "note": "GetSelectedClips returned table (selection may need the Media page in focus)",
+  "returned": {
+   "id": "52f1b002-70de-41d8-9d00-ae5cead9c5eb",
+   "selected_type": "table",
+   "set": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ExportMetadata"
+  ],
+  "executed": true,
+  "id": "pool.export_metadata",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Folder.Export"
+  ],
+  "executed": true,
+  "id": "pool.folder_export_drb",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.ImportFolderFromFile"
+  ],
+  "executed": true,
+  "id": "pool.import_folder_drb",
+  "kind": "reversible",
+  "note": "imported bin clips=6",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.RefreshFolders",
+   "Folder.GetIsFolderStale"
+  ],
+  "executed": true,
+  "id": "pool.refresh",
+  "kind": "read-only",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.UnlinkClips",
+   "MediaPool.RelinkClips"
+  ],
+  "executed": true,
+  "id": "pool.unlink_relink",
+  "kind": "reversible",
+  "note": "after unlink=OFFLINE - ",
+  "returned": {
+   "relink": true,
+   "unlink": true
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.GetClipMatteList",
+   "MediaPool.GetTimelineMatteList"
+  ],
+  "executed": true,
+  "id": "pool.matte_lists",
+  "kind": "read-only",
+  "returned": {
+   "clip": "table",
+   "timeline": "table"
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.AppendToTimeline"
+  ],
+  "executed": true,
+  "id": "pool.append_to_timeline_dict",
+  "kind": "reversible",
+  "note": "duration=29 (endFrame exclusive)",
+  "returned": 1,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.AppendToTimeline"
+  ],
+  "executed": true,
+  "id": "pool.append_to_timeline_list",
+  "kind": "reversible",
+  "note": "deprecated list form",
+  "returned": 1,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaPool.CreateMulticamClip"
+  ],
+  "executed": true,
+  "id": "pool.stereo_and_multicam_21_1",
+  "kind": "reversible",
+  "note": "clips created in bin=1",
+  "returned": {
+   "values_returned": 1
+  },
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaStorage.AddClipMattesToMediaPool"
+  ],
+  "executed": true,
+  "id": "storage.mattes_to_pool",
+  "kind": "reversible",
+  "returned": true,
+  "verified": true
+ },
+ {
+  "apis": [
+   "MediaStorage.SetCloneToolSettings",
+   "MediaStorage.GetCloneStatus"
+  ],
+  "executed": true,
+  "id": "storage.clone_settings_21_1",
+  "kind": "read-only",
+  "note": "clone not started (copies files); only status read",
+  "returned": {
+   "status": {
+    "CompletionPercentage": 100,
+    "JobStatus": "Complete"
+   }
+  },
+  "verified": true
+ }
+]

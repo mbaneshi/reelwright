@@ -1,0 +1,160 @@
+{
+  "format": "carousel",
+  "aspect": "4:5",
+  "concept": "Search changed from ten links to one answer, so being cited is the new visibility.",
+  "chip": "edit",
+  "slides": [
+    {
+      "index": 0,
+      "job": "hook",
+      "device": "title-hook",
+      "copy": {
+        "en": {
+          "head": "Search changed. From 10 links to one answer.",
+          "body": "Your customer just asked an AI a question. Were you in the answer?"
+        },
+        "fa": {
+          "head": "جست‌وجو عوض شد. از ۱۰ لینک به یک جواب.",
+          "body": "مشتری‌تان همین الان از هوش مصنوعی سؤالی پرسید. اسم شما در جواب بود؟"
+        }
+      },
+      "factIds": []
+    },
+    {
+      "index": 1,
+      "job": "proof",
+      "device": "stat-vs-stat",
+      "copy": {
+        "en": {
+          "head": "Ranked isn't cited. Cited brands win the click.",
+          "body": "0.52% organic CTR, not cited 0.70% organic CTR, cited in Google's AI Overview That's +35% for being inside the answer."
+        },
+        "fa": {
+          "head": "رتبه داشتن، منبع بودن نیست. منبعِ جواب، کلیک را می‌برد.",
+          "body": "۳۵٪ نرخ کلیکِ ارگانیکِ بیشتر برای برندهایی که در خلاصهٔ هوش مصنوعیِ گوگل منبع بودند"
+        }
+      },
+      "factIds": [
+        "f5"
+      ]
+    },
+    {
+      "index": 2,
+      "job": "reframe",
+      "device": "big-stat",
+      "copy": {
+        "en": {
+          "head": "A citation is exposure, not traffic.",
+          "body": "1% of visits clicked a link inside the AI summary Your analytics won't show the times you were named."
+        },
+        "fa": {
+          "head": "ارجاع یعنی دیده‌شدن، نه ترافیک.",
+          "body": "۱٪ از بازدیدها روی لینکِ داخلِ خلاصهٔ هوش مصنوعی کلیک شد آمارِ سایتتان دفعه‌هایی را که اسمتان آمده نشان نمی‌دهد."
+        }
+      },
+      "factIds": [
+        "f2"
+      ]
+    },
+    {
+      "index": 3,
+      "job": "proof",
+      "device": "stat-vs-stat",
+      "copy": {
+        "en": {
+          "head": "Your customers ask in more than one place.",
+          "body": "900M weekly ChatGPT users (Feb 2026) −41% Google CTR year on year, even without AI Overviews"
+        },
+        "fa": {
+          "head": "مشتری‌هایتان فقط در گوگل نمی‌پرسند.",
+          "body": "۹۰۰ میلیون کاربرِ هفتگیِ ChatGPT (فوریهٔ ۲۰۲۶) ۴۱٪ افتِ سالانهٔ نرخِ کلیکِ گوگل، حتی بدونِ خلاصهٔ هوش مصنوعی"
+        }
+      },
+      "factIds": [
+        "f7",
+        "f4"
+      ]
+    },
+    {
+      "index": 4,
+      "job": "reframe",
+      "device": "myth-vs-fact",
+      "copy": {
+        "en": {
+          "head": "The ‘40% boost’ is a lab result.",
+          "body": "WHAT YOU HEAR: +40%, guaranteed “GEO lifts visibility 40%.” WHAT IT WAS: A simulator 10,000 test queries in a controlled lab, not live ChatGPT or Google (KDD 2024)."
+        },
+        "fa": {
+          "head": "«۴۰٪ افزایش» نتیجهٔ آزمایشگاه است.",
+          "body": "آنچه می‌شنوید: ۴۰٪ تضمینی «GEO دیده‌شدن را ۴۰٪ بالا می‌برد.» آنچه واقعاً بود: یک شبیه‌ساز ۱۰ هزار پرسشِ آزمایشی در آزمایشگاه، نه ChatGPT یا گوگلِ واقعی (KDD 2024)."
+        }
+      },
+      "factIds": [
+        "f8"
+      ]
+    },
+    {
+      "index": 5,
+      "job": "how",
+      "device": "checklist",
+      "copy": {
+        "en": {
+          "head": "Are you in the answer? Check in 10 minutes.",
+          "body": "5 real customer questions Ask ChatGPT + Perplexity Repeat each 2–3× Note: named · linked · absent Why repeat? AI answers change on every run. Persian audience? Ask in Persian too and compare."
+        },
+        "fa": {
+          "head": "اسمتان در جواب هست؟ در ۱۰ دقیقه بسنجید.",
+          "body": "۵ سؤالِ واقعیِ مشتری پرسیدن از ChatGPT و Perplexity تکرارِ هر سؤال ۲ تا ۳ بار یادداشت: نام · لینک · غایب چرا تکرار؟ جوابِ هوش مصنوعی هر بار فرق می‌کند. مخاطبِ فارسی‌زبان؟ به فارسی هم بپرسید و مقایسه کنید."
+        }
+      },
+      "factIds": []
+    },
+    {
+      "index": 6,
+      "job": "cta",
+      "device": "cta-card",
+      "copy": {
+        "en": {
+          "head": "How do AI engines choose whom to cite?",
+          "body": "6 parts, one a week. Run your self-check before Part 2 lands. FOLLOW: Save this, then follow for Part 2."
+        },
+        "fa": {
+          "head": "هوش مصنوعی از چه کسی نقل می‌کند؟",
+          "body": "۶ قسمت، هر هفته یکی. پیش از قسمتِ ۲ خودسنجی‌تان را انجام دهید. دنبال کنید: این را ذخیره کنید و برای قسمت ۲ دنبال کنید."
+        }
+      },
+      "factIds": []
+    }
+  ],
+  "caption": {
+    "en": "GEO from zero — Part 1/6: Search changed: from 10 links to one answer\n\nMost of us still judge search by rank position and traffic. But people increasingly get an answer, not a list, and being cited in that answer is the new visibility.\n\nWhat the data says:\n• Seer Interactive, Q3 2025: brands cited inside a Google AI Overview got 35% higher organic CTR than uncited ones (0.70% vs 0.52%).\n• Pew Research, 900 U.S. adults, March 2025: only 1% of visits included a click on a link inside the AI summary. A citation works more like brand exposure than a traffic source, so count appearances, not just visits.\n• Seer: CTR fell 41% year over year even on queries without AI Overviews. And OpenAI said ChatGPT reached 900M weekly users (Feb 27, 2026). For a small business, that means checking more than one engine.\n\nMyth check: the 'up to 40%' GEO figure comes from a controlled simulator with 10,000 test queries (Princeton/IIT Delhi, KDD 2024). It wasn't measured on live ChatGPT or Google.\n\nThe self-check, before Part 2: ask ChatGPT and Perplexity 5 questions your customers actually ask. Run each one 2–3 times (answers change between runs), and note whether you're named, linked, or absent. Serving Persian speakers? Run the questions in Persian too, and test a hypothesis: Persian queries may draw on a smaller pool of sources.\n\nFollow the series: GEO from zero (6 parts, weekly).\nNext: how do AI engines choose whom to cite? (Part 2)",
+    "fa": "GEO از صفر — قسمت ۱ از ۶: جست‌وجو عوض شد؛ از ۱۰ لینک به یک جواب\n\nبیشترِ ما هنوز جایگاهمان در جست‌وجو را با رتبه و ترافیک می‌سنجیم. اما مردم بیشتر و بیشتر به‌جای فهرست لینک‌ها، یک جواب می‌گیرند. دیده‌شدنِ امروز یعنی در همان جواب به‌عنوان منبع از شما نام برده شود.\n\nداده‌ها چه می‌گویند:\n• Seer Interactive، سه‌ماههٔ سوم ۲۰۲۵: برندهایی که داخل AI Overview گوگل منبع جواب بودند، ۳۵٪ نرخ کلیک ارگانیک بیشتری داشتند (۰٫۷۰٪ در برابر ۰٫۵۲٪).\n• Pew، ۹۰۰ بزرگسال آمریکایی، مارس ۲۰۲۵: فقط در ۱٪ بازدیدها روی لینکِ داخل خلاصهٔ هوش مصنوعی کلیک شد. ارجاع بیشتر به دیده‌شدنِ برند کمک می‌کند تا به ترافیک؛ پس علاوه بر بازدیدها، تعداد دفعاتی را هم بشمارید که اسمتان در جواب آمده است.\n• Seer: نرخ کلیک حتی در پرسش‌های بدون AI Overview هم در یک سال ۴۱٪ افت کرد. OpenAI هم در ۲۷ فوریهٔ ۲۰۲۶ اعلام کرد ChatGPT به ۹۰۰ میلیون کاربر هفتگی رسیده است. برای یک کسب‌وکار کوچک یعنی باید بیش از یک موتور را بررسی کنید.\n\nافسانه یا واقعیت: عدد «تا ۴۰٪» در GEO از یک شبیه‌ساز کنترل‌شده با ۱۰ هزار پرسش آزمایشی آمده است (پرینستون و IIT دهلی، KDD ۲۰۲۴). این عدد در ChatGPT یا گوگلِ واقعی اندازه‌گیری نشده است.\n\nخودسنجی قبل از قسمت ۲: پنج سؤالی را که مشتری‌هایتان واقعاً می‌پرسند، از ChatGPT و Perplexity بپرسید. هر سؤال را ۲ تا ۳ بار تکرار کنید، چون جواب‌ها هر بار فرق می‌کنند. بعد یادداشت کنید که اسمتان آمده، لینکتان آمده یا نیستید. اگر مخاطب فارسی‌زبان دارید، سؤال‌ها را به فارسی هم بپرسید و این فرضیه را بیازمایید: شاید پرسش‌های فارسی از منابع کمتری جواب بگیرند.\n\n«GEO از صفر» را دنبال کنید: ۶ قسمت، هر هفته یک قسمت.\nقسمت بعد: موتورهای هوش مصنوعی چه کسی را برای ارجاع انتخاب می‌کنند؟ (قسمت ۲)"
+  },
+  "hashtags": {
+    "en": [
+      "#GEO",
+      "#GenerativeEngineOptimization",
+      "#AISearch",
+      "#SEO",
+      "#SmallBusinessTips",
+      "#DigitalMarketing",
+      "#MarketingStrategy",
+      "#ContentCreators",
+      "#ChatGPT",
+      "#Perplexity",
+      "#AIOverviews"
+    ],
+    "fa": [
+      "#سئو",
+      "#بهینه_سازی_موتور_مولد",
+      "#جستجوی_هوش_مصنوعی",
+      "#کسب_و_کار_کوچک",
+      "#بازاریابی_دیجیتال",
+      "#استراتژی_بازاریابی",
+      "#تولید_محتوا",
+      "#هوش_مصنوعی",
+      "#سئو_فارسی",
+      "#دیجیتال_مارکتینگ"
+    ]
+  }
+}

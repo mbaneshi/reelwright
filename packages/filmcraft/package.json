@@ -1,0 +1,13 @@
+{
+  "name": "@reelwright/filmcraft",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./filmcraft.ts"
+  },
+  "dependencies": {
+    "@reelwright/media": "workspace:^",
+    "zod": "4.5.4"
+  }
+}

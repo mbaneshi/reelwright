@@ -1,0 +1,9 @@
+Vertical 9:16 infographic, 1080x1920. Flat editorial vector style.
+Background solid ink #1A1A1A. One accent color only: gold #E5B53B.
+Lines and secondary elements off-white #F2F0EA. Thin consistent line icons,
+generous negative space, no gradients, no 3D, no photos, no human faces,
+no logos, no brand marks, no mascots, no watermark.
+All text labels in English, max 3 words each, clean geometric sans-serif,
+large and legible on a phone. One central diagram, max 6 labeled elements.
+LAYOUT RULES: keep the top 22% completely empty (solid background) for a
+title overlay; keep the bottom 18% and the right 12% empty (platform UI).

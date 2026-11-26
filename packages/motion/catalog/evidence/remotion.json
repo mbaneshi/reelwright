@@ -1,0 +1,551 @@
+{
+  "engine": "remotion",
+  "version": "4.0.533",
+  "updated": "2026-10-06",
+  "entries": [
+    {
+      "id": "type.persian-shaping",
+      "status": "proven",
+      "how": "Vazirmatn woff2 (packages/carousel/fonts) loaded via FontFace in delayRender; Chrome HarfBuzz shapes; ZWNJ in «می‌شه»",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/hook.mp4",
+        "renders/motion-engines/remotion/hook-strip.png",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "render_s": 2.5,
+      "limits": "Not separately compared with a reference shaping; visual check plus identical framemd5 on two runs (Hook)"
+    },
+    {
+      "id": "type.bidi-mixed",
+      "status": "proven",
+      "how": "dir=rtl containers; the Latin run «Claude Code» stays in place inside the Persian pill and the captions; the slide counter is forced dir=ltr",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/formats-slides.png",
+        "renders/motion-engines/remotion/puppet-shots.png"
+      ],
+      "limits": "The 1 / 4 counter flipped on the first try (bidi): every numeric/LTR fragment needs an explicit dir"
+    },
+    {
+      "id": "type.arabic",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No AR row rendered. The mechanism is the same as FA (Chrome shaping, dir=rtl), but not probed"
+    },
+    {
+      "id": "type.candy-gradient",
+      "status": "proven",
+      "how": "background-clip:text with the site's CANDY_CSS (frame.ts) over the radial glow wash (brand.ts mirrors tokens.css)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/hook-strip.png",
+        "renders/motion-engines/remotion/formats-slides.png"
+      ],
+      "render_s": 2.5,
+      "limits": "Wash and chip values are a hand copy of apps/web tokens.css until a generator exists"
+    },
+    {
+      "id": "type.font-axes",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "Fraunces is loaded as a variable font but no wght/SOFT axis animation was rendered (would be font-variation-settings driven by frame)"
+    },
+    {
+      "id": "title.kinetic-hook",
+      "status": "partial",
+      "how": "Hook.tsx: pill fades and rises, title spring-pops (overshoot) in candy; 3 EP rows via props",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/hook.mp4",
+        "renders/motion-engines/remotion/hook-strip.png"
+      ],
+      "render_s": 2.5,
+      "limits": "Whole-title entrance, not per-word or per-glyph as the probe asks; per-word is a template change, not done"
+    },
+    {
+      "id": "title.end-card",
+      "status": "partial",
+      "how": "EndCard in Extras.tsx: 'next episode' pill + candy title from props, inside Episode",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/episode.mp4",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "limits": "Has no handle, CTA or logo from data; only the next-episode title"
+    },
+    {
+      "id": "title.lower-third",
+      "status": "proven",
+      "how": "LowerThird composition, name/role from props, exported ProRes 4444 + VP9 alpha; composited over blue to verify",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/lowerthird.mov",
+        "renders/motion-engines/remotion/lowerthird.webm",
+        "renders/motion-engines/remotion/alpha-check.png"
+      ],
+      "render_s": 3.1,
+      "limits": ""
+    },
+    {
+      "id": "cap.word-karaoke",
+      "status": "proven",
+      "how": "whisper-cli word timings re-spelled onto the script (27/27) → Caption[] JSON → @remotion/captions createTikTokStyleCaptions; active word gold, spoken paper, upcoming dimmed; voice plays under it",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/captions.mp4",
+        "renders/motion-engines/remotion/cap-loop.png"
+      ],
+      "render_s": 6.9,
+      "limits": "Timing accuracy is whisper's (synced by eye, not measured against ground truth)"
+    },
+    {
+      "id": "cap.paging",
+      "status": "partial",
+      "how": "createTikTokStyleCaptions pages by combineTokensWithinMilliseconds (combineMs prop)",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/captions.mp4"
+      ],
+      "render_s": 6.9,
+      "limits": "Pages by time, not by phrase; orphan words possible; no RTL-aware line-break rule"
+    },
+    {
+      "id": "cap.emphasis",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No data-marked keyword emphasis rendered"
+    },
+    {
+      "id": "viz.path-draw",
+      "status": "partial",
+      "how": "Loop.tsx: @remotion/paths evolvePath draws the edges; a gold pulse follows getPointAtLength",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/loop.mp4",
+        "renders/motion-engines/remotion/cap-loop.png"
+      ],
+      "render_s": 5.1,
+      "limits": "Draw-on is frame-timed, not synced to the voice track"
+    },
+    {
+      "id": "viz.flow-diagram",
+      "status": "partial",
+      "how": "Loop.tsx: node labels from props (Zod), edges + pulse animate in order",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/loop.mp4"
+      ],
+      "render_s": 5.1,
+      "limits": "Node positions are hand-coded for this one graph shape; arbitrary nodes+edges from JSON needs a layout step (dagre/elk); labels are English"
+    },
+    {
+      "id": "viz.external-svg",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No imported D2/Figma SVG was animated"
+    },
+    {
+      "id": "viz.chart",
+      "status": "partial",
+      "how": "Chart.tsx: spring-grown bars in chip gradients from props/chart.json (live repo numbers)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/chart.mp4"
+      ],
+      "render_s": 3.2,
+      "limits": "Digits are Latin, not Persian (toLocaleString('fa-IR') not applied); hand-rolled bars, no axes/scales"
+    },
+    {
+      "id": "viz.counter",
+      "status": "partial",
+      "how": "Chart.tsx counters animate to each value in mono gold",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/chart.mp4"
+      ],
+      "render_s": 3.2,
+      "limits": "Latin digits, no units; not a standalone component"
+    },
+    {
+      "id": "code.terminal-typing",
+      "status": "proven",
+      "how": "Terminal.tsx: per-character typing (1.5 frames/char), blinking cursor, phase-tagged output lines at scripted frames",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/terminal.mp4",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "render_s": 4.6,
+      "limits": "A reconstructed demo; must be labelled as such"
+    },
+    {
+      "id": "code.syntax-highlight",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No highlighted code or animated diff rendered"
+    },
+    {
+      "id": "code.screen-zoom",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No keyframed zoom/reframe of a screen recording rendered (OffthreadVideo + transform would be the route)"
+    },
+    {
+      "id": "comp.voice-sync",
+      "status": "partial",
+      "how": "Captions are timed from whisper word timings; the puppet mouth reads the voice amplitude (visualizeAudio) per frame",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/captions.mp4",
+        "renders/motion-engines/remotion/puppet-shots.png"
+      ],
+      "limits": "Scene/beat starts in Episode are hand-entered frame counts, not derived from the voice timeline"
+    },
+    {
+      "id": "comp.music-ducking",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No music bed; Remotion's <Audio volume={f => …}> would be the mechanism"
+    },
+    {
+      "id": "comp.video-embed",
+      "status": "proven",
+      "how": "OffthreadVideo of the Blender EP02 loop render and the EP02 terminal demo inside Episode",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/episode.mp4",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "render_s": 20.3,
+      "limits": "Frame accuracy judged visually, not by frame hash against the source"
+    },
+    {
+      "id": "comp.alpha-out",
+      "status": "proven",
+      "how": "Shared OUTPUTS presets: ProRes 4444 yuva444p10le (out: yuva444p12le, bt709) and VP9 yuva420p (alpha_mode=1)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/lowerthird.mov",
+        "renders/motion-engines/remotion/lowerthird.webm",
+        "renders/motion-engines/remotion/alpha-check.png"
+      ],
+      "render_s": 3.1,
+      "limits": "Opened in ffmpeg only (Resolve not touched in this pass). VP9 alpha is 5× slower (15.8 s vs 3.1 s)"
+    },
+    {
+      "id": "comp.episode",
+      "status": "partial",
+      "how": "Episode: TransitionSeries of hook → Blender loop footage → demo footage → end card, with the EP02 voice",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/episode.mp4",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "render_s": 20.3,
+      "limits": "No captions layer and no music inside this assembly (captions exist as a separate composition)"
+    },
+    {
+      "id": "fmt.multi-aspect",
+      "status": "partial",
+      "how": "HookFormat: calculateMetadata maps props.format to 1080×1920 / 1080×1080 / 1920×1080",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/format-story.mp4",
+        "renders/motion-engines/remotion/format-square.mp4",
+        "renders/motion-engines/remotion/format-wide.mp4",
+        "renders/motion-engines/remotion/formats-slides.png"
+      ],
+      "render_s": 2.9,
+      "limits": "Proportional scaling, not a layout per aspect"
+    },
+    {
+      "id": "fmt.stills",
+      "status": "proven",
+      "how": "renderStill of HookFormat (wide) at scale 2/3 → 1280×720 PNG",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/thumb-1280x720.png"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "fmt.carousel-pdf",
+      "status": "partial",
+      "how": "<Still id=Slide> × 4 from props via renderStill",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/slide-1.png",
+        "renders/motion-engines/remotion/slide-2.png",
+        "renders/motion-engines/remotion/slide-3.png",
+        "renders/motion-engines/remotion/slide-4.png",
+        "renders/motion-engines/remotion/formats-slides.png"
+      ],
+      "render_s": 0.8,
+      "limits": "PNG set only; no PDF assembly"
+    },
+    {
+      "id": "fmt.gif-webp",
+      "status": "proven",
+      "how": "Shared OUTPUTS gif preset (every 2nd frame, scale 0.5) on the Lottie probe",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/lottie.gif"
+      ],
+      "render_s": 2.2,
+      "limits": "GIF only; animated WebP not tried"
+    },
+    {
+      "id": "fx.transitions",
+      "status": "proven",
+      "how": "@remotion/transitions slide(from-bottom) and fade() with linearTiming in Episode",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/episode.mp4",
+        "renders/motion-engines/remotion/episode-strip.png"
+      ],
+      "render_s": 20.3,
+      "limits": "Transition overlap shortens total duration; duration maths must account for it"
+    },
+    {
+      "id": "fx.lottie",
+      "status": "proven",
+      "how": "@remotion/lottie (lottie-web 5.12.2), frame-driven",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/lottie.mp4",
+        "renders/motion-engines/remotion/lottie.gif"
+      ],
+      "render_s": 1.5,
+      "limits": "Hand-written minimal Lottie, not a real After Effects export"
+    },
+    {
+      "id": "fx.three",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "@remotion/three not probed"
+    },
+    {
+      "id": "fx.shader",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No GLSL background probed"
+    },
+    {
+      "id": "fx.particles",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No seeded particle system probed"
+    },
+    {
+      "id": "char.puppet",
+      "status": "proven",
+      "how": "Puppet.tsx: one SVG character (head, hair, blinking eyes, scarf, arm) with pose/chip/caption/audio offset from 3 JSON rows; face-crop SSIM 0.999 across the 3 shots",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/puppet-1.mp4",
+        "renders/motion-engines/remotion/puppet-2.mp4",
+        "renders/motion-engines/remotion/puppet-3.mp4",
+        "renders/motion-engines/remotion/puppet-shots.png"
+      ],
+      "render_s": 4.0,
+      "limits": "Placeholder-grade art; 3 poses are arm rotations; no acting. Needed one layout fix (hand hidden behind head)"
+    },
+    {
+      "id": "char.lip-sync",
+      "status": "proven",
+      "how": "@remotion/media-utils useAudioData + visualizeAudio: low-band amplitude → mouth ellipse height, per frame",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/puppet-1.mp4",
+        "renders/motion-engines/remotion/puppet-shots.png"
+      ],
+      "render_s": 4.0,
+      "limits": "Amplitude flap, not visemes"
+    },
+    {
+      "id": "char.asset-library",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "The puppet is one component; no shared asset library referenced by id"
+    },
+    {
+      "id": "prod.batch",
+      "status": "proven",
+      "how": "One command (`catalog.ts demos batch`) renders Hook × props/hook-ep01..03.json over one bundle",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/hook-ep01.mp4",
+        "renders/motion-engines/remotion/hook-ep02.mp4",
+        "renders/motion-engines/remotion/hook-ep03.mp4"
+      ],
+      "render_s": 2.8,
+      "limits": ""
+    },
+    {
+      "id": "prod.localise",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "FA only; the Hook schema has dir rtl|ltr but no EN/AR version was rendered"
+    },
+    {
+      "id": "prod.long-3m",
+      "status": "partial",
+      "how": "Long: 9 Episodes in <Series> (5,886 frames, footage + voice), calculateMetadata sets duration",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/long-3m.mp4",
+        "renders/motion-engines/remotion/long-3m-strip.png"
+      ],
+      "render_s": 366.0,
+      "limits": "Peak RSS ~0.95 GB (time -l; the CLI process, Chrome helpers may be excluded); memory growth over time not sampled. 366 s via renderMedia under load avg 31 (sibling renders); 188 s on the CLI path earlier = 57 s per finished minute. A/V durations within 3 ms"
+    },
+    {
+      "id": "prod.long-30m",
+      "status": "partial",
+      "how": "Measured extrapolation: 57–112 s per finished minute (3.3-min probe, light vs loaded machine) → ~30–55 min for 30 min on one machine",
+      "effort": "L",
+      "evidence": [
+        "renders/motion-engines/remotion/long-3m.mp4"
+      ],
+      "limits": "Not rendered; plan is scene-sized compositions rendered independently + ffmpeg concat. Per-minute cost grew with composition size"
+    },
+    {
+      "id": "prod.parallel",
+      "status": "partial",
+      "how": "3 frameRange chunks rendered concurrently (concurrency 4 each), ffmpeg concat -c copy: 5,886 frames, correct order",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/remotion/long-3m.mp4"
+      ],
+      "render_s": 217.0,
+      "limits": "Chunked output is not frame-identical to the single render (PSNR avg 36 dB, min 20, lossy re-encode at chunk GOPs); audio after concat 63 ms longer than video; on one machine it was slower than one render with concurrency 7 (217 s vs 188 s). Value is across machines, not tested"
+    },
+    {
+      "id": "prod.determinism",
+      "status": "proven",
+      "how": "Every animation is a pure function of the frame; two renders through the shared renderMedia (yuv420p/bt709) give identical framemd5: Hook 90/90, Loop 270/270",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/hook.mp4",
+        "renders/motion-engines/remotion/loop.mp4"
+      ],
+      "render_s": 2.5,
+      "limits": "Not proven for footage-heavy compositions or across machines/Chrome versions"
+    },
+    {
+      "id": "prod.speed",
+      "status": "proven",
+      "how": "Wall seconds through catalog.ts (one bundle): 3 s hook 2.5 s; 12.3 s captions 6.9 s; 21.8 s episode 13.1–20.3 s; 3.3 min 188–366 s (load-dependent). --concurrency saturates near 8 of 14 cores (Episode 32/21/19/22 s at 2/4/8/12)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/timings.tsv"
+      ],
+      "limits": "Machine was shared with a parallel HyperFrames session during the final re-render (load avg ~31); treat the upper numbers as contended"
+    },
+    {
+      "id": "int.headless-cli",
+      "status": "proven",
+      "how": "bun packages/motion/remotion/catalog.ts render|still|demos: @remotion/bundler + @remotion/renderer, no GUI",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/timings.tsv"
+      ],
+      "limits": "First render downloads Chrome Headless Shell (93.5 MB) once"
+    },
+    {
+      "id": "int.schema-input",
+      "status": "proven",
+      "how": "Strict Zod schema per composition (comps/registry.ts) validated in catalog.ts before rendering; tests prove bad enum/over-long text/unknown key are rejected",
+      "effort": "S",
+      "evidence": [
+        "packages/motion/remotion/catalog.test.ts"
+      ],
+      "limits": "Remotion's own CLI does NOT validate --props against <Composition schema> (verified 2026-10-06: all three bad inputs rendered, exit 0). The gate must be ours"
+    },
+    {
+      "id": "int.media-contract",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "No content_assets outputs[]/identity produced around a render in this pass"
+    },
+    {
+      "id": "int.resolve-handoff",
+      "status": "partial",
+      "how": "ProRes 4444 alpha layer produced (bt709, yuva444p12le)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/lowerthird.mov",
+        "renders/motion-engines/remotion/alpha-check.png"
+      ],
+      "render_s": 3.1,
+      "limits": "Import into Resolve not tested (Resolve off-limits for this pass); no OTIO/EDL"
+    },
+    {
+      "id": "int.ai-assets",
+      "status": "partial",
+      "how": "AI TTS voice (Gemini Algenib, EP02) placed and played from data in Captions, Episode and Puppet",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/episode.mp4",
+        "renders/motion-engines/remotion/puppet-1.mp4"
+      ],
+      "limits": "Only TTS; no generated image or video clip placed"
+    },
+    {
+      "id": "int.agent-authoring",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "Official skills exist (remotion-dev/skills, `bunx skills add remotion-dev/skills`) but were not installed: third-party instructions need review before entering skills/ (d-014 §6). HyperFrames is ahead here: a reason to revisit d-018. HyperFrames' agent-oriented docs + lint are partially proven"
+    },
+    {
+      "id": "int.preview",
+      "status": "untested",
+      "how": "",
+      "evidence": [],
+      "limits": "Remotion Studio (`pnpm --filter @reelwright/motion studio`) with schema-driven props controls exists but was not launched in this pass"
+    },
+    {
+      "id": "ops.license",
+      "status": "partial",
+      "how": "LICENSE.md (node_modules/remotion/LICENSE.md, https://www.remotion.dev/license): free for an individual, a for-profit with ≤3 employees, non-profits, evaluation; Company License otherwise",
+      "effort": "S",
+      "evidence": [],
+      "limits": "HyperFrames is ahead here: a reason to revisit d-018. HyperFrames is Apache 2.0. Remotion is source-available: a 4th employee needs a Company License, and selling a Remotion-derived tool is disallowed; terms change in 5.0. Fine for the owner today"
+    },
+    {
+      "id": "ops.pinned",
+      "status": "proven",
+      "how": "remotion, @remotion/* 4.0.533 exact in packages/motion/package.json; this worktree's first render downloaded Chrome Headless Shell and rendered from a fresh install",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/timings.tsv"
+      ],
+      "limits": "Needs network once for the Chrome Headless Shell download"
+    },
+    {
+      "id": "ops.offline",
+      "status": "partial",
+      "how": "Fonts vendored (packages/carousel/fonts), media staged locally, no CDN references in comps",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/remotion/timings.tsv"
+      ],
+      "limits": "Not rendered with network off; Chrome Headless Shell download needs network once"
+    }
+  ]
+}

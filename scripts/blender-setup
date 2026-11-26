@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Per-machine setup for packages/blender (issue #111). Safe to rerun; touches nothing outside
+# its cache directory.
+#
+#   scripts/blender-setup           install what's missing, then verify
+#   scripts/blender-setup --check   verify only; exit 1 and say what's wrong if anything is
+#
+# Prerequisites (not installed by this script):
+#   - Blender 5.2 LTS        brew install --cask blender   (or set BLENDER_BIN)
+#   - uv                     brew install uv
+#   - Vazirmatn variable font at ~/Library/Fonts/Vazirmatn[wght].ttf (or set VAZIRMATN_VARFONT)
+#   - ffmpeg / ffprobe on PATH
+# What it creates, all under $MYTODO_BLENDER_CACHE (default ~/.cache/mytodo-blender):
+#   pydeps/   arabic-reshaper, python-bidi, fonttools — installed for *Blender's* bundled
+#             Python (its version is asked from Blender), never for the system Python
+#   fonts/    Vazirmatn-w400.ttf, Vazirmatn-w800.ttf, Inter-w600.ttf, Inter-w700.ttf (Inter from the
+#             repo's packages/carousel/fonts/Inter.woff2, the brand UI face) — static instances; Blender can't pick a
+#             weight from a variable font and always renders its default (400)
+#   setup.json  what was installed, for --check and diagnosis
+set -euo pipefail
+MODE="${1:-install}"
+CACHE="${MYTODO_BLENDER_CACHE:-$HOME/.cache/mytodo-blender}"
+VARFONT="${VAZIRMATN_VARFONT:-$HOME/Library/Fonts/Vazirmatn[wght].ttf}"
+PYDEPS=(arabic-reshaper==3.0.1 python-bidi==0.6.11 fonttools==4.66.1)
+FONTTOOLS_FOR_INSTANCING="fonttools==4.66.1"
+INTER_WOFF2="$(CDPATH= cd -- "$(dirname "$0")/.." >/dev/null && pwd)/packages/carousel/fonts/Inter.woff2"
+problems=()
+
+find_blender() {
+  if [ -n "${BLENDER_BIN:-}" ]; then echo "$BLENDER_BIN"; return; fi
+  command -v blender 2>/dev/null && return
+  for p in /Applications/Blender.app/Contents/MacOS/Blender "$HOME/Applications/Blender.app/Contents/MacOS/Blender"; do
+    [ -x "$p" ] && { echo "$p"; return; }
+  done
+}
+BLENDER="$(find_blender || true)"
+[ -n "$BLENDER" ] && [ -x "$BLENDER" ] || { echo "✗ Blender not found — brew install --cask blender, or set BLENDER_BIN" >&2; exit 1; }
+command -v uv >/dev/null || { echo "✗ uv not found — brew install uv" >&2; exit 1; }
+command -v ffprobe >/dev/null || problems+=("ffprobe not on PATH (brew install ffmpeg)")
+
+info=$("$BLENDER" -b --factory-startup --python-expr 'import sys, bpy; print("SETUPINFO %d.%d %s" % (sys.version_info[0], sys.version_info[1], bpy.app.version_string.replace(" ", "_")))' 2>/dev/null | sed -n 's/^SETUPINFO //p')
+pyver=${info%% *}; bver=${info#* }
+[ -n "$pyver" ] || { echo "✗ couldn't run $BLENDER headless" >&2; exit 1; }
+echo "• Blender $bver ($BLENDER), bundled Python $pyver"
+
+check() {
+  problems=()
+  for spec in "${PYDEPS[@]}"; do
+    name=${spec%%==*}; want=${spec#*==}
+    dist=$(ls -d "$CACHE/pydeps/"$(echo "$name" | tr - _)-*.dist-info 2>/dev/null | head -1 || true)
+    have=${dist%.dist-info}; have=${have##*-}
+    [ "$have" = "$want" ] || problems+=("pydeps: $name $want (found ${have:-nothing})")
+  done
+  for w in 400 800; do [ -s "$CACHE/fonts/Vazirmatn-w$w.ttf" ] || problems+=("fonts: Vazirmatn-w$w.ttf missing"); done
+  for w in 600 700; do [ -s "$CACHE/fonts/Inter-w$w.ttf" ] || problems+=("fonts: Inter-w$w.ttf missing"); done
+  if [ ${#problems[@]} -eq 0 ]; then
+    # The real test: Blender's own Python imports the libs and shapes Persian.
+    out=$(MYTODO_PYDEPS="$CACHE/pydeps" "$BLENDER" -b --factory-startup --python-expr '
+import os, sys; sys.path.insert(0, os.environ["MYTODO_PYDEPS"])
+import arabic_reshaper, bidi, fontTools
+from bidi import get_display
+print("SETUPOK", get_display(arabic_reshaper.reshape("سلام")) == "ﻡﻼﺳ")' 2>&1 | sed -n 's/^SETUPOK //p')
+    [ "$out" = "True" ] || problems+=("Blender's Python can't import or use the shaping libs from $CACHE/pydeps")
+  fi
+}
+
+check
+if [ ${#problems[@]} -eq 0 ]; then
+  echo "✓ already set up ($CACHE)"; exit 0
+fi
+if [ "$MODE" = "--check" ]; then
+  printf '✗ %s\n' "${problems[@]}" >&2; echo "  fix: just blender-setup" >&2; exit 1
+fi
+
+[ -f "$VARFONT" ] || { echo "✗ Vazirmatn variable font not found at $VARFONT (set VAZIRMATN_VARFONT)" >&2; exit 1; }
+mkdir -p "$CACHE/fonts"
+echo "→ installing ${PYDEPS[*]} for Python $pyver → $CACHE/pydeps"
+rm -rf "$CACHE/pydeps.new"
+uv pip install -q --python "$pyver" --python-platform aarch64-apple-darwin --target "$CACHE/pydeps.new" "${PYDEPS[@]}"
+rm -rf "$CACHE/pydeps" && mv "$CACHE/pydeps.new" "$CACHE/pydeps"   # swap in only a complete install
+echo "→ instancing static weights from $VARFONT"
+uv run -q --with "$FONTTOOLS_FOR_INSTANCING" --with skia-pathops python - "$VARFONT" "$CACHE/fonts" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+src, out = sys.argv[1], sys.argv[2]
+for w in (400, 800):
+    inst = instancer.instantiateVariableFont(TTFont(src), {"wght": w}, overlap=instancer.OverlapMode.REMOVE)
+    inst.save(f"{out}/Vazirmatn-w{w}.ttf.tmp")
+PY
+for w in 400 800; do mv "$CACHE/fonts/Vazirmatn-w$w.ttf.tmp" "$CACHE/fonts/Vazirmatn-w$w.ttf"; done
+echo "→ instancing Inter 600/700 from $INTER_WOFF2"
+uv run -q --with "$FONTTOOLS_FOR_INSTANCING" --with skia-pathops --with brotli python - "$INTER_WOFF2" "$CACHE/fonts" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+src, out = sys.argv[1], sys.argv[2]
+for w in (600, 700):
+    f = TTFont(src)
+    f.flavor = None  # woff2 → plain TrueType, which Blender can load
+    inst = instancer.instantiateVariableFont(f, {"wght": w}, overlap=instancer.OverlapMode.REMOVE)
+    inst.save(f"{out}/Inter-w{w}.ttf.tmp")
+PY
+for w in 600 700; do mv "$CACHE/fonts/Inter-w$w.ttf.tmp" "$CACHE/fonts/Inter-w$w.ttf"; done
+printf '{"blender": "%s", "python": "%s", "pydeps": "%s", "font_source": "%s"}\n' "$bver" "$pyver" "${PYDEPS[*]}" "$VARFONT" > "$CACHE/setup.json"
+
+check
+if [ ${#problems[@]} -ne 0 ]; then printf '✗ %s\n' "${problems[@]}" >&2; exit 1; fi
+echo "✓ set up ($CACHE)"

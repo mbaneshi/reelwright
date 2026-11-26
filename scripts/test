@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Deterministic root test run (#292, P0.5): every package's `bun test`, one at a time, in a fixed
+# order, with a per-package summary. Exit code 0 only if no package failed.
+#
+#   scripts/test                       # every package that has *.test.ts files
+#   scripts/test packages/db apps/agent  # just these
+#   TEST_DATABASE_URL=postgres://… scripts/test   # also run the DB-gated suites against that DB
+#
+# What makes it deterministic:
+#   - `.env` files are never loaded. Bun auto-loads .env/.env.local/.env.test from the cwd, so the
+#     same `bun test` hit the live DB or skipped depending on which directory it ran from (and
+#     `env -u DATABASE_URL` doesn't stop it — Bun fills the var back in from the file).
+#     `--no-env-file` stops it for the test process; BUN_OPTIONS=--no-env-file carries that into
+#     every bun child process the tests spawn (verified empirically on Bun 1.3.14).
+#   - DATABASE_URL from the caller's shell is dropped. DB-gated suites get a database only through
+#     TEST_DATABASE_URL (mapped to DATABASE_URL); without it they skip. TEST_DATABASE_URL may not
+#     point at the same host:port as the DATABASE_URL of any .env in this checkout or the main
+#     checkout (that is the live DB).
+#     The test DB must be migrated first: `DATABASE_URL=$TEST_DATABASE_URL bun packages/db/migrate.ts`.
+#   - Machine-dependent suites decide for themselves and skip with a stated reason: Blender
+#     (packages/blender, apps/agent blender_tools — findBlender() + `just blender-setup` cache),
+#     Chrome (packages/carousel — MYTODO_CHROME or the macOS app), Resolve docs (RR_DOCS=1), Resolve
+#     live (RR_LIVE=1), luajit (packages/resolve harness).
+#   - Each package gets a wall-clock watchdog (TEST_PKG_TIMEOUT seconds, default 900): a hang
+#     becomes a failure with a name instead of a silent stall (#292's packages/db hang did that).
+set -uo pipefail
+
+REPO="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+BUN="${BUN:-$(command -v bun || echo "$HOME/.bun/bin/bun")}"
+TIMEOUT="${TEST_PKG_TIMEOUT:-900}"
+cd "$REPO"
+
+# ---- environment -------------------------------------------------------------------------------
+unset DATABASE_URL
+export BUN_OPTIONS="--no-env-file${BUN_OPTIONS:+ $BUN_OPTIONS}"
+
+# host:port of a postgres URL, localhost and 127.0.0.1 treated as the same host.
+hostport() { local h="${1#*@}"; h="${h%%/*}"; h="${h%%\?*}"; case "$h" in *:*) ;; *) h="$h:5432" ;; esac; echo "${h/#localhost:/127.0.0.1:}"; }
+
+if [ -n "${TEST_DATABASE_URL:-}" ]; then
+  main="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+  for f in "$REPO"/apps/*/.env* "$REPO"/packages/*/.env* "$main"/apps/*/.env* "$main"/packages/*/.env* "$main"/infra/.env; do
+    [ -f "$f" ] || continue
+    live="$(sed -n 's/^[[:space:]]*\(export[[:space:]]\{1,\}\)\{0,1\}DATABASE_URL=//p' "$f" | tail -1 | tr -d '"'"'")"
+    if [ -n "$live" ] && [ "$(hostport "$live")" = "$(hostport "$TEST_DATABASE_URL")" ]; then
+      echo "refusing: TEST_DATABASE_URL points at the same server as DATABASE_URL in ${f#"$main"/} (the live DB)" >&2
+      exit 2
+    fi
+  done
+  export DATABASE_URL="$TEST_DATABASE_URL"
+  db_note="DB-gated suites: ON (TEST_DATABASE_URL → …@${TEST_DATABASE_URL#*@})"
+else
+  db_note="DB-gated suites: SKIPPED (set TEST_DATABASE_URL to run them)"
+fi
+
+# ---- packages ----------------------------------------------------------------------------------
+if [ $# -gt 0 ]; then
+  pkgs=("$@")
+else
+  pkgs=()
+  while read -r d; do
+    [ -n "$(find "$d" -name '*.test.ts' -not -path '*/node_modules/*' -print -quit)" ] && pkgs+=("$d")
+  done < <(find apps packages -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
+fi
+
+echo "bun $("$BUN" --version) · .env loading: OFF · $db_note"
+echo "packages: ${pkgs[*]}"
+
+logs="$(mktemp -d "${TMPDIR:-/tmp}/mytodo-test.XXXXXX")"
+rows=()
+failed=0
+for p in "${pkgs[@]}"; do
+  [ -d "$p" ] || { echo "no such package: $p" >&2; exit 2; }
+  log="$logs/$(echo "$p" | tr / _).log"
+  echo
+  echo "==> $p"
+  start=$SECONDS
+  # perl's alarm: a portable watchdog (no coreutils `timeout` on macOS). SIGALRM → exit 142.
+  (cd "$p" && perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" "$BUN" test --no-env-file) >"$log" 2>&1
+  code=$?
+  secs=$((SECONDS - start))
+  cat "$log"
+  n() { grep -Eo "^ *[0-9]+ $1\$" "$log" | tail -1 | tr -dc 0-9; }
+  pass="$(n pass)"; skip="$(n skip)"; fail="$(n fail)"
+  if [ "$code" -eq 142 ]; then status="HUNG (>${TIMEOUT}s, killed)"; failed=1
+  elif [ "$code" -ne 0 ]; then status="FAIL (exit $code)"; failed=1
+  else status="ok"; fi
+  rows+=("$(printf '%-24s %5s %5s %5s %6ss  %s' "$p" "${pass:-0}" "${skip:-0}" "${fail:-0}" "$secs" "$status")")
+done
+
+echo
+echo "==================== summary ===================="
+printf '%-24s %5s %5s %5s %7s  %s\n' package pass skip fail time status
+for r in "${rows[@]}"; do echo "$r"; done
+echo "$db_note"
+echo "logs: $logs"
+if [ "$failed" -ne 0 ]; then echo "RESULT: FAIL"; exit 1; fi
+echo "RESULT: PASS"

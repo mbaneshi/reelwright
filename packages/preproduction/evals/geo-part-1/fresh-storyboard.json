@@ -1,0 +1,171 @@
+{
+  "format": "carousel",
+  "aspect": "4:5",
+  "concept": "Search now hands people one answer with a few citations, so being named in that answer, not ranking, is the visibility to measure.",
+  "chip": "fusion",
+  "slides": [
+    {
+      "index": 0,
+      "job": "hook",
+      "device": "title-hook",
+      "copy": {
+        "en": {
+          "head": "Your customer just asked an AI. Were you in the answer?",
+          "body": "GEO from zero · Part one of six: from ten links to one answer"
+        },
+        "fa": {
+          "head": "مشتری‌تان همین حالا از هوش مصنوعی پرسید. اسم شما در جواب بود؟",
+          "body": "GEO از صفر · قسمت یک از شش: از ده لینک به یک جواب"
+        }
+      },
+      "factIds": [],
+      "visualNote": "Fusion chip top-left carries the series and part label in mono. The head is set large in Fraunces with gold on 'answer' (fa: «جواب»). A blank, unfinished answer bubble sits below the head with an empty slot where a name would go. The reader feels the question before reading the series label. No stat here, so the tension stays personal."
+    },
+    {
+      "index": 1,
+      "job": "tension",
+      "device": "comparison-grid",
+      "copy": {
+        "en": {
+          "head": "Search used to hand you ten links. Now it hands one answer.",
+          "body": "Rank and traffic were the scoreboard for a list. An answer keeps score differently."
+        },
+        "fa": {
+          "head": "جست‌وجو قبلاً ده لینک می‌داد. حالا یک جواب می‌دهد.",
+          "body": "رتبه و ترافیک، معیارِ یک فهرست بودند. جواب، معیار دیگری دارد."
+        }
+      },
+      "factIds": [],
+      "visualNote": "Three-row then/now grid. Row 1: ten blue links / one answer with a few citations. Row 2: win by ranking / win by being named. Row 3: count clicks / count appearances. Gold sits only on 'one answer' (fa: «یک جواب»). The grid shows the mental-model swap side by side, which a sentence cannot do. The body adds the scoreboard idea rather than restating the head. No digits are used because these are rhetorical counts."
+    },
+    {
+      "index": 2,
+      "job": "tension",
+      "device": "ai-answer-card",
+      "copy": {
+        "en": {
+          "head": "One answer, a few sources: only a few brands get named.",
+          "body": "Wikipedia, YouTube and Reddit are the most-linked sources in Google's AI summaries (Pew Research). You're competing for the rest."
+        },
+        "fa": {
+          "head": "یک جواب، چند منبع: فقط اسم چند برند می‌آید.",
+          "body": "طبق Pew، ویکی‌پدیا، یوتیوب و ردیت پرارجاع‌ترین منابعِ خلاصه‌های هوش مصنوعی گوگل‌اند. شما برای بقیهٔ جاها رقابت می‌کنید."
+        }
+      },
+      "factIds": [],
+      "visualNote": "Mock AI answer card (ink2 surface, white text) to a generic customer question. Three citation pills under it read Wikipedia / YouTube / Reddit, plus one empty pill outlined in divider grey. Gold sits on 'named' (fa: «اسم»). The empty slot makes the competition for limited citations visible at a glance. There is no percentage because the share figure appears only in research examples, not as a fact id. The source is in a mono line."
+    },
+    {
+      "index": 3,
+      "job": "proof",
+      "device": "stat-vs-stat",
+      "copy": {
+        "en": {
+          "head": "Ranked isn't the same as cited.",
+          "body": "Brands cited in a Google AI Overview saw 35% higher organic CTR than uncited ones. · Seer Interactive, same queries, Q3 2025"
+        },
+        "fa": {
+          "head": "رتبه داشتن با منبعِ جواب بودن یکی نیست.",
+          "body": "برندهایی که در AI Overview گوگل منبع جواب بودند، ۳۵٪ نرخ کلیک ارگانیک بیشتری داشتند. · Seer، همان پرسش‌ها، سه‌ماههٔ سوم ۲۰۲۵"
+        }
+      },
+      "factIds": [
+        "f5"
+      ],
+      "visualNote": "Two columns: 'cited 0.70%' vs 'uncited 0.52%' (fa: ۰٫۷۰٪ / ۰٫۵۲٪) in white, with a connector between them labelled '+35%' in gold. The gap is the gold element. The source sits in a mono line framed as an observed split ('saw'), never as cause; no 'lifts', 'earns' or 'causes' anywhere. Two bars make the ranked-vs-cited split felt faster than a sentence comparing rates."
+    },
+    {
+      "index": 4,
+      "job": "reframe",
+      "device": "big-stat",
+      "copy": {
+        "en": {
+          "head": "Almost no one clicks the citation itself. It's exposure, not traffic.",
+          "body": "Count appearances, not just visits. · Pew, March 2025"
+        },
+        "fa": {
+          "head": "تقریباً کسی روی خودِ ارجاع کلیک نمی‌کند. این دیده‌شدن است، نه ترافیک.",
+          "body": "دیده‌شدن را بشمارید، نه فقط بازدید را. · Pew، مارس ۲۰۲۵"
+        }
+      },
+      "factIds": [
+        "f2"
+      ],
+      "visualNote": "One huge gold '1%' with 'of visits clicked a link inside the AI summary' in muted text beneath (fa: «۱٪ بازدیدها»). The head carries the takeaway, so the reader resolves the apparent contradiction with slide 3: cited brands saw more clicks overall, but the citation link itself is rarely clicked. That bridge is shown with a tiny muted back-reference ('cited ≠ clicked'), not a causal sentence. The source is a mono line. A single number makes 'exposure, not traffic' undeniable."
+    },
+    {
+      "index": 5,
+      "job": "proof",
+      "device": "comparison-grid",
+      "copy": {
+        "en": {
+          "head": "It's not only AI Overviews.",
+          "body": "Without AI Overviews, organic CTR still fell 41% YoY (Seer, 3,119 informational queries, Sep 2025). ChatGPT: 900M weekly users (OpenAI, Feb 2026). Don't check Google alone."
+        },
+        "fa": {
+          "head": "فقط AI Overview نیست.",
+          "body": "حتی بدون AI Overview، نرخ کلیک ارگانیک سالانه ۴۱٪ افت کرد (Seer، ۳۱۱۹ پرسش اطلاعاتی، سپتامبر ۲۰۲۵). ChatGPT: ۹۰۰ میلیون کاربر هفتگی (OpenAI، فوریهٔ ۲۰۲۶). فقط گوگل را نسنجید."
+        }
+      },
+      "factIds": [
+        "f4",
+        "f7"
+      ],
+      "visualNote": "Two-row grid. Row 1: 'Google, even without AIO: organic CTR −41%' with gold on '−41%' only. Row 2: 'ChatGPT: 900M weekly users' in white. Each row has its own mono source line, and the Seer row names its sample (3,119 informational queries), so the figure is not inflated to all of Google. The grid keeps the two different units in separate rows instead of implying a gap. The head and body claim no migration, only that checking one engine is not enough."
+    },
+    {
+      "index": 6,
+      "job": "how",
+      "device": "flow",
+      "copy": {
+        "en": {
+          "head": "The self-check: are you named, linked, or absent?",
+          "body": "Ask ChatGPT and Perplexity five questions your customers really ask. Run each two or three times; answers change between runs."
+        },
+        "fa": {
+          "head": "خودسنجی: اسمتان آمده، لینکتان آمده، یا نیستید؟",
+          "body": "پنج سؤالی را که مشتری‌هایتان واقعاً می‌پرسند از ChatGPT و Perplexity بپرسید. هر کدام را دو یا سه بار تکرار کنید؛ جواب‌ها هر بار فرق می‌کنند."
+        }
+      },
+      "factIds": [],
+      "visualNote": "Four-node flow: five customer questions → ChatGPT + Perplexity → two or three runs each → mark named / linked / absent. Order matters because repeat runs come before recording. Gold sits on 'named' (fa: «اسمتان»). It is presented as a template, not creator findings. The final node shows three empty tick boxes so the reader sees the tally they will fill. The Persian-language hypothesis lives in the caption to keep the slide to one idea."
+    },
+    {
+      "index": 7,
+      "job": "cta",
+      "device": "cta-card",
+      "copy": {
+        "en": {
+          "head": "Next: how do AI engines choose whom to cite?",
+          "body": "Follow GEO from zero: six parts, weekly. Save this and run your self-check before part two."
+        },
+        "fa": {
+          "head": "قسمت بعد: هوش مصنوعی از چه کسی نام می‌برد؟",
+          "body": "«GEO از صفر» را دنبال کنید: شش قسمت، هر هفته. این را ذخیره کنید و پیش از قسمت دو خودسنجی‌تان را انجام دهید."
+        }
+      },
+      "factIds": [],
+      "visualNote": "Flat ink card with the fusion chip 'Part two · next week' in mono. Gold sits on 'cite' (fa: «نام می‌برد»). Follow and save icons are added by the template. The open-loop question is the head, so the series promise is read first. The Persian head is shortened to fit 4:5."
+    }
+  ],
+  "caption": {
+    "en": "GEO from zero — Part one of six: Search changed, from ten links to one answer\n\nMost of us still judge search by rank and traffic. But people increasingly get an answer, not a list, and being named in that answer is the new visibility.\n\nWhat the data shows:\n• Seer Interactive, Q3 2025: brands cited inside a Google AI Overview saw 35% higher organic CTR than uncited brands (0.70% vs 0.52%). That's an observed split, not proof that citation causes clicks.\n• Pew Research, 900 U.S. adults, March 2025: a link inside the AI summary was clicked on only 1% of visits. A citation works more like brand exposure than a traffic source, so count appearances, not just visits.\n• Seer, Sep 2025 (3,119 informational queries, 42 organizations): organic CTR fell 41% year over year even on queries without AI Overviews. OpenAI said ChatGPT reached 900M weekly users (Feb 27, 2026). For a small business, that's a reason to check more than Google.\n\nThe self-check, before part two: ask ChatGPT and Perplexity five questions your customers actually ask. Run each one two or three times (answers change between runs), and note whether you're named, linked, or absent. Serving Persian speakers? Run them in Persian too, and test a hypothesis: Persian queries may draw on a smaller pool of sources.\n\nFollow the series and save this post. Next: how do AI engines choose whom to cite? (Part two)",
+    "fa": "GEO از صفر — قسمت یک از شش: جست‌وجو عوض شد؛ از ده لینک به یک جواب\n\nبیشترِ ما هنوز جایگاهمان در جست‌وجو را با رتبه و ترافیک می‌سنجیم. اما مردم بیشتر و بیشتر به‌جای فهرستی از لینک‌ها، یک جواب می‌گیرند. دیده‌شدنِ امروز یعنی اسمتان در همان جواب بیاید.\n\nداده‌ها چه نشان می‌دهند:\n• Seer Interactive، سه‌ماههٔ سوم ۲۰۲۵: برندهایی که در AI Overview گوگل منبع جواب بودند، ۳۵٪ نرخ کلیک ارگانیک بیشتری از بقیه داشتند (۰٫۷۰٪ در برابر ۰٫۵۲٪). این یک تفاوتِ مشاهده‌شده است، نه اثباتِ اینکه ارجاع باعث کلیک می‌شود.\n• Pew، ۹۰۰ بزرگسال آمریکایی، مارس ۲۰۲۵: فقط در ۱٪ بازدیدها روی لینکِ داخل خلاصهٔ هوش مصنوعی کلیک شد. ارجاع بیشتر شبیه دیده‌شدنِ برند است تا منبع ترافیک؛ پس علاوه بر بازدید، دفعاتی را بشمارید که اسمتان در جواب می‌آید.\n• Seer، سپتامبر ۲۰۲۵ (۳۱۱۹ پرسش اطلاعاتی از ۴۲ سازمان): نرخ کلیک ارگانیک حتی در پرسش‌های بدون AI Overview سالانه ۴۱٪ افت کرد. OpenAI هم ۲۷ فوریهٔ ۲۰۲۶ اعلام کرد ChatGPT به ۹۰۰ میلیون کاربر هفتگی رسیده است. برای یک کسب‌وکار کوچک یعنی فقط گوگل را نسنجید.\n\nخودسنجی پیش از قسمت دو: پنج سؤالی را که مشتری‌هایتان واقعاً می‌پرسند از ChatGPT و Perplexity بپرسید. هر سؤال را دو یا سه بار تکرار کنید، چون جواب‌ها هر بار فرق می‌کنند. بعد یادداشت کنید اسمتان آمده، لینکتان آمده یا نیستید. اگر مخاطب فارسی‌زبان دارید، سؤال‌ها را به فارسی هم بپرسید و این فرضیه را خودتان بیازمایید: شاید پرسش‌های فارسی از منابع کمتری جواب بگیرند.\n\n«GEO از صفر» را دنبال کنید و این پست را ذخیره کنید. قسمت بعد: موتورهای هوش مصنوعی چه کسی را برای ارجاع انتخاب می‌کنند؟ (قسمت دو)"
+  },
+  "hashtags": {
+    "en": [
+      "#GEO",
+      "#GenerativeEngineOptimization",
+      "#AISearch",
+      "#AIOverviews",
+      "#SmallBusinessMarketing"
+    ],
+    "fa": [
+      "#سئو",
+      "#بهینه_سازی_موتور_مولد",
+      "#جستجوی_هوش_مصنوعی",
+      "#کسب_و_کار_کوچک",
+      "#بازاریابی_دیجیتال"
+    ]
+  }
+}

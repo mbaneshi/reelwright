@@ -1,0 +1,17 @@
+# Scrub audit #405. Verified 2026-11-25: every hit below is a false positive or an upstream default.
+title = "mytodo / Reelwright gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "JSON field names (R2bKey, key) and the string verify_credential, not credentials"
+paths = [
+  '''packages/resolve/capabilities/live/2026-10-01-r2b-r4\.jsonl''',
+  '''docs/superpowers/specs/2026-10-01-blender-session-manifest\.json''',
+  '''packages/db/test/rls-isolation\.test\.ts''',
+]
+
+[[allowlists]]
+description = "Supabase self-host template defaults, byte-identical to upstream supabase/supabase docker/.env.example"
+paths = ['''infra/\.env\.example''']

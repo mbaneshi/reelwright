@@ -1,0 +1,280 @@
+[
+ {
+  "apis": [
+   "TimelineItem.GetNodeGraph",
+   "Graph.GetNumNodes",
+   "Graph.GetNodeLabel",
+   "Graph.GetToolsInNode",
+   "Graph.GetLUT",
+   "Graph.GetNodeCacheMode"
+  ],
+  "executed": true,
+  "id": "graph.read",
+  "kind": "read-only",
+  "returned": {
+   "cache": -1,
+   "label": "",
+   "lut": "",
+   "nodes": 1
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Project.RefreshLUTList",
+   "Graph.SetLUT",
+   "Graph.GetLUT"
+  ],
+  "executed": true,
+  "id": "graph.lut_relative_master",
+  "kind": "reversible",
+  "returned": {
+   "got": "HDR ST 2084/Gamma 2.4 to HDR 800 nits.cube",
+   "refresh": true,
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Graph.SetLUT",
+   "Graph.GetLUT"
+  ],
+  "executed": true,
+  "id": "graph.lut_absolute_master",
+  "kind": "reversible",
+  "returned": {
+   "got": "HDR ST 2084/Gamma 2.4 to HDR 800 nits.cube",
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Graph.SetLUT"
+  ],
+  "executed": true,
+  "id": "graph.lut_outside_lut_folders",
+  "kind": "reversible",
+  "note": "a .cube outside the master/custom LUT folders",
+  "returned": false,
+  "unverifiable": false,
+  "verified": false
+ },
+ {
+  "apis": [
+   "Graph.SetNodeEnabled"
+  ],
+  "executed": true,
+  "id": "graph.node_enable",
+  "kind": "reversible",
+  "note": "no getter for node enabled state: executed only",
+  "returned": {
+   "off": true,
+   "on": true
+  },
+  "unverifiable": true,
+  "verified": false
+ },
+ {
+  "apis": [
+   "Graph.SetNodeCacheMode",
+   "Graph.GetNodeCacheMode"
+  ],
+  "executed": true,
+  "id": "graph.node_cache",
+  "kind": "reversible",
+  "returned": {
+   "got": 1,
+   "set": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.SetCDL"
+  ],
+  "executed": true,
+  "id": "color.cdl",
+  "kind": "reversible",
+  "note": "no CDL getter; verified only via ExportLUT difference below",
+  "returned": true,
+  "unverifiable": true,
+  "verified": false
+ },
+ {
+  "apis": [
+   "TimelineItem.ExportLUT"
+  ],
+  "executed": true,
+  "id": "color.export_lut_after_cdl",
+  "kind": "reversible",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.AddVersion",
+   "TimelineItem.GetVersionNameList",
+   "TimelineItem.LoadVersionByName",
+   "TimelineItem.GetCurrentVersion",
+   "TimelineItem.RenameVersionByName",
+   "TimelineItem.DeleteVersionByName"
+  ],
+  "executed": true,
+  "id": "color.versions",
+  "kind": "reversible",
+  "returned": {
+   "add": true,
+   "current": {
+    "versionName": "probe-v",
+    "versionType": 0
+   },
+   "delete": true,
+   "load": true,
+   "rename": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "TimelineItem.CopyGrades"
+  ],
+  "executed": true,
+  "id": "color.copy_grades",
+  "kind": "reversible",
+  "note": "no grade getter; executed only",
+  "returned": true,
+  "unverifiable": true,
+  "verified": false
+ },
+ {
+  "apis": [
+   "TimelineItem.ResetAllNodeColors",
+   "Graph.ResetAllGrades"
+  ],
+  "executed": true,
+  "id": "color.reset_node_colors",
+  "kind": "reversible",
+  "note": "no state getter; executed only",
+  "returned": {
+   "grades": true,
+   "node_colors": true
+  },
+  "unverifiable": true,
+  "verified": false
+ },
+ {
+  "apis": [
+   "Project.AddColorGroup",
+   "Project.GetColorGroupsList",
+   "ColorGroup.SetName",
+   "ColorGroup.GetName",
+   "TimelineItem.AssignToColorGroup",
+   "TimelineItem.GetColorGroup",
+   "ColorGroup.GetClipsInTimeline",
+   "ColorGroup.GetPreClipNodeGraph",
+   "ColorGroup.GetPostClipNodeGraph",
+   "TimelineItem.RemoveFromColorGroup",
+   "Project.DeleteColorGroup"
+  ],
+  "executed": true,
+  "id": "color.groups",
+  "kind": "reversible",
+  "returned": {
+   "assign": true,
+   "delete": true,
+   "members": 2,
+   "mine": true,
+   "name": "probe-cg2",
+   "post": true,
+   "pre": true,
+   "remove": true,
+   "rename": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Gallery.CreateGalleryStillAlbum",
+   "Gallery.GetGalleryStillAlbums",
+   "Gallery.SetAlbumName",
+   "Gallery.GetAlbumName",
+   "Gallery.SetCurrentStillAlbum",
+   "Gallery.CreateGalleryPowerGradeAlbum",
+   "Gallery.GetGalleryPowerGradeAlbums"
+  ],
+  "executed": true,
+  "id": "gallery.albums",
+  "kind": "reversible",
+  "note": "no album delete API: albums persist in the scratch project",
+  "returned": {
+   "create": true,
+   "current": true,
+   "powergrade": true,
+   "rename": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.GrabStill",
+   "GalleryStillAlbum.GetStills",
+   "GalleryStillAlbum.SetLabel",
+   "GalleryStillAlbum.GetLabel",
+   "GalleryStillAlbum.ExportStills",
+   "GalleryStillAlbum.ImportStills",
+   "GalleryStillAlbum.DeleteStills"
+  ],
+  "executed": true,
+  "id": "gallery.grab_export_import_delete_stills",
+  "kind": "reversible",
+  "returned": {
+   "counts": [
+    0,
+    1,
+    2,
+    0
+   ],
+   "delete": true,
+   "export": true,
+   "grab": true,
+   "import": true,
+   "label": true
+  },
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Graph.ApplyGradeFromDRX",
+   "TimelineItem.GetNodeGraph"
+  ],
+  "executed": true,
+  "id": "color.drx_apply",
+  "kind": "reversible",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ },
+ {
+  "apis": [
+   "Timeline.GetNodeGraph"
+  ],
+  "executed": true,
+  "id": "timeline.node_graph",
+  "kind": "read-only",
+  "note": "nodes=0",
+  "returned": true,
+  "unverifiable": false,
+  "verified": true
+ }
+]

@@ -1,0 +1,5 @@
+[
+ { "name": "ep02-hook-fa", "lang": "fa", "title": "یک جمله، چند قدم؟", "label": "Claude Code از صفر تا agent · قسمت ۲", "accent": "gold" },
+ { "name": "ep02-hook-ar", "lang": "ar", "title": "جملة واحدة، كم خطوة؟", "label": "Claude Code من الصفر إلى agent · الحلقة ٢", "accent": "gold" },
+ { "name": "ep02-hook-en", "lang": "en", "title": "One sentence, how many steps?", "label": "Claude Code from zero to agent · Ep. 2", "accent": "gold" }
+]

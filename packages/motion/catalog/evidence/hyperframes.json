@@ -1,0 +1,585 @@
+{
+  "engine": "hyperframes",
+  "version": "0.8.137",
+  "updated": "2026-10-06",
+  "entries": [
+    {
+      "id": "type.persian-shaping",
+      "status": "proven",
+      "how": "Vazirmatn woff2 vendored (packages/carousel/fonts) via brand.css @font-face, font-display:block; Chrome HarfBuzz shaping; ZWNJ words (می‌افته، می‌دی) join correctly",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+        "renders/motion-engines/hyperframes/captions/strip.png",
+        "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+      ],
+      "render_s": 7.7,
+      "limits": "Unknown font names silently fall back; fonts must be copied into each project."
+    },
+    {
+      "id": "type.bidi-mixed",
+      "status": "proven",
+      "how": "dir=rtl containers with direction:rtl (not unicode-bidi:plaintext, which flips Latin-leading Persian lines); captions group consecutive Latin words in one LTR span and isolate trailing punctuation",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/captions/strip.png",
+        "renders/motion-engines/hyperframes/chart/strip.png",
+        "renders/motion-engines/hyperframes/slide/strip.png"
+      ],
+      "render_s": 10.1,
+      "limits": "Per-word inline-blocks reorder Latin runs unless grouped (fixed in shared/captions.js); plaintext bidi broke «PR ادغام‌شده»."
+    },
+    {
+      "id": "type.arabic",
+      "status": "proven",
+      "how": "hook template `lang` enum (fa/ar/en) sets dir; Vazirmatn covers Arabic (ة، ك، إلى) — same template, no layout change",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/localise/strip.png",
+        "renders/motion-engines/hyperframes/localise/ep02-hook-ar.mp4"
+      ],
+      "render_s": 7.7,
+      "limits": "Arabic copy was written by the agent, not reviewed by a native speaker."
+    },
+    {
+      "id": "type.candy-gradient",
+      "status": "proven",
+      "how": "brand.css .candy = site candy gradient with background-clip:text, background-position tweened; .wash = four blurred radial gradients",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+        "renders/motion-engines/hyperframes/multiformat/landscape/ep02-hook.mp4"
+      ],
+      "render_s": 7.7,
+      "limits": ""
+    },
+    {
+      "id": "type.font-axes",
+      "status": "untested",
+      "how": "CSS font-variation-settings is tweenable by GSAP; not probed",
+      "evidence": [],
+      "limits": "Fraunces woff2 axes (wght/SOFT) not verified."
+    },
+    {
+      "id": "title.kinetic-hook",
+      "status": "partial",
+      "how": "hook template: pill drops in, candy title pops with back.out overshoot and a gradient pan; long titles auto-fit (shrink to 62%, then wrap) after document.fonts.ready",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/hook/ep02-hook.mp4",
+        "renders/motion-engines/hyperframes/batch/strip.png"
+      ],
+      "render_s": 7.7,
+      "limits": "Whole-title entrance, not per-word/per-glyph (the probe's bar); per-word would reuse the captions span approach."
+    },
+    {
+      "id": "title.end-card",
+      "status": "partial",
+      "how": "episode end card: «قسمت بعد · ۳» pill + candy title + handle from row text",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+        "renders/motion-engines/hyperframes/episode/strip.png"
+      ],
+      "render_s": 31.9,
+      "limits": "No logo asset; CTA is text only."
+    },
+    {
+      "id": "title.lower-third",
+      "status": "proven",
+      "how": "overlay template (transparent page) → --format webm (VP9 alpha) and mov (ProRes 4444); runner re-tags both bt709 losslessly; composited over EP02 base.mp4 to prove alpha",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/overlay/lower-third.webm",
+        "renders/motion-engines/hyperframes/overlay/lower-third.mov",
+        "renders/motion-engines/hyperframes/overlay/strip.png"
+      ],
+      "render_s": 8.4,
+      "limits": "MOV is 27 MB for 5 s vs 186 KB WebM."
+    },
+    {
+      "id": "cap.word-karaoke",
+      "status": "proven",
+      "how": "whisper-cli -ml 1 -sow word timings, script words aligned by character fraction → words[] row → shared/captions.js: per-word tl.set className on/done + scale pop, voice.wav as a clip",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/captions/ep02-captions.mp4",
+        "renders/motion-engines/hyperframes/captions/strip.png"
+      ],
+      "render_s": 10.1,
+      "limits": "A zero-height clip container is culled (renders nothing, no error) — #cap needs an explicit height."
+    },
+    {
+      "id": "cap.paging",
+      "status": "proven",
+      "how": "shared/captions.js paginate: ≤5 words, break after . ؟ ! ؛ ، :, fold one-word pages into the previous page (unit-tested)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/captions/strip.png",
+        "renders/motion-engines/hyperframes/longform/strip.png"
+      ],
+      "render_s": 10.1,
+      "limits": ""
+    },
+    {
+      "id": "cap.emphasis",
+      "status": "partial",
+      "how": "current word turns gold and pops (scale 1.12→1); data-marked keywords not implemented",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/captions/strip.png"
+      ],
+      "render_s": 10.1,
+      "limits": "Keyword emphasis from data would need a words[].em flag; trivial to add."
+    },
+    {
+      "id": "viz.path-draw",
+      "status": "proven",
+      "how": "diagram template: SVG circle arc stroke-dashoffset draw-on, gold pulse on a rotating arm lights each node as it passes",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/diagram/ep02-loop.mp4",
+        "renders/motion-engines/hyperframes/diagram/strip.png"
+      ],
+      "render_s": 10.0,
+      "limits": "Draw-on is timed to the template, not to voice timings in this demo."
+    },
+    {
+      "id": "viz.flow-diagram",
+      "status": "partial",
+      "how": "diagram template: the agentic loop (3 nodes + center + exit + repeat label) from a row; FA caption",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/diagram/hold.png",
+        "renders/motion-engines/hyperframes/diagram/ep02-loop.mp4"
+      ],
+      "render_s": 10.0,
+      "limits": "Fixed ring topology (exactly 3 nodes); arbitrary nodes+edges from JSON would need a layout pass (or D2-generated SVG)."
+    },
+    {
+      "id": "viz.external-svg",
+      "status": "untested",
+      "how": "not probed; an SVG asset could be inlined with DOMParser + importNode (no innerHTML) and animated per element",
+      "evidence": [],
+      "limits": ""
+    },
+    {
+      "id": "viz.chart",
+      "status": "proven",
+      "how": "chart template: rows[] → candy bars grow (scaleX), RTL labels, Persian digits; real repo facts (327 issues, 124 merged PRs, 43 specs, 17 decisions, 7 plans)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/chart/mytodo-24-days.mp4",
+        "renders/motion-engines/hyperframes/chart/strip.png"
+      ],
+      "render_s": 4.1,
+      "limits": "Horizontal bars only."
+    },
+    {
+      "id": "viz.counter",
+      "status": "proven",
+      "how": "GSAP tween on a plain object with onUpdate → toLocaleString('fa-IR'), so seeking lands on the exact number",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/chart/strip.png"
+      ],
+      "render_s": 4.1,
+      "limits": "No units suffix in the demo."
+    },
+    {
+      "id": "code.terminal-typing",
+      "status": "proven",
+      "how": "terminal template: per-character tl.set of the typed command, blinking cursor, phase-tagged lines from rows, GATHER/ACTION/VERIFY pills light per phase",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/terminal/ep02-terminal.mp4",
+        "renders/motion-engines/hyperframes/terminal/strip.png"
+      ],
+      "render_s": 9.9,
+      "limits": "⏺ glyph falls back to ● (not in JetBrains Mono)."
+    },
+    {
+      "id": "code.syntax-highlight",
+      "status": "proven",
+      "how": "codediff template adapted from catalog block code-diff: LCS line diff, deletions collapse (coral) then additions expand (teal); a small reviewed tokenizer colours keywords/strings/numbers in brand tokens",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/codediff/ep02-diff.mp4",
+        "renders/motion-engines/hyperframes/codediff/strip.png"
+      ],
+      "render_s": 14.6,
+      "limits": "Regex tokenizer, not Shiki (the block bakes Shiki tokens at author time); no line focus/scroll."
+    },
+    {
+      "id": "code.screen-zoom",
+      "status": "partial",
+      "how": "mechanism shown separately: <video> embed (episode) + GSAP transforms; not combined into a keyframed 16:9→9:16 reframe",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+      ],
+      "limits": "Not probed end to end; no 16:9 screen recording in the EP02 assets."
+    },
+    {
+      "id": "comp.voice-sync",
+      "status": "proven",
+      "how": "EP02 cut list taken from whisper timings (production record), captions from word timings, puppet mouth from the voice envelope",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+        "renders/motion-engines/hyperframes/episode/strip.png",
+        "renders/motion-engines/hyperframes/puppet/strip.png"
+      ],
+      "render_s": 31.9,
+      "limits": ""
+    },
+    {
+      "id": "comp.music-ducking",
+      "status": "proven",
+      "how": "music.wav clip at data-volume 0.10 under the voice; a GSAP tween on the <audio> volume reaches the offline mix (measured −8.8 dB vs source after the voice, i.e. ramping toward 0.45)",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+      ],
+      "render_s": 31.9,
+      "limits": "Keyframed volume, not sidechain; lint warns data-volume is overridden by the tween."
+    },
+    {
+      "id": "comp.video-embed",
+      "status": "proven",
+      "how": "<video class=clip> with data-media-start (Blender loop plays 0.5–8.0 s, never stretched) and the VHS demo at 1×; held frames as <img> stills",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+        "renders/motion-engines/hyperframes/episode/strip.png"
+      ],
+      "render_s": 31.9,
+      "limits": "Video clip timing MUST be static HTML: timing set from script renders blank video (and was 4× slower)."
+    },
+    {
+      "id": "comp.alpha-out",
+      "status": "proven",
+      "how": "--format mov (ProRes 4444 yuva444p12le) and webm (VP9, ALPHA_MODE=1); catalog.ts re-tags both bt709 by stream copy; composited over EP02 footage",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/overlay/strip.png",
+        "renders/motion-engines/hyperframes/overlay/lower-third.mov",
+        "renders/motion-engines/hyperframes/overlay/lower-third.webm"
+      ],
+      "render_s": 8.4,
+      "limits": "HyperFrames leaves alpha encodes untagged; the runner fixes that."
+    },
+    {
+      "id": "comp.episode",
+      "status": "proven",
+      "how": "episode template: EP02 rebuilt from real assets — voice, Blender loop, VHS demo, music bed, stills, hook/chips/takeaway/end card, 116-word karaoke captions; 45.6 s",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4",
+        "renders/motion-engines/hyperframes/episode/strip.png"
+      ],
+      "render_s": 31.9,
+      "limits": "Cut list is template constants (only __DURATION__ may be runner-written and video timing must be static), so a new episode's cuts = a reviewed template edit, not row data. Hard cuts only."
+    },
+    {
+      "id": "fmt.multi-aspect",
+      "status": "proven",
+      "how": "one row, three static aspect files (hook/index|square|landscape.html) sharing CSS in vw/vh units; .landscape class re-centres; --resolution portrait-4k renders 2160×3840 by DPR",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/multiformat/strip.png",
+        "renders/motion-engines/hyperframes/multiformat/ep02-hook-4k.mp4"
+      ],
+      "render_s": 4.7,
+      "limits": "Sizes can't be runner-written, so each aspect is a separate reviewed file."
+    },
+    {
+      "id": "fmt.stills",
+      "status": "proven",
+      "how": "landscape hook → --format png-sequence --fps 1 → frame scaled to 1280×720",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/thumb/ep02-hook-1280x720.png"
+      ],
+      "render_s": 4.0,
+      "limits": ""
+    },
+    {
+      "id": "fmt.carousel-pdf",
+      "status": "proven",
+      "how": "slide template at 1080×1350: 5 EP02 carousel slides from rows, png-sequence --fps 1, ~1.2 s each on a quiet machine",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/slide/strip.png",
+        "renders/motion-engines/hyperframes/slide/ep02-s1.png"
+      ],
+      "render_s": 1.2,
+      "limits": "PNG set only; PDF assembly not done."
+    },
+    {
+      "id": "fmt.gif-webp",
+      "status": "proven",
+      "how": "--format gif --fps 15 of the hook",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/gif/ep02-hook.gif"
+      ],
+      "render_s": 14.8,
+      "limits": "1.2 MB for 3 s at 1080×1920; animated WebP not offered."
+    },
+    {
+      "id": "fx.transitions",
+      "status": "untested",
+      "how": "not probed; the catalog ships shader transitions (flash-through-white, cross-warp-morph, chromatic-radial-split, domain-warp-dissolve) and --page-side-compositing renders them",
+      "evidence": [],
+      "limits": "Episode uses hard cuts."
+    },
+    {
+      "id": "fx.lottie",
+      "status": "untested",
+      "how": "runtime has a seek-driven Lottie adapter (window.lottie registered animations); not probed (lottie-web not vendored)",
+      "evidence": [],
+      "limits": ""
+    },
+    {
+      "id": "fx.three",
+      "status": "proven",
+      "how": "three 0.186.1 vendored (module + core); runtime dispatches hf-seek {time} and the scene renders as a pure function of time; aspect-fit camera",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/orbit3d/ep02-orbit.mp4",
+        "renders/motion-engines/hyperframes/orbit3d/strip.png",
+        "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+      ],
+      "render_s": 4.4,
+      "limits": "window.THREE must be set; framemd5 identical 180/180 frames."
+    },
+    {
+      "id": "fx.shader",
+      "status": "partial",
+      "how": "WebGL renders deterministically (Three probe); no custom fragment-shader background probed",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/orbit3d/ep02-orbit.mp4"
+      ],
+      "render_s": 4.4,
+      "limits": ""
+    },
+    {
+      "id": "fx.particles",
+      "status": "partial",
+      "how": "procedural 24-dot field driven by time in the long-form probe: 5,400/5,400 frames identical across two renders",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/longform/strip.png"
+      ],
+      "render_s": 124.7,
+      "limits": "Not a seeded particle system with emitters."
+    },
+    {
+      "id": "char.puppet",
+      "status": "proven",
+      "how": "puppet template: one reviewed SVG character (head, hair, blinking eyes, brows, scarf, two-segment arm rig) with pose (neutral/point/think) and backdrop from 3 rows → 3 consistent shots",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/puppet/strip.png",
+        "renders/motion-engines/hyperframes/puppet/poses.png"
+      ],
+      "render_s": 4.5,
+      "limits": "GSAP svgOrigin is root-SVG space — nested joints need SVG transform attributes."
+    },
+    {
+      "id": "char.lip-sync",
+      "status": "proven",
+      "how": "puppet-prep.ts cuts each shot's voice and computes a per-frame RMS envelope (0–9 digit string, unit-tested); the mouth ellipse follows it with neighbour smoothing; blinks on a fixed schedule",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/puppet/puppet-1.mp4",
+        "renders/motion-engines/hyperframes/puppet/strip.png"
+      ],
+      "render_s": 4.5,
+      "limits": "Amplitude flap, not visemes."
+    },
+    {
+      "id": "char.asset-library",
+      "status": "partial",
+      "how": "the character lives in one template file used by every row; not referenced by id from a shared library",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/puppet/strip.png"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "prod.batch",
+      "status": "proven",
+      "how": "native `hyperframes render --batch rows.json -o out-{index}.mp4 --json` (3 hooks, 10 s wall, manifest.json) and catalog render.ts looping rows",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/batch/strip.png",
+        "renders/motion-engines/hyperframes/batch/manifest.json"
+      ],
+      "render_s": 3.3,
+      "limits": "Native batch skips our Zod layer unless rows are validated first (catalog.ts does)."
+    },
+    {
+      "id": "prod.localise",
+      "status": "proven",
+      "how": "3 rows (fa/ar/en) through one hook template",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/localise/strip.png"
+      ],
+      "render_s": 7.7,
+      "limits": ""
+    },
+    {
+      "id": "prod.long-3m",
+      "status": "proven",
+      "how": "longform probe: 180 s, every frame moving, EP02 captions+voice looped 4×: 124.7 s render (0.69 s/s) at load avg ~20; peak RSS ~780 MB, same as the 60 s run",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/longform/long-180.mp4",
+        "renders/motion-engines/hyperframes/longform/strip.png"
+      ],
+      "render_s": 124.7,
+      "limits": "Voice clips are static HTML (4 cover ≤182.4 s)."
+    },
+    {
+      "id": "prod.long-30m",
+      "status": "partial",
+      "how": "extrapolation from measured runs: 0.69–0.78 s/s (graphics) and 0.70 s/s (45.6 s episode with video) → ~21–25 min per 30 min of output; memory flat from 60 s to 180 s",
+      "effort": "L",
+      "evidence": [
+        "renders/motion-engines/hyperframes/longform/long-180.mp4"
+      ],
+      "limits": "Not rendered; a 30-min single HTML file would be impractical to author (sub-compositions needed)."
+    },
+    {
+      "id": "prod.parallel",
+      "status": "partial",
+      "how": "-w workers parallelise frames inside one render (default auto, ~256 MB Chrome each)",
+      "effort": "M",
+      "evidence": [],
+      "limits": "No frame-range flag: chunking needs segment compositions + ffmpeg concat (not built)."
+    },
+    {
+      "id": "prod.determinism",
+      "status": "proven",
+      "how": "two renders, ffmpeg framemd5: hook 90/90, puppet 152/152, orbit3d (WebGL) 180/180, captions 360/360, long-form 5,400/5,400 identical on 0.8.137",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "prod.speed",
+      "status": "proven",
+      "how": "quiet machine: 3 s hook 7.7 s cold / 2.7–3.4 s warm in batch; 12 s captions 10 s; 45.6 s episode 31.9 s; stills 1.2 s. Loaded (avg 20–33): 2–8× slower",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/determinism/summary-0.8.137.txt"
+      ],
+      "limits": "Times vary heavily with machine load."
+    },
+    {
+      "id": "int.headless-cli",
+      "status": "proven",
+      "how": "bun packages/motion/hyperframes/render.ts <template> <rows.json> <outDir> [aspect] [container]; no GUI",
+      "effort": "S",
+      "evidence": [
+        "packages/motion/hyperframes/render.ts"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "int.schema-input",
+      "status": "proven",
+      "how": "strict Zod schema per template (catalog.ts) + HyperFrames --strict-variables against data-composition-variables; text only via textContent; run.test.ts guards every template",
+      "effort": "S",
+      "evidence": [
+        "packages/motion/hyperframes/catalog.test.ts",
+        "packages/motion/run.test.ts"
+      ],
+      "limits": "Enum options must be {value,label} objects or strict mode fails."
+    },
+    {
+      "id": "int.media-contract",
+      "status": "partial",
+      "how": "native batch writes manifest.json (output path, render ms, variables per row); identity/outputs[] rows not built",
+      "effort": "M",
+      "evidence": [
+        "renders/motion-engines/hyperframes/batch/manifest.json"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "int.resolve-handoff",
+      "status": "partial",
+      "how": "ProRes 4444 alpha layer, bt709-tagged, verified in ffmpeg compositing",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/overlay/lower-third.mov"
+      ],
+      "render_s": 8.4,
+      "limits": "Not opened in Resolve (out of scope for this session)."
+    },
+    {
+      "id": "int.ai-assets",
+      "status": "partial",
+      "how": "AI TTS voice (Gemini Algenib) placed from data in captions, puppet and episode; generated images/clips not probed",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/episode/ep02-episode.mp4"
+      ],
+      "render_s": 31.9,
+      "limits": ""
+    },
+    {
+      "id": "int.agent-authoring",
+      "status": "partial",
+      "how": "`hyperframes lint` / `check` gate templates (0 errors across all demos after two fixes); `hyperframes skills` installs agent skills into each AI tool's global dirs",
+      "effort": "S",
+      "evidence": [
+        "renders/motion-engines/hyperframes/lint-summary.txt"
+      ],
+      "limits": "This session didn't install the skills: d-014 (6) wants one versioned skills/ dir. A global install (~/.claude/skills, ~/.agents/skills) appeared at 13:18 from an unidentified source."
+    },
+    {
+      "id": "int.preview",
+      "status": "untested",
+      "how": "`hyperframes preview` studio (HyperFrames.app present); not probed",
+      "evidence": [],
+      "limits": ""
+    },
+    {
+      "id": "ops.license",
+      "status": "proven",
+      "how": "Apache-2.0 (github.com/heygen-com/hyperframes LICENSE); catalog blocks Apache-2.0 too",
+      "effort": "S",
+      "evidence": [
+        "packages/motion/node_modules/hyperframes/package.json"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "ops.pinned",
+      "status": "proven",
+      "how": "hyperframes 0.8.137, gsap 3.15.0, three 0.186.1 exact in packages/motion/package.json; all demos re-rendered on these pins",
+      "effort": "S",
+      "evidence": [
+        "packages/motion/package.json"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "ops.offline",
+      "status": "partial",
+      "how": "fonts, GSAP and Three vendored per project, no CDN in templates (guarded by run.test.ts); telemetry off via HYPERFRAMES_NO_TELEMETRY",
+      "effort": "S",
+      "evidence": [],
+      "limits": "Network-off render not tested; `snapshot` calls Gemini vision by default when GEMINI_API_KEY is set (--describe false); `add` fetches blocks from GitHub."
+    }
+  ]
+}

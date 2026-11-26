@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" data-composition-variables='[
+  {"id":"seconds","type":"number","label":"Length","default":32.1},
+  {"id":"keys","type":"string","label":"Camera keys JSON [{t,x,y,w,h,ease}] (card px, t from 0)","default":"[]"}
+]'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="brand.css">
+<script src="gsap.min.js"></script>
+<style>
+  /* Screen-recording reframe (#350). Inputs are prepared by packages/motion/reframe/render.ts and are
+     already privacy-safe: card.mp4 is the allow-listed card with the author block masked (1020×1360),
+     cam.mp4 is the webcam baked into its circle on ink. The camera moves card.mp4 under a 1080×1440 viewport. */
+  html, body { width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #root { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--ink); }
+  #card { position: absolute; left: 0; top: 0; width: 1020px; height: 1360px; transform-origin: 0 0; }
+  #band { position: absolute; left: 0; top: 1440px; width: 1080px; height: 480px; background: var(--ink); }
+  #cam { position: absolute; left: 620px; top: 1460px; width: 400px; height: 400px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+  <video id="card" class="clip" src="card.mp4" data-start="0" data-duration="__DURATION__" muted playsinline data-track-index="0"></video>
+  <div id="band" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1"></div>
+  <video id="cam" class="clip" src="cam.mp4" data-start="0" data-duration="__DURATION__" muted playsinline data-track-index="2"></video>
+  <audio id="vo" class="clip" src="audio.wav" data-start="0" data-duration="__DURATION__" data-volume="1"></audio>
+</div>
+<script>
+  const v = window.__hyperframes.getVariables();
+  const keys = JSON.parse(v.keys), T = __DURATION__, VW = 1080;
+  // Same easing and interpolation as packages/motion/reframe/storyboard.ts (cameraAt); a test keeps them identical.
+  const inOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  function cameraAt(t) {
+    if (t <= keys[0].t) return keys[0];
+    for (let i = 1; i < keys.length; i++) {
+      const a = keys[i - 1], b = keys[i];
+      if (t <= b.t) {
+        if (b.ease === "hold") return a;
+        const p = (t - a.t) / (b.t - a.t), e = b.ease === "inOut" ? inOut(p) : p;
+        return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e };
+      }
+    }
+    return keys[keys.length - 1];
+  }
+  const card = document.getElementById("card");
+  const apply = (t) => {
+    const r = cameraAt(t), s = VW / r.w;
+    card.style.transform = `matrix(${s},0,0,${s},${-r.x * s},${-r.y * s})`;
+  };
+  // One linear tween over the whole piece drives the camera from its time, so any seek lands exactly.
+  const tl = gsap.timeline({ paused: true });
+  const clock = { t: 0 };
+  tl.to(clock, { t: T, duration: T, ease: "none", onUpdate: () => apply(clock.t) }, 0);
+  apply(0);
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
